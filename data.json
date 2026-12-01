@@ -1,6 +1,352 @@
 {
   "papers": [
     {
+      "id": "wang-2026-probe-edge",
+      "title": "Atomic-scale edge fabrication in InSe via probe vibration processing",
+      "titleZh": "探针振动加工实现 InSe 原子尺度边缘",
+      "date": "2026-11-30",
+      "dateNote": "IOP 正文显示 Published 2026-11-30、Accepted 2026-11-15；Crossref 登记卷期日 2027-04-01。卷期与提前接收均不另计。核查日期 2026-12-01。",
+      "checkedAt": "2026-12-01",
+      "publicationType": "peer-reviewed",
+      "journal": "International Journal of Extreme Manufacturing 9(2), 021001",
+      "doi": "10.1088/2631-7990/aec2b6",
+      "url": "https://doi.org/10.1088/2631-7990/aec2b6",
+      "materials": [
+        "InSe"
+      ],
+      "method": "机械剥离＋振动辅助 AFM 纳米划刻",
+      "topics": [
+        "晶体结构",
+        "边缘表征",
+        "薄片后加工",
+        "AFM"
+      ],
+      "question": "通过控制探针的垂直振动，能否降低 AFM 划刻的横向阻力并制备更平整的 InSe 边缘？",
+      "design": "对机械剥离 InSe 比较常规 AFM 划刻与压电台驱动的振动辅助划刻。记录横向力，用轻敲 AFM 评价沟槽及边缘，并用横截面 HRTEM 检查局部边缘形貌和变形。",
+      "mechanism": "作者用半经验弹性接触计算和分子动力学模拟解释间歇分离如何降低横向剪切。中等驱动可在低驱动时的不完全分离和高驱动时的冲击压入之间取得平衡。模型支撑解释；粗糙度、横向力和截面形貌属于实验观察。",
+      "metrics": [
+        {
+          "label": "沟槽左侧边缘线粗糙度",
+          "value": "0.49 nm（10 V）",
+          "conditions": "2.53 µN 法向载荷、2 µm/s 划刻、155 kHz，10 V 对应实测振幅 5.3 nm。补图 S2 在同组 15 V、20 V 下分别报告 1.56、1.78 nm；5 V 撕裂使该指标难可靠提取。",
+          "evidenceType": "measured"
+        },
+        {
+          "label": "平均横向力",
+          "value": "0.0078 µN（振动）／0.2502 µN（常规）",
+          "conditions": "正文图 1d–e 的比较，振动组 10 V；限于该测量组合。",
+          "evidenceType": "measured"
+        },
+        {
+          "label": "加工后局部边缘厚度",
+          "value": "约 1.5 nm",
+          "conditions": "图 1i 与 S3 的独立截面样品，3.6 µN、10 V、2 µm/s；HRTEM 同时显示次表层变形。此厚度与线粗糙度为不同量。",
+          "evidenceType": "measured"
+        }
+      ],
+      "limitations": "原始晶片供应商、起始厚度和具体晶型未核实。结果描述有限加工条件下的局部边缘，不能推广为大面积无损加工、器件性能提升或原子薄膜的生长路线。模拟与实验的碎屑位置也有差异。",
+      "reproducibility": "补件确认机械剥离制样。正文用 Bruker Dimension Icon AFM、PI P-123.01 压电台及约 20 nm 半径、74 N/m 的 NC-LC 金刚石探针。依图 1c 和 S2 复查 2.53 µN、2 µm/s、155 kHz 与 5/10/15/20 V 的参数系列；依图 1i 和 S3 单独复核截面样品。",
+      "difference": "本站比较：本期 Nano Letters 研究通过摩擦扫描跟踪 γ→ε 堆垛变化；这篇工作的主证据是沟槽加工、边缘线粗糙度与截面形貌。两者都用探针，但控制量和证据对象不同。",
+      "sourceAccess": "已核查 IOP 正文、图注、文章历史与 8 页公开补充材料，并核对 Crossref 在线与卷期日期。未独立复算模型或处理原始数据。",
+      "sources": [
+        {
+          "label": "IOP 原始论文",
+          "url": "https://iopscience.iop.org/article/10.1088/2631-7990/aec2b6"
+        },
+        {
+          "label": "IOP 补充材料",
+          "url": "https://iopscience.iop.org/article/10.1088/2631-7990/aec2b6/data"
+        },
+        {
+          "label": "出版商登记日期",
+          "url": "https://api.crossref.org/works/10.1088/2631-7990/aec2b6"
+        }
+      ],
+      "tags": [
+        "AFM",
+        "HRTEM",
+        "薄片后加工"
+      ],
+      "readingReason": "适合练习从实验变量追到定量数据，区分边缘粗糙度、截面厚度，以及接触模型能解释的范围。",
+      "readingGuide": [
+        "先看图 1a–c，分清常规与振动方案，核对法向载荷、速率和垂直振动设置。",
+        "再看图 1d–e 与 S2，比对力、沟槽形貌和不同驱动的边缘线粗糙度。",
+        "最后读图 1f–h 的接触模型与模拟，再看 1i 和 S3 的独立截面样品及次表层变形。"
+      ]
+    },
+    {
+      "id": "liu-2026-uv-homojunction",
+      "title": "Long-Term Stable InSe p-n Homojunction for Quadratically Nonlinear Photodetection",
+      "titleZh": "局域紫外氧化构筑 InSe 同质结与二次非线性探测",
+      "date": "2026-11-30",
+      "dateNote": "Wiley 向 Crossref 登记的在线正式版日期为 2026-11-30；卷期与页码尚未核实。核查日期 2026-12-01。",
+      "checkedAt": "2026-12-01",
+      "publicationType": "peer-reviewed",
+      "journal": "Advanced Functional Materials · 在线发表",
+      "doi": "10.1002/adfm.79973",
+      "url": "https://doi.org/10.1002/adfm.79973",
+      "materials": [
+        "InSe",
+        "h-BN"
+      ],
+      "method": "局域紫外氧化＋h-BN 选择性保护",
+      "topics": [
+        "光氧化",
+        "表面改性",
+        "载流子输运",
+        "光电探测"
+      ],
+      "question": "能否利用 InSe 在空气中受紫外照射后的导电极性变化，制备稳定的横向 p–n 同质结？",
+      "design": "摘要报告先比较随空气中 UV 曝光演化的 InSe 输运极性，再以局部 h-BN 保护形成横向同质结，并进行光电响应、环境稳定性及脉冲测量。",
+      "mechanism": "实验报告 n 型、双极性至 p 型的演化。作者依据光电测量提出二次谐波生成参与非线性响应；具体氧化产物、缺陷物种与其因果作用尚无本次可核对的正文证据。",
+      "metrics": [
+        {
+          "label": "零偏压响应度",
+          "value": "0.614 A W⁻¹",
+          "conditions": "365 nm 照明，零偏压；光功率、器件几何与归一化依据未核实。",
+          "evidenceType": "measured"
+        },
+        {
+          "label": "二次响应度",
+          "value": "3.0 × 10⁻³ A W⁻²",
+          "conditions": "1550 nm 非线性响应；入射及聚焦条件、功率范围和拟合细节未核实。与线性响应度单位不同。",
+          "evidenceType": "author"
+        },
+        {
+          "label": "环境运行稳定性",
+          "value": "8 个月",
+          "conditions": "摘要提到环境条件下的器件稳定性；存放、湿度、测试频次及波动范围未核实。",
+          "evidenceType": "measured"
+        }
+      ],
+      "limitations": "目前只核实期刊登记摘要。本次收录依据是摘要报告的可控氧化与输运极性变化，归入表面改性相关研究。正文、氧化层成分、直接缺陷表征及器件详细条件未核实。",
+      "reproducibility": "摘要确认空气中局部 UV 氧化和选择性 h-BN 保护，用于形成面内 p–n 结。用于制备的 UV 波长、剂量、片厚、电极、封装工艺与详细测试流程未核实。摘要中的 365 nm 是探测测试波长。",
+      "difference": "本站比较：现有 β-InSe 氧化卡关注低缺陷样品在受控给氧条件下的 XPS 表面变化；本工作主要观察人为紫外处理后的输运极性和器件效果。两者条件不同，无法从器件摘要反推原子缺陷。",
+      "sourceAccess": "核实 Wiley DOI 的 Crossref 登记和出版商提交的摘要。Wiley 正文与补充材料未取得。按题名和 DOI 补查未核实早期预印本。",
+      "sources": [
+        {
+          "label": "Wiley 论文 DOI",
+          "url": "https://doi.org/10.1002/adfm.79973"
+        },
+        {
+          "label": "出版商登记日期及摘要",
+          "url": "https://api.crossref.org/works/10.1002/adfm.79973"
+        }
+      ],
+      "tags": [
+        "UV 氧化",
+        "h-BN",
+        "InSe 同质结"
+      ]
+    },
+    {
+      "id": "ren-2026-friction-phase",
+      "title": "Friction-Driven 2D InSe Phase Transition",
+      "titleZh": "摩擦驱动的二维 InSe 相变",
+      "date": "2026-11-25",
+      "dateNote": "Nano Letters 首次在线 2026-11-25（出版商登记日，无精确发表时刻）；核查时卷期页码未见。ACS 补件同日上线，为同一论文的资料。核查日期 2026-12-01。",
+      "checkedAt": "2026-12-01",
+      "publicationType": "peer-reviewed",
+      "journal": "Nano Letters · 在线发表",
+      "doi": "10.1021/acs.nanolett.6c03979",
+      "url": "https://doi.org/10.1021/acs.nanolett.6c03979",
+      "materials": [
+        "InSe",
+        "γ-InSe",
+        "ε-InSe"
+      ],
+      "method": "Bridgman 块体后机械剥离＋AFM 摩擦处理",
+      "topics": [
+        "晶体结构",
+        "堆垛相变",
+        "摩擦表征",
+        "缺陷"
+      ],
+      "question": "AFM 探针能否在 InSe 薄片局部调节摩擦，并通过结构测量判定堆垛相变？",
+      "design": "将 Bridgman 块体机械剥离并转移至 SiO₂/Si，用 AFM 摩擦力显微模式局部扫描并比较摩擦，以截面 STEM 和电子衍射检查结构。补件还给出气氛、载荷与速率对照。",
+      "mechanism": "论文摘要报告 STEM 支持探针扫描后的 γ→ε 相变；补图 S2 对照正文图 4c–d 的选区电子衍射强度。作者将相变与 γ-InSe 塑性及层间滑移联系起来。补图 S3 的堆垛层错能来自 DFT 计算，属于模型证据。",
+      "metrics": [
+        {
+          "label": "局部摩擦降低",
+          "value": "超过 50%",
+          "conditions": "ACS 原始摘要报告；摩擦下降随扫描次数可调。该百分比对应的厚度、载荷与统计样本数未从正文逐项核实。",
+          "evidenceType": "measured"
+        },
+        {
+          "label": "减摩区域的空气暴露对照",
+          "value": "24 h、72 h 仍可辨认",
+          "conditions": "补图 S9 对同一区域的复测；常规摩擦测量条件与空气暴露对照按补件分别阅读。",
+          "evidenceType": "measured"
+        }
+      ],
+      "limitations": "已读公开补充方法和图注，主论文正文与主图未取得，配套工作簿未逐表审核。摘要减摩百分比只用于该论文的实验；补图 S10 的 15 nN 专用于扫描速率对照。块体剥离薄片的局部后加工不能提供 CVD 生长窗口，也不证明在轨加工效果。",
+      "reproducibility": "补件方法记录 Cypher ES 摩擦力显微测量常用温度 25±1°C、相对湿度 5–7%、Con-DLC/Con-G 探针标称 0.2 N/m，采用 Sader 标定；FIB 制备截面后用球差校正 STEM 和电子衍射表征。S10 载荷系列以 2 Hz 扫描、速率系列以 15 nN 加载。主结论对应的具体样品厚度、载荷和扫描次数须回正文核对。",
+      "difference": "本站比较：与既有 ADF-STEM 缺陷形成／修复研究相比，本研究以 AFM 探针摩擦作为外部操控，并用结构表征追踪堆垛变化。与空间样品层错变化的证据相比，外部驱动及实验对照完全不同。",
+      "sourceAccess": "核查 ACS 目录、出版商提交至 Crossref 的在线日期及摘要，并读 ACS Figshare 公开补件 s002 的 16 页可提取正文、方法和图注。s001 工作簿仅核对身份；主论文全文和主图未取得。",
+      "sources": [
+        {
+          "label": "ACS 论文 DOI",
+          "url": "https://doi.org/10.1021/acs.nanolett.6c03979"
+        },
+        {
+          "label": "出版商登记日期及摘要",
+          "url": "https://api.crossref.org/works/10.1021/acs.nanolett.6c03979"
+        },
+        {
+          "label": "ACS 补件 s002 · 方法与补图",
+          "url": "https://acs.figshare.com/articles/journal_contribution/Friction-Driven_2D_InSe_Phase_Transition/35113310"
+        },
+        {
+          "label": "ACS 补件 s001 · 配套数据",
+          "url": "https://acs.figshare.com/articles/dataset/Friction-Driven_2D_InSe_Phase_Transition/35113307"
+        }
+      ],
+      "tags": [
+        "AFM",
+        "STEM",
+        "SAED",
+        "晶体结构"
+      ],
+      "readingReason": "适合练习把摩擦曲线、相判定和理论解释分开，并理解如何用实验对照判断探针扫描后发生了什么。",
+      "readingGuide": [
+        "先读公开 SI 的实验方法及图 S1，明确剥离样品、探针标定及不同层数黏附力对照。",
+        "随后读补图 S2 的归一化衍射强度。取得正文后配合图 4c–d 比对两种堆垛的衍射证据。",
+        "再读 S3 的 DFT 层错能及 S4、S9、S10 的环境和扫描对照，核对模型与实测各支持什么。"
+      ]
+    },
+    {
+      "id": "jain-2026-photocarrier-recombination",
+      "title": "Density-dependent photocarrier recombination in γ-InSe",
+      "titleZh": "γ-InSe 薄片中的密度依赖光生载流子复合",
+      "date": "2026-11-24",
+      "dateNote": "arXiv v1 提交 2026-11-23 20:44:47 UTC，即北京时间 2026-11-24 04:44:47；仅见 v1；arXiv 页面标 DOI 待注册，期刊正式版本未核实。本次 2026-12-01 作上期之后的表征补录。",
+      "checkedAt": "2026-12-01",
+      "publicationType": "preprint",
+      "journal": "arXiv:2611.31537v1",
+      "doi": "",
+      "url": "https://arxiv.org/abs/2611.31537",
+      "materials": [
+        "InSe",
+        "γ-InSe",
+        "h-BN"
+      ],
+      "method": "机械剥离＋飞秒瞬态反射",
+      "topics": [
+        "光谱表征",
+        "载流子输运",
+        "光生载流子复合"
+      ],
+      "question": "在 h-BN 覆盖的 γ-InSe 薄片中，注入密度如何影响瞬态光学信号和载流子复合？",
+      "design": "在石英上制备 87 nm γ-InSe 及 33 nm h-BN 盖层。AFM 校验厚度，室温 PL 定位带边发光，再扫描飞秒泵浦通量和探测能量，用差分反射跟踪动力学。",
+      "mechanism": "测量信号随注入密度饱和。作者先用经验饱和曲线将反射变化换算为体平均密度，再按一阶和有效二阶速率方程分析。载流子对湮灭是作者提出的一种可能机制，预印本未独立鉴定缺陷种类或密度。",
+      "metrics": [
+        {
+          "label": "室温 PL 峰",
+          "value": "约 1.265 eV（980 nm）",
+          "conditions": "632.8 nm 连续激光，入射 55 µW，石英背景扣除，图 2。",
+          "evidenceType": "measured"
+        },
+        {
+          "label": "有效二阶复合速率常数（拟合）",
+          "value": "3.8 × 10⁻⁶ cm³ s⁻¹",
+          "conditions": "高注入密度，室温，87 nm 样品，3.024 eV 泵浦与 1.228 eV 探测；由光学信号换算密度、再拟合图 5。",
+          "evidenceType": "author"
+        },
+        {
+          "label": "低密度下的一阶寿命（拟合）",
+          "value": "约 7 ps",
+          "conditions": "同一样品的低注入区，寿命按模型估算，不能直接作为某类缺陷的特征寿命。",
+          "evidenceType": "author"
+        }
+      ],
+      "limitations": "未同行评议；主要针对一个近块体厚度的盖层样品，换算依赖吸收率及每个吸收光子产生一对载流子的假设。没有生长批次、薄层厚度系列或直接缺陷定量对照，因此作为光谱表征补录。",
+      "reproducibility": "氩气手套箱内用胶带和 PDMS 机械剥离并转移至石英，加 h-BN 盖层后退火；正文未给退火温度和时长。室温空气中约 6 µm 光斑，410 nm 泵浦，差分反射用光电二极管与锁相检测。细节见 v1 第 II–III 节。",
+      "difference": "本站比较：既有激光 PL 工作跟踪照射诱发的表面变化；这项实验通过惰性制样和 h-BN 盖层减小退化，研究飞秒至皮秒的复合。不能把两者不同时间尺度的信号衰减等同。",
+      "sourceAccess": "已读 arXiv v1 官方版本历史、HTML 正文第 II–III 节、相关图注和拟合说明。未核实期刊版本，未独立复算或核对原始数据。",
+      "sources": [
+        {
+          "label": "arXiv 摘要与版本历史",
+          "url": "https://arxiv.org/abs/2611.31537"
+        },
+        {
+          "label": "arXiv v1 正文与图表",
+          "url": "https://arxiv.org/html/2611.31537v1"
+        }
+      ],
+      "tags": [
+        "上期后补录",
+        "预印本",
+        "AFM",
+        "PL",
+        "瞬态反射"
+      ],
+      "arxivId": "2611.31537"
+    },
+    {
+      "id": "htet-2026-mbe-ws2",
+      "title": "Substrate-dependent growth of InSe thin films on sapphire and WS2/sapphire by molecular beam epitaxy",
+      "titleZh": "蓝宝石及 WS₂/蓝宝石上 InSe 薄膜的衬底依赖 MBE 生长",
+      "date": "2026-11-18",
+      "dateNote": "AIP 期刊首次在线 2026-11-18；卷期日期登记为 2027-01-01。SSRN 相近记录公开于 2026-01-20，正式版本关系未核实。本次 2026-12-01 作上期之后的间隔期补录，独立于本期新增计数。",
+      "checkedAt": "2026-12-01",
+      "publicationType": "peer-reviewed",
+      "journal": "Journal of Vacuum Science & Technology A 45(1), 012201",
+      "doi": "10.1116/6.0005817",
+      "url": "https://doi.org/10.1116/6.0005817",
+      "materials": [
+        "InSe",
+        "γ-InSe",
+        "WS₂"
+      ],
+      "method": "分子束外延（MBE）",
+      "topics": [
+        "气相生长",
+        "晶体结构",
+        "成核",
+        "衬底效应"
+      ],
+      "question": "WS₂ 插层如何影响 c 面蓝宝石上 γ-InSe 外延薄膜的形貌和结构有序性？",
+      "design": "同温度下在裸 c 面蓝宝石与 WS₂/蓝宝石上分别用 MBE 沉积，比较三档生长时间。用 Raman、XRD 和场发射 SEM 检查结构与形貌。",
+      "mechanism": "在两类基底上，Raman 支持 γ-InSe 形成，XRD 显示 c 轴优先取向。作者把 WS₂ 侧更连续的层状域归因于范德华界面有利于成核与结构演化，并减少与蓝宝石直接作用。该因果解释来自作者，尚未核对原位成核证据。",
+      "metrics": [
+        {
+          "label": "生长温度与沉积时间",
+          "value": "400°C；30、60、120 min",
+          "conditions": "两类 c 面蓝宝石基底使用相同生长条件；摘要未给束流与真空参数。",
+          "evidenceType": "measured"
+        },
+        {
+          "label": "结构及形貌观察",
+          "value": "c 轴优先取向；WS₂ 插层样品层状域更连续",
+          "conditions": "出版商摘要报告 XRD 峰随沉积延长增强且变窄，以及 FESEM 形貌差异。未核实 FWHM、畴尺寸或器件性能数值。",
+          "evidenceType": "measured"
+        }
+      ],
+      "limitations": "正文、完整图表及补充材料未取得；摘要的 Raman 双衬底比较语句存在歧义，不据此给出基底间峰宽排序。WS₂ 上的结论限于该真空外延设计。",
+      "reproducibility": "已核实：同一 MBE 条件，400°C，三档沉积时间，c 面蓝宝石有／无 WS₂ 插层。In/Se 通量、基压、衬底预处理、WS₂ 制备与厚度等未核实。",
+      "difference": "本站比较：已有低温 MOCVD 卡关注温度和 Se/In 供给比选择化学相；该论文把变量放在真空 MBE 的界面与沉积时长。可以对照相鉴定思路，不能直接移植工艺条件。",
+      "sourceAccess": "已核实 AIP 的 DOI、Crossref 登记摘要与在线／卷期日期，出版商正文和 PDF 未取得。SSRN 作者、材料和设计高度吻合，列作可能的早期稿，按同一研究线索处理，暂不另计。",
+      "sources": [
+        {
+          "label": "AIP 论文 DOI",
+          "url": "https://doi.org/10.1116/6.0005817"
+        },
+        {
+          "label": "出版商登记日期及摘要",
+          "url": "https://api.crossref.org/works/10.1116/6.0005817"
+        },
+        {
+          "label": "SSRN 疑似早期稿 · 版本关联待核实",
+          "url": "https://doi.org/10.2139/ssrn.6102402"
+        }
+      ],
+      "tags": [
+        "上期后补录",
+        "MBE",
+        "WS₂ 插层"
+      ]
+    },
+    {
       "id": "space-inse-2026",
       "title": "Microgravity-activated high-performance van der Waals InSe ferroelectric semiconductor",
       "titleZh": "微重力激活高性能范德华 InSe 铁电半导体",
@@ -619,6 +965,78 @@
   ],
   "issues": [
     {
+      "id": "weekly-2026-12-01",
+      "title": "探针驱动的 InSe 相变与原子尺度边缘",
+      "start": "2026-11-25",
+      "end": "2026-12-01",
+      "checkedAt": "2026-12-01",
+      "status": "progress",
+      "summary": "本期核实 3 篇首次在线发表的同行评议论文。两篇以 AFM 探针研究 InSe 薄片的堆垛相变和边缘加工，一篇以局域紫外氧化调控 InSe 输运极性；后者的结构证据与加工细节仍待正文核对。另补录 11 月 18 日 MBE 生长论文和 11 月 24 日 γ-InSe 瞬态光谱预印本，两篇均不计入本期新增。可访问来源中未核实本期新的 InSe CVD 生长论文或空间／地面 InSe 气相沉积直接对照。",
+      "recommended": [
+        "ren-2026-friction-phase",
+        "wang-2026-probe-edge"
+      ],
+      "newPaperIds": [
+        "ren-2026-friction-phase",
+        "wang-2026-probe-edge",
+        "liu-2026-uv-homojunction"
+      ],
+      "searchScope": "本期 2026-11-25—2026-12-01（北京时间，含首尾七个自然日）。基线最后核查 2026-11-17，补查 11-18—11-24 的间隔期发表与上期后延迟登记或重索引；分开记录首次发表、卷期、arXiv v1 与核查日。覆盖 Crossref 题名与索引日期、arXiv、Europe PMC、ACS/IOP/AIP/Wiley 及中英文机构与出版商检索。",
+      "searchLog": [
+        {
+          "query": "Crossref 题名 InSe；期刊论文出版日 2026-11-18 至 2026-12-01，rows=100",
+          "url": "https://api.crossref.org/works?filter=from-pub-date:2026-11-18,until-pub-date:2026-12-01,type:journal-article&rows=100&query.title=InSe",
+          "result": "审查全部 5 条：本期相变、边缘加工、UV 同质结 3 条；间隔期 MBE 1 条；InSe/ZnTe 光催化条目偏离本期薄片表征与制造范围，不纳入。对每条纳入论文另查 DOI 的首次在线日。"
+        },
+        {
+          "query": "Crossref 题名 indium selenide；同一日期与类型过滤，rows=100",
+          "url": "https://api.crossref.org/works?filter=from-pub-date:2026-11-18,until-pub-date:2026-12-01,type:journal-article&rows=100&query.title=indium%20selenide",
+          "result": "返回 65 条。结果包含广义关键词命中，按题名、组成、题材与 DOI 排除非目标条目；另查关键词组合 InSe / indium selenide / microgravity 与登记日期。"
+        },
+        {
+          "query": "arXiv (all:InSe OR all:\"indium selenide\" OR all:\"indium monoselenide\") AND submittedDate:[202611171600 TO 202612011559]",
+          "url": "https://export.arxiv.org/api/query?max_results=50&search_query=(all%3AInSe%20OR%20all%3A%22indium%20selenide%22%20OR%20all%3A%22indium%20monoselenide%22)%20AND%20submittedDate%3A%5B202611171600%20TO%20202612011559%5D",
+          "result": "官方 Atom 接口返回 1 条，arXiv:2611.31537v1（北京时间 11-24 04:44:47）。另在 11 月目录核到 2611.33405v1（北京时间 11-25 04:27:54），材料为 β-In₂Se₃，不能用这一条证明 InSe 气相生长进展。"
+        },
+        {
+          "query": "Europe PMC (TITLE_ABS:\"InSe\" OR TITLE_ABS:\"indium selenide\") AND FIRST_PDATE:[2026-11-18 TO 2026-12-01]",
+          "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&query=(TITLE_ABS%3A%22InSe%22%20OR%20TITLE_ABS%3A%22indium%20selenide%22)%20AND%20FIRST_PDATE%3A%5B2026-11-18%20TO%202026-12-01%5D",
+          "result": "返回 0 条。该索引未检出 Crossref 已验证的本期材料论文，故只反映本次 Europe PMC 查询覆盖。"
+        },
+        {
+          "query": "Nano Letters 最新目录及 DOI 10.1021/acs.nanolett.6c03979 与补件",
+          "url": "https://pubs.acs.org/nalefd/latest-articles",
+          "result": "11-25 在线发表。核查摘要和 ACS s002 的全部可提取正文、方法及图注；s001 是数据表，未逐表审查。ACS 主文未取得。"
+        },
+        {
+          "query": "IOP 10.1088/2631-7990/aec2b6 与公开 SI",
+          "url": "https://iopscience.iop.org/article/10.1088/2631-7990/aec2b6",
+          "result": "已核查正文及补充材料。11-30 在线，2027-04-01 为卷期日期；边缘划刻与表征按本期新增收录。"
+        },
+        {
+          "query": "Wiley 10.1002/adfm.79973 及 AIP 10.1116/6.0005817",
+          "url": "https://api.crossref.org/works/10.1002/adfm.79973",
+          "result": "核查出版商登记日期及摘要：UV 同质结 11-30、MBE 11-18。Wiley 与 AIP 正文、图表和补件未取得。SSRN 10.2139/ssrn.6102402 与 MBE 工作高度相近但正式关系待确认，不另计。"
+        },
+        {
+          "query": "InSe + CVD／MOCVD／气相沉积，出版商和会议交叉查找",
+          "url": "https://optic2026.conf.tw/site/order/1696/SessionDetail.aspx?lang=en&sid=1696&snid=A",
+          "result": "找到 OPTIC 2026 富铟 CVD InSe 海报摘要（2026-SAT-P0102-P027，12-05 排期）。首次公开日与全文审稿状态未核实，列后续线索。综述 10.1016/j.nxmate.2026.103992 不纳入原创成果。"
+        },
+        {
+          "query": "空间／地面：Crossref 出版日与索引日；arXiv 关键词 InSe AND microgravity／space-grown／space station／spaceflight",
+          "url": "https://api.crossref.org/works/10.1038/s41467-026-70520-1",
+          "result": "Crossref 空间主题出版日查询返回 92 条，检查前 12；按索引日检查前 12，另两检索式限流。arXiv 加空间关键词查询为 0。既有 Nature Communications 卡在北京时间 11-26 重新索引，首次上线 03-12，正式版本日期 04-28。11-20 炉温场论文 10.1007/s12217-026-10309-5 仅提供天宫二号炉温与模拟，不纳入。未核实新的同工艺空间 CVD 对照。"
+        },
+        {
+          "query": "材料与近邻排除核查",
+          "url": "https://arxiv.org/abs/2611.33405",
+          "result": "β-In₂Se₃ MOCVD 预印本与 11-17 In₂Se₃ 缺陷／界面论文 10.1021/acs.jpcc.6c04310 是边界线索；11-19 InSe₀.₅Te₀.₅ 合金理论 10.1103/43p3-982p 与 11-18 InSe 纳米颗粒频率转换 10.1134/s106377612660251x 也不纳入。"
+        }
+      ],
+      "limitations": "截至 12 月 1 日北京时间约 13:08 的本次核查时点；最后一天剩余时间及未来才进入索引的条目有待后续补查。Crossref 词项命中与按相关性抽查、arXiv 分类和公开索引均有覆盖边界，部分索引查询受限。ACS 相变论文的主文和主图、本期 Wiley 同质结及间隔期 AIP 外延的正文和补充资料未取得。两篇既有空间／地面块体论文 DOI 各自独立，样品是否来自独立在轨批次仍待核实，结果不能直接外推到空间 CVD。"
+    },
+    {
       "id": "weekly-2026-11-17",
       "title": "空间对照补录 · 本期未见新原始研究",
       "start": "2026-11-11",
@@ -726,21 +1144,21 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-11-17",
+    "updatedAt": "2026-12-01",
     "coverageStart": "2018-01-01",
     "scope": "InSe 气相生长 · 结构与缺陷 · 空间／地面对照",
     "evidenceNotes": [
       "已发现并核查2026年空间/地面InSe直接对照，不能写成整个InSe领域尚无空间制造证据。",
-      "已核查第二条独立的中国空间站 InSe 空间/地面直接对照（Advanced Materials 38, e06506，2025-10-14 在线；DOI 10.1002/adma.202506506）：块体熔体生长＋背栅 FET，报告面内 1.29%、层间 3.65% 晶格膨胀与缺陷形成能升高。它同样是块体证据，不是空间 CVD 薄片实验。",
-      "该直接对照采用Bridgman块体生长后剥离；本轮检索未核实空间/地面InSe CVD直接对照，不能将块体结论等同CVD薄片结论。",
+      "已核查另一篇关于中国空间站 InSe 空间/地面直接对照（Advanced Materials 38, e06506，2025-10-14 在线；DOI 10.1002/adma.202506506）：块体熔体生长＋背栅 FET，报告面内 1.29%、层间 3.65% 晶格膨胀与缺陷形成能升高。它同样是块体证据。两篇空间对照是否使用独立在轨批次，未核实。",
+      "本次补查未核实新的空间／地面 InSe 气相沉积直接对照。既有空间 Bridgman 或熔体生长研究提供块体证据，外推到衬底直接气相生长仍待实验。",
       "2023年Materials Letters地面空间站模拟炉论文 DOI 10.1016/j.matlet.2023.133970 是地面预研：715°C、约30°C/cm、γ相R3m、腐蚀坑密度约10⁴ cm⁻²；它不是微重力实验。来源：https://www.sciencedirect.com/science/article/abs/pii/S0167577X23001556。",
-      "以上为选择性首轮文献核查，不是穷尽检索，也未据此断言2026-11某周绝无新论文。"
+      "本站为选择性文献核查，时间窗口、检索覆盖和全文访问限制见各期记录。"
     ],
     "cadence": "本部署自动更新尚未连接",
-    "scheduleStatus": "本部署自动更新尚未连接；资料截至 2026-11-17",
+    "scheduleStatus": "本部署自动更新尚未连接；资料截至 2026-12-01",
     "hostingMode": "static-public",
-    "snapshotGeneratedAt": "2026-11-17T08:20:00.000Z",
-    "snapshotStatus": "2026-11-17 由核查流程直接更新 data.json（未使用归档导出包）"
+    "snapshotGeneratedAt": "2026-12-01T05:08:04Z",
+    "snapshotStatus": "依据 GitHub main 的当前 data.json 生成 2026-12-01 核查快照。"
   },
   "storage": "static"
 }
