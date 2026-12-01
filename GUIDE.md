@@ -1,5 +1,27 @@
 # InSe 薄片生长研究动态：公开阅读版
 
+## v3 摄影版维护
+
+入口是 `index.html`，样式位于 `style.css`，各栏目、检索和论文卡片由 `app.js` 渲染。`visual.js` 管理照片过渡、计数与滚动导航。仓库可以直接发布到 GitHub Pages。
+
+### 每周更新
+
+1. 按研究核查规则更新 `data.json`，核对发表与版本日期、测试条件、来源和证据边界。
+2. 在仓库根目录运行 `python tools/subset-cjk.py --data data.json --strings tools/display-strings.txt --out fonts`。电脑已有思源黑体 SC 可变字体时，可用 `--source` 指定本机文件，如 `--source C:/Windows/Fonts/NotoSansSC-VF.ttf`。有新静态标题时把文字加入 `tools/display-strings.txt`。标题缺字时浏览器会使用系统回退字体。
+3. 同步更新纯文本阅读入口，运行 `python tools/build-reading-copy.py`。它从同一份 `data.json` 生成 `reading-copy.html`，供关闭 JavaScript 的读者查看所有论文和期次。
+4. 核对改动，审阅通过后提交。部署成功后在公开站回读本期日期、篇数与研究卡片。修改 CSS 或 JS 时更新 `index.html` 对应的 `?v=` 版本号。
+
+每周手动更新入口在本地资料根目录的 `00_每周手动更新.html`。GitHub 自动同步状态见站内页脚。
+
+### 字体与摄影资源
+
+- Geist 与 Geist Mono 来自随设计提供的字体文件，SIL OFL 许可见 `fonts/LICENSE-geist.txt` 与 `fonts/LICENSE-geist-mono.txt`。
+- 两份 InSe Display SC 标题子集由 Noto Sans SC 300/400 生成，其 SIL OFL 许可见 `fonts/LICENSE-noto-sans-sc.txt`。
+- INSE 圆点字标由设计文件中的 Doto 字形转绘，许可见 `fonts/LICENSE-doto.txt`。浏览器只使用 SVG 字标。
+- 八组黑白照片来自 `网站美术/assets/photos`，文件记录包含裁切、焦点和尺寸。`photos/photos.json` 为清单，`photos/photos.js` 为浏览器读取版本。照片是视觉示意，图片目录未附单独的来源或许可清单。增加素材时，在 `tools/grade-photos.py` 的 `PHOTOS` 中登记裁切与替代文本，把对应 JPG 放在同一源目录并执行 `python tools/grade-photos.py <源图目录>`。脚本会输出 AVIF / WebP 和两份清单。
+
+## 历史版本记录
+
 资料截至：2026-11-13。本部署自动更新尚未连接。
 
 保留研究问题、实验设计、关键机制、性能与测试条件、局限、已核实的复现方法和与既有研究的差异；每张卡片保留原始来源与访问深度。
