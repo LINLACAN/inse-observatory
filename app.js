@@ -186,7 +186,7 @@
           <p class="small">新增 ${asArray(issue?.newPaperIds).length} 篇 · 推荐精读 ${latestRecommended().length} 篇</p></div>
           <span class="go">${icon('arrow')}</span></div>
       </a>
-      <div class="v3-menu-box"><span class="mono dk">资料截至 ${dateText(state.data.meta.updatedAt)}</span><span class="small">自动更新尚未连接</span></div>
+      <div class="v3-menu-box"><a class="link" href="?view=overview#new-papers" data-candidate-link>新论文线索 ${icon('external')}</a><span class="small">每周五自动检索</span></div>
       <div class="v3-menu-box"><div><span class="mono dk">导出文献</span><p class="small">BibTeX / JSON</p></div><button class="btn sm out dk" data-action="export-papers">${icon('download')} 导出</button></div>`;
   }
 
@@ -257,6 +257,7 @@
     hydratePhotos(main);
     initReveal(main);
     refreshNavTheme();
+    mountCandidateFeed();
   }
 
   function showDialog(dialog) {
@@ -354,6 +355,15 @@
       if (previewRow && !event.relatedTarget?.closest?.('#overviewFeed')) stopFeedPreview();
     });
     $('#menuDialog').addEventListener('close', () => $('#menuToggle').setAttribute('aria-expanded', 'false'));
+    document.addEventListener('click', event => {
+      if (!event.target.closest('[data-candidate-link]') || !state.data || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      if (state.view !== 'overview') navigate('overview');
+      else closeMobile();
+      history.replaceState(null, '', location.pathname + location.search + '#new-papers');
+      $('#new-papers')?.scrollIntoView();
+      $('#new-papers')?.focus({preventScroll:true});
+    });
     if ($('#offlineData')) document.addEventListener('click', event => {
       const href = event.target.closest('a[href^="#"]')?.getAttribute('href');
       const target = href && document.getElementById(href.slice(1));
@@ -530,6 +540,13 @@
           </div>
         </div>
       </section>
+      <section class="sec ed-candidates" id="new-papers" tabindex="-1" aria-labelledby="candidatesTitle">
+        <div class="ed-candidate-heading">
+          <div><p class="mono g">Crossref / arXiv</p><h2 class="display h2" id="candidatesTitle">新论文线索</h2></div>
+          <p class="body">每周五 12:17（北京时间）自动检索。材料、主题相关性与正文证据待核查。</p>
+        </div>
+        <div class="ed-candidate-panel" data-candidate-feed aria-live="polite" aria-busy="true"><p class="small">正在读取自动检索结果…</p></div>
+      </section>
       ${topicCollection()}
       ${readingPreview()}
       <section class="sec ed-feed-section research-feed">
@@ -542,6 +559,91 @@
       </section>
       ${researchBand()}
     </div>`;
+  }
+
+  let candidateRequest, candidateObserver;
+
+  function candidateDate(value, fallback = '待核实') {
+    const date = dateISO(value);
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) ? dateText(date) : fallback;
+  }
+
+  function candidateTime(value) {
+    if (!value || !Number.isFinite(Date.parse(value))) return '';
+    const parts = new Intl.DateTimeFormat('sv-SE', {
+      timeZone:'Asia/Shanghai', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit'
+    }).format(new Date(value));
+    return parts.replace(/-/g, '.');
+  }
+
+  function candidateRow(paper) {
+    const types = {'journal-article':'期刊书目', preprint:'预印本', 'posted-content':'发布稿', unknown:'类型待核实'};
+    const version = paper.versionDate && paper.versionDate !== paper.date ? ' · 版本 ' + candidateDate(paper.versionDate) : '';
+    const identifier = paper.doi ? 'DOI ' + paper.doi : paper.arxivId ? 'arXiv:' + paper.arxivId : '';
+    const meta = [types[paper.publicationType] || types.unknown, paper.journal, paper.source, identifier].filter(Boolean).join(' · ');
+    const url = safeUrl(paper.url);
+    const title = esc(paper.title);
+    return `<li class="ed-candidate-row">
+      <div class="ed-candidate-date"><span class="mono g">${esc(paper.publicationType === 'preprint' ? '首次提交' : '发布日期')}</span><br>
+        <span>${candidateDate(paper.date)}${version}</span></div>
+      <div>${url === '#' ? `<p class="ed-candidate-title" lang="en">${title}</p>` : `<a class="ed-candidate-title" lang="en" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title} ${icon('external')}</a>`}
+        <p class="small ed-candidate-meta">${esc(meta)}</p></div>
+    </li>`;
+  }
+
+  function candidateMarkup(feed) {
+    const records = feed.candidates.filter(paper => paper && typeof paper.title === 'string' && paper.title.trim());
+    const labels = {ok:'检索完成', partial:'部分来源暂不可用', failed:'检索失败'};
+    const sources = feed.sources.map(item => item && item.name ? `${item.name} ${item.status==='ok'?'可用':'暂不可用'}` : '').filter(Boolean).join(' · ');
+    const checked = candidateTime(feed.checkedAt);
+    const previous = candidateTime(feed.lastSuccessAt);
+    const retain = feed.status === 'failed' && records.length ? '已保留上次取得的线索。' : feed.status === 'partial' && records.length ? '列表可能包含已保留的线索。' : '';
+    const note = feed.status === 'ok' ? '此次检索未发现新增候选线索。' : '本次检索范围不完整。';
+    const first = records.slice(0,6).map(candidateRow).join('');
+    const rest = records.slice(6);
+    return `<div class="ed-candidate-status">
+      <div><span class="chip">${labels[feed.status]}</span> <span class="small">${records.length} 条线索</span>
+        ${checked ? `<p class="small">最近检索 ${esc(checked)}（北京时间）</p>` : ''}</div>
+      <div class="small"><p>补查范围 ${candidateDate(feed.start,'—')} — ${candidateDate(feed.end,'—')}</p>
+        <p>${esc(sources)}</p></div>
+    </div>
+    ${feed.status !== 'ok' && (retain || previous) ? `<p class="small ed-candidate-notice">${retain} ${previous ? '上次完整检索 ' + esc(previous) + '（北京时间）。' : ''}</p>` : ''}
+    ${records.length ? `<ul class="ed-candidate-list">${first}</ul>` : `<p class="ed-candidate-empty body">${note}</p>`}
+    ${rest.length ? `<details class="ed-candidate-more"><summary>查看其余 ${rest.length} 条线索</summary><ul class="ed-candidate-list">${rest.map(candidateRow).join('')}</ul></details>` : ''}`;
+  }
+
+  function mountCandidateFeed() {
+    candidateObserver?.disconnect();
+    const panel = $('[data-candidate-feed]');
+    if (!panel) return;
+    const read = async () => {
+      try {
+        candidateRequest ||= fetch('./candidates.json', {cache:'no-cache'}).then(async response => {
+          if (!response.ok) throw new Error('candidates');
+          const data = await response.json();
+          if (data.schemaVersion !== 1 || !Array.isArray(data.sources) || !Array.isArray(data.candidates) || !['ok','partial','failed'].includes(data.status)) throw new Error('schema');
+          return data;
+        }).catch(error => { candidateRequest = undefined; throw error; });
+        const feed = await candidateRequest;
+        if (panel.isConnected) panel.innerHTML = candidateMarkup(feed);
+      } catch {
+        if (panel.isConnected) panel.innerHTML = '<p class="small">暂时无法读取自动检索结果。已核查论文与期次可继续查阅。</p>';
+      } finally {
+        panel.removeAttribute('aria-busy');
+      }
+    };
+    if (location.hash === '#new-papers') {
+      requestAnimationFrame(() => { if (panel.isConnected) $('#new-papers')?.scrollIntoView(); });
+      read();
+    } else if (candidateRequest || !('IntersectionObserver' in window)) read();
+    else {
+      candidateObserver = new IntersectionObserver(entries => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        candidateObserver?.disconnect();
+        read();
+      }, {rootMargin:'450px'});
+      candidateObserver.observe(panel);
+    }
   }
 
   function researchBand() {
@@ -618,7 +720,7 @@
       <div class="ed-about-doc">
         <aside class="ed-toc" aria-label="说明章节">
           <p class="mono g">目录</p>${sections.map(([id,title],i) => `<a href="#about-${id}"><span class="mono">${num(i + 1)}</span>${title}</a>`).join('')}
-          <div class="card"><p class="mono g">资料截至</p><p class="num">${meta.updatedAt ? dateText(meta.updatedAt).slice(5) : '—'}</p><p class="small">${esc(meta.cadence || meta.scheduleStatus || '本部署自动更新尚未连接')}</p></div>
+          <div class="card"><p class="mono g">已核查资料截至</p><p class="num">${meta.updatedAt ? dateText(meta.updatedAt).slice(5) : '—'}</p><a href="?view=overview#new-papers" data-candidate-link>新论文线索</a></div>
         </aside>
         <div>
           <section class="ed-doc-section" id="about-scope">
@@ -651,7 +753,7 @@
           <section class="ed-doc-section" id="about-storage">
             <p class="mono g">06 — Data</p><h2>收藏与导出</h2>
             <p class="lead">收藏保存在本设备，不提供跨设备账号同步。清理浏览器数据可能清除收藏；请使用 JSON 或 BibTeX 导出备份。文献导出只包含已核实的题名、来源、日期与 DOI，不补造缺失作者。</p>
-            <div class="ed-limit"><strong>当前更新方式</strong><p class="body">${esc(meta.scheduleStatus || '本部署自动更新尚未连接')}。网站读取已保存的研究资料，访客浏览、筛选和收藏不会调用模型。</p></div>
+            <div class="ed-limit"><strong>当前更新方式</strong><p class="body">GitHub 每周五自动检索 Crossref 和 arXiv，发布待核查的书目线索。研究卡片和期次随原文核查更新。</p></div>
             <div class="ed-actions">
               <button class="btn pri" data-export="json">导出 JSON ${icon('download')}</button><button class="btn out" data-export="bibtex">导出 BibTeX</button>
             </div>
@@ -954,7 +1056,7 @@
           <div class="catalog-issue">
             <p class="mono g">待核查</p>
             <h2 class="display h3">下一期研究动态</h2>
-            <p class="small">完成新的实际核查后，此处才会新增一期。 ${esc(state.data.meta.scheduleStatus || 'GitHub 自动更新尚未连接。')}</p>
+            <p class="small">完成新的原文核查后，此处才会新增一期。<a class="link" href="?view=overview#new-papers" data-candidate-link>查看自动论文线索</a></p>
           </div>
         </div>
         ${issues.map((issue, i) => {

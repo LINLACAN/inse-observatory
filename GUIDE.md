@@ -6,12 +6,18 @@
 
 ### 每周更新
 
+**新论文线索**由 GitHub Actions 每周五 12:17（北京时间）定时更新。脚本查询 Crossref 和 arXiv 的公开数据，回查近 35 天并按 DOI、arXiv 标识和规范化题名去重。本周发现的元数据保存在 `candidates.json`，与正式研究卡片和审核周报分别维护。源站请求失败时，本次检索状态会标明失败，已保留的线索仍可阅读。
+
+可以在 GitHub 的「Actions → 自动更新 InSe 论文线索」查看运行记录、手动运行或暂停。源码是 `.github/workflows/update-candidates.yml` 和 `tools/update-candidates.py`。工作流只提交 `candidates.json`，并回读公开站的实际结果。检索完全使用公开书目接口，浏览器读取仓库发布的快照。
+
+**已核查论文和研究周报**按以下流程更新。
+
 1. 按研究核查规则更新 `data.json`，核对发表与版本日期、测试条件、来源和证据边界。
 2. 在仓库根目录运行 `python tools/subset-cjk.py --data data.json --strings tools/display-strings.txt --out fonts`。电脑已有思源黑体 SC 可变字体时，可用 `--source` 指定本机文件，如 `--source C:/Windows/Fonts/NotoSansSC-VF.ttf`。有新静态标题时把文字加入 `tools/display-strings.txt`。标题缺字时浏览器会使用系统回退字体。
 3. 同步更新纯文本阅读入口，运行 `python tools/build-reading-copy.py`。它从同一份 `data.json` 生成 `reading-copy.html`，供关闭 JavaScript 的读者查看所有论文和期次。
 4. 核对改动，审阅通过后提交。部署成功后在公开站回读本期日期、篇数与研究卡片。修改 CSS 或 JS 时更新 `index.html` 对应的 `?v=` 版本号。
 
-每周手动更新入口在本地资料根目录的 `00_每周手动更新.html`。GitHub 自动同步状态见站内页脚。
+每周手动更新入口在本地资料根目录的 `00_每周手动更新.html`。原 Sites 周更单独运行。
 
 ### 字体与摄影资源
 

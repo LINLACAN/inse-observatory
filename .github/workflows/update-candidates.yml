@@ -1,0 +1,72 @@
+name: 自动更新 InSe 论文线索
+
+on:
+  schedule:
+    # Friday 12:17 in Beijing (UTC+08:00 throughout the year).
+    - cron: "17 4 * * 5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-candidates.yml"
+      - "tools/update-candidates.py"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: weekly-inse-candidates
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read the current main branch
+        uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - name: Collect and save bibliographic leads
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2; do
+            python3 tools/update-candidates.py --data data.json --output candidates.json
+            git add -- candidates.json
+            if git diff --cached --quiet; then
+              break
+            fi
+            git commit -m "Update InSe literature leads"
+            if git push origin HEAD:refs/heads/main; then
+              break
+            fi
+            if [ "$attempt" = 2 ]; then
+              exit 1
+            fi
+            git fetch origin main
+            git -c advice.detachedHead=false switch --detach origin/main
+          done
+
+      # An app-token push does not auto-trigger the legacy branch build.
+      - name: Request the Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq .status
+
+      - name: Verify the published snapshot
+        run: |
+          scratch="$(mktemp)"
+          trap 'rm -f "$scratch"' EXIT
+          for attempt in $(seq 1 24); do
+            if curl --silent --fail --max-time 10 --output "$scratch" "https://linlacan.github.io/inse-observatory/candidates.json?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}" &&
+              cmp --silent candidates.json "$scratch"; then
+              echo "The verified snapshot is live."
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "::error::The public snapshot did not match the generated file."
+          exit 1

@@ -1677,3 +1677,30 @@ body.dialog-open { overflow: hidden; }
   .compare-controls #differencesOnly::before, .compare-plus, .search-dialog .search-result,
   .search-dialog .search-result > svg { transition: none; }
 }
+
+/* Public database leads */
+.ed-candidates {scroll-margin-top:90px; padding-top:0}
+.ed-candidate-heading {display:flex; justify-content:space-between; align-items:end; gap:16px 36px; margin-bottom:22px}
+.ed-candidate-heading .mono {margin-bottom:6px}
+.ed-candidate-heading .body {max-width:29em}
+.ed-candidate-panel {background:var(--white); border-radius:var(--r-lg); padding:clamp(18px, 3vw, 36px)}
+.ed-candidate-status {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:start; gap:12px 36px; color:var(--g4)}
+.ed-candidate-status .chip {margin-right:8px}
+.ed-candidate-status p {margin-top:4px}
+.ed-candidate-list {list-style:none; margin:0; padding:0}
+.ed-candidate-panel > .ed-candidate-list {margin-top:20px}
+.ed-candidate-row {display:grid; grid-template-columns:minmax(140px, 16%) minmax(0,1fr); gap:8px 24px; padding:15px 0; border-top:1px solid var(--g2)}
+.ed-candidate-date {color:var(--g4); font-size:13px; font-variant-numeric:tabular-nums}
+.ed-candidate-title {color:var(--ink); font-size:17px; font-weight:500; overflow-wrap:anywhere}
+a.ed-candidate-title:hover {text-decoration:underline; text-underline-offset:0.2em}
+.ed-candidate-title svg {width:14px; height:14px; vertical-align:-1px}
+.ed-candidate-meta {margin-top:3px}
+.ed-candidate-notice,.ed-candidate-empty {margin-top:14px; color:var(--g4)}
+.ed-candidate-more summary {cursor:pointer; border-top:1px solid var(--g2); padding:12px 0 0; color:var(--ink)}
+.ed-candidate-more[open] summary {padding-bottom:12px}
+@media (max-width:767px) {
+  .ed-candidate-heading {align-items:start; flex-direction:column}
+  .ed-candidate-row {grid-template-columns:minmax(0,1fr)}
+  .ed-candidate-date br {display:none}
+  .ed-candidate-date .mono {margin-right:6px}
+}
