@@ -6,7 +6,7 @@
 
 ### 每周更新
 
-**新论文线索**由 GitHub Actions 每周五 12:17（北京时间）定时更新。脚本查询 Crossref 和 arXiv 的公开数据，回查近 35 天并按 DOI、arXiv 标识和规范化题名去重。本周发现的元数据保存在 `candidates.json`，与正式研究卡片和审核周报分别维护。源站请求失败时，本次检索状态会标明失败，已保留的线索仍可阅读。
+**新论文线索**由 GitHub Actions 每周五 12:17（北京时间）定时更新。脚本查询 Crossref 和 arXiv 的公开数据，回查近 35 天并按 DOI、arXiv 标识和规范化题名去重。arXiv 的 Atom 接口不可用时补查 DataCite 的 arXiv DOI 登记记录，并标明检索覆盖限制。线索保存在 `candidates.json`，与正式研究卡片和审核周报分别维护。源站请求失败时，页面会标明受影响来源，已取得的线索仍可阅读。
 
 可以在 GitHub 的「Actions → 自动更新 InSe 论文线索」查看运行记录、手动运行或暂停。源码是 `.github/workflows/update-candidates.yml` 和 `tools/update-candidates.py`。工作流只提交 `candidates.json`，并回读公开站的实际结果。检索完全使用公开书目接口，浏览器读取仓库发布的快照。
 

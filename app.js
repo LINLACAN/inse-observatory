@@ -578,14 +578,14 @@
 
   function candidateRow(paper) {
     const types = {'journal-article':'期刊书目', preprint:'预印本', 'posted-content':'发布稿', unknown:'类型待核实'};
-    const version = paper.versionDate && paper.versionDate !== paper.date ? ' · 版本 ' + candidateDate(paper.versionDate) : '';
+    const version = paper.versionDate ? ' · 版本 ' + [paper.versionLabel, candidateDate(paper.versionDate)].filter(Boolean).join(' ') : '';
     const identifier = paper.doi ? 'DOI ' + paper.doi : paper.arxivId ? 'arXiv:' + paper.arxivId : '';
     const meta = [types[paper.publicationType] || types.unknown, paper.journal, paper.source, identifier].filter(Boolean).join(' · ');
     const url = safeUrl(paper.url);
     const title = esc(paper.title);
     return `<li class="ed-candidate-row">
       <div class="ed-candidate-date"><span class="mono g">${esc(paper.publicationType === 'preprint' ? '首次提交' : '发布日期')}</span><br>
-        <span>${candidateDate(paper.date)}${version}</span></div>
+        <span>${candidateDate(paper.date)}${esc(version)}</span></div>
       <div>${url === '#' ? `<p class="ed-candidate-title" lang="en">${title}</p>` : `<a class="ed-candidate-title" lang="en" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${title} ${icon('external')}</a>`}
         <p class="small ed-candidate-meta">${esc(meta)}</p></div>
     </li>`;
@@ -594,7 +594,11 @@
   function candidateMarkup(feed) {
     const records = feed.candidates.filter(paper => paper && typeof paper.title === 'string' && paper.title.trim());
     const labels = {ok:'检索完成', partial:'部分来源暂不可用', failed:'检索失败'};
-    const sources = feed.sources.map(item => item && item.name ? `${item.name} ${item.status==='ok'?'可用':'暂不可用'}` : '').filter(Boolean).join(' · ');
+    const sources = feed.sources.map(item => {
+      if (!item?.name) return '';
+      const status = item.message || (item.status === 'ok' ? '可用' : '暂不可用');
+      return `${item.name} ${status}`;
+    }).filter(Boolean).join(' · ');
     const checked = candidateTime(feed.checkedAt);
     const previous = candidateTime(feed.lastSuccessAt);
     const retain = feed.status === 'failed' && records.length ? '已保留上次取得的线索。' : feed.status === 'partial' && records.length ? '列表可能包含已保留的线索。' : '';

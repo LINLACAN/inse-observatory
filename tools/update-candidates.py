@@ -19,6 +19,7 @@ from xml.etree import ElementTree
 BEIJING = timezone(timedelta(hours=8))
 CROSSREF = "https://api.crossref.org/works"
 ARXIV = "https://export.arxiv.org/api/query"
+DATACITE = "https://api.datacite.org/dois"
 SOURCE_NAMES = ("Crossref", "arXiv")
 LIMIT = 100
 ATOM = {"a": "http://www.w3.org/2005/Atom", "arxiv": "http://arxiv.org/schemas/atom",
@@ -104,6 +105,17 @@ def exact_date(value):
         return ""
 
 
+def arxiv_date(value):
+    """Convert timestamped arXiv event dates to the review calendar."""
+    try:
+        timestamp = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if timestamp.tzinfo is not None:
+            return timestamp.astimezone(BEIJING).date().isoformat()
+    except (AttributeError, ValueError):
+        return ""
+    return exact_date(value)
+
+
 def crossref_date(record):
     keys = ("posted", "published-online", "published", "issued", "published-print")
     if record.get("type") != "posted-content":
@@ -168,8 +180,8 @@ def arxiv_candidate(entry, start, end):
         return plain("".join(node.itertext())) if node is not None else ""
 
     title = get("a:title")
-    published = exact_date(get("a:published"))
-    revised = exact_date(get("a:updated"))
+    published = arxiv_date(get("a:published"))
+    revised = arxiv_date(get("a:updated"))
     arxiv_id = arxiv_key(get("a:id"))
     if not title or not published or not arxiv_id or not start <= max(published, revised) <= end:
         return None
@@ -185,6 +197,59 @@ def arxiv_candidate(entry, start, end):
     doi = doi_key(get("arxiv:doi"))
     if doi:
         candidate["doi"] = doi
+    return candidate
+
+
+def datacite_candidate(record, start, end):
+    """Use only versioned dates explicitly deposited in an arXiv DOI record."""
+    attributes = record.get("attributes", {})
+    doi = doi_key(attributes.get("doi"))
+    arxiv_id = arxiv_key(doi)
+    if not doi.startswith("10.48550/arxiv.") or not arxiv_id:
+        return None
+    titles = attributes.get("titles") or []
+    title = plain(titles[0].get("title")) if titles else ""
+    abstract = " ".join(
+        plain(description.get("description"))
+        for description in attributes.get("descriptions", [])
+        if description.get("descriptionType") == "Abstract"
+    )
+    if not title or not is_relevant(title, abstract):
+        return None
+    submitted, updated = {}, {}
+    for entry in attributes.get("dates", []):
+        version = re.fullmatch(r"v([1-9]\d*)", entry.get("dateInformation") or "")
+        event = arxiv_date(entry.get("date"))
+        if not version or not event:
+            continue
+        if entry.get("dateType") == "Submitted":
+            submitted[int(version[1])] = event
+        elif entry.get("dateType") == "Updated":
+            updated[int(version[1])] = event
+    published = submitted.get(1)
+    if not published:
+        return None
+    versions = updated | submitted
+    latest = max(versions)
+    revised = versions[latest]
+    if not start <= max(published, revised) <= end:
+        return None
+    candidate = {
+        "id": "arxiv:" + arxiv_id, "title": title[:500], "publicationType": "preprint",
+        "date": published, "doi": doi, "arxivId": arxiv_id,
+        "url": "https://arxiv.org/abs/" + arxiv_id, "source": "arXiv / DataCite",
+    }
+    if latest > 1 and revised >= published:
+        candidate["versionDate"] = revised
+        candidate["versionLabel"] = f"v{latest}"
+    # The publisher DOI connects an arXiv preprint to the corresponding journal work.
+    publication = next((
+        key for relation in attributes.get("relatedIdentifiers", [])
+        if relation.get("relationType") in ("IsPreprintOf", "IsIdenticalTo")
+        if (key := doi_key(relation.get("relatedIdentifier"))) and not key.startswith("10.48550/")
+    ), "")
+    if publication:
+        candidate["doi"] = publication
     return candidate
 
 
@@ -249,6 +314,19 @@ def find_arxiv(start, end):
     return [candidate for entry in entries if (candidate := arxiv_candidate(entry, start, end))]
 
 
+def find_arxiv_datacite(start, end):
+    params = {"prefix": "10.48550", "query": 'titles.title:(InSe OR "indium selenide" OR "indium monoselenide")',
+              "sort": "-updated", "page[size]": 100}
+    try:
+        response = json.loads(fetch(DATACITE, params, "application/vnd.api+json"))
+        records = response["data"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise SourceError("invalid DataCite response") from exc
+    if not isinstance(records, list) or response.get("errors"):
+        raise SourceError("invalid DataCite response")
+    return [candidate for record in records if (candidate := datacite_candidate(record, start, end))]
+
+
 def identities(record):
     keys = set()
     title = title_key(record.get("title"))
@@ -306,21 +384,35 @@ def locate(checked, days, curated, previous):
     end = checked.date().isoformat()
     now = checked.isoformat(timespec="seconds")
     sources, collected = [], []
+    used_fallback = False
     for name, discover in (("Crossref", find_crossref), ("arXiv", find_arxiv)):
+        report = {"name": name, "status": "ok", "count": 0}
         try:
             records = discover(start, end)
         except SourceError as exc:
             print(f"{name}: {exc}", file=sys.stderr)
-            sources.append({"name": name, "status": "failed", "count": 0})
-        else:
-            sources.append({"name": name, "status": "ok", "count": len(merge_candidates(records, curated))})
-            collected.extend(records)
+            report["status"] = "failed"
+            records = []
+            if name == "arXiv":
+                try:
+                    records = find_arxiv_datacite(start, end)
+                except SourceError as fallback_exc:
+                    print(f"arXiv / DataCite: {fallback_exc}", file=sys.stderr)
+                    report["message"] = "Atom 与 DataCite 均暂不可用"
+                else:
+                    report["status"] = "ok"
+                    report["message"] = "Atom 接口暂不可用，已通过 DataCite 补查 arXiv 登记记录"
+                    used_fallback = True
+        report["count"] = len(merge_candidates(records, curated))
+        sources.append(report)
+        collected.extend(records)
 
     successes = sum(source["status"] == "ok" for source in sources)
     old = previous.get("candidates", [])
-    if successes == len(SOURCE_NAMES):
+    complete = successes == len(SOURCE_NAMES) and not used_fallback
+    if complete:
         old = [record for record in old if newest(record) >= start]
-    status = "ok" if successes == len(SOURCE_NAMES) else "partial" if successes else "failed"
+    status = "ok" if complete else "partial" if successes else "failed"
     snapshot = {"schemaVersion": 1, "checkedAt": now, "start": start, "end": end, "status": status,
                 "sources": sources, "candidates": merge_candidates([*collected, *old], curated)}
     last_success = now if status == "ok" else previous.get("lastSuccessAt")
