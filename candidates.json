@@ -1,20 +1,19 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-02T13:34:14+08:00",
-  "start": "2026-10-29",
-  "end": "2026-12-02",
-  "status": "partial",
+  "checkedAt": "2026-12-04T21:54:02+08:00",
+  "start": "2026-10-31",
+  "end": "2026-12-04",
+  "status": "ok",
   "sources": [
     {
       "name": "Crossref",
       "status": "ok",
-      "count": 3
+      "count": 2
     },
     {
       "name": "arXiv",
       "status": "ok",
-      "count": 0,
-      "message": "Atom 接口暂不可用，已通过 DataCite 补查 arXiv 登记记录"
+      "count": 0
     }
   ],
   "candidates": [
@@ -37,16 +36,7 @@
       "url": "https://doi.org/10.1002/adfm.79396",
       "source": "Crossref",
       "journal": "Advanced Functional Materials"
-    },
-    {
-      "id": "doi:10.1088/2053-1591/aeb3d2",
-      "title": "Thermal crystallization of amorphous InSe thin films: phase evolution and spatial inhomogeneity",
-      "publicationType": "journal-article",
-      "date": "2026-10-30",
-      "doi": "10.1088/2053-1591/aeb3d2",
-      "url": "https://doi.org/10.1088/2053-1591/aeb3d2",
-      "source": "Crossref",
-      "journal": "Materials Research Express"
     }
-  ]
+  ],
+  "lastSuccessAt": "2026-12-04T21:54:02+08:00"
 }
