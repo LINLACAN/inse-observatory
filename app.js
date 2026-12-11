@@ -757,7 +757,7 @@
           <section class="ed-doc-section" id="about-storage">
             <p class="mono g">06 — Data</p><h2>收藏与导出</h2>
             <p class="lead">收藏保存在本设备，不提供跨设备账号同步。清理浏览器数据可能清除收藏；请使用 JSON 或 BibTeX 导出备份。文献导出只包含已核实的题名、来源、日期与 DOI，不补造缺失作者。</p>
-            <div class="ed-limit"><strong>当前更新方式</strong><p class="body">GitHub 每周五自动检索 Crossref 和 arXiv，发布待核查的书目线索。研究卡片和期次随原文核查更新。</p></div>
+            <div class="ed-limit"><strong>当前更新方式</strong><p class="body">每周五同步已完成原文核查的研究卡片与周报。Crossref 和 arXiv 检索到的待核查线索单独发布。资料截至日期来自最新一期的核查日期。</p></div>
             <div class="ed-actions">
               <button class="btn pri" data-export="json">导出 JSON ${icon('download')}</button><button class="btn out" data-export="bibtex">导出 BibTeX</button>
             </div>

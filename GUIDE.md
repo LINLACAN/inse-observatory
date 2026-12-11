@@ -6,18 +6,13 @@
 
 ### 每周更新
 
-**新论文线索**由 GitHub Actions 每周五 12:17（北京时间）定时更新。脚本查询 Crossref 和 arXiv 的公开数据，回查近 35 天并按 DOI、arXiv 标识和规范化题名去重。arXiv 的 Atom 接口不可用时补查 DataCite 的 arXiv DOI 登记记录，并标明检索覆盖限制。线索保存在 `candidates.json`，与正式研究卡片和审核周报分别维护。源站请求失败时，页面会标明受影响来源，已取得的线索仍可阅读。
+GitHub 的「Actions → 每周发布 InSe 研究动态」在每周五 12:17（北京时间）运行。18:47 补同步一次，用于接收较晚完成的核查。也可从该工作流手动运行。
 
-可以在 GitHub 的「Actions → 自动更新 InSe 论文线索」查看运行记录、手动运行或暂停。源码是 `.github/workflows/update-candidates.yml` 和 `tools/update-candidates.py`。工作流只提交 `candidates.json`，并回读公开站的实际结果。检索完全使用公开书目接口，浏览器读取仓库发布的快照。
+**已核查论文与周报**从核查站的公开资料读取，并按 DOI、arXiv 标识和题名合入 `data.json`。同步保留本站已有论文、期次和稳定编号，仅发布通过核查的条目。首页期号、资料截至、论文篇数和覆盖年份，与精读、档案、说明及论文导出都以这份数据为准。纯文本阅读页随同一份数据重新生成。
 
-**已核查论文和研究周报**按以下流程更新。
+**新论文线索**仍使用 Crossref、arXiv 和必要时的 DataCite 回查近 35 天，单独保存在 `candidates.json`。线索需要核对原文才能收录为论文卡片或计作周报进展。
 
-1. 按研究核查规则更新 `data.json`，核对发表与版本日期、测试条件、来源和证据边界。
-2. 在仓库根目录运行 `python tools/subset-cjk.py --data data.json --strings tools/display-strings.txt --out fonts`。电脑已有思源黑体 SC 可变字体时，可用 `--source` 指定本机文件，如 `--source C:/Windows/Fonts/NotoSansSC-VF.ttf`。有新静态标题时把文字加入 `tools/display-strings.txt`。标题缺字时浏览器会使用系统回退字体。
-3. 同步更新纯文本阅读入口，运行 `python tools/build-reading-copy.py`。它从同一份 `data.json` 生成 `reading-copy.html`，供关闭 JavaScript 的读者查看所有论文和期次。
-4. 核对改动，审阅通过后提交。部署成功后在公开站回读本期日期、篇数与研究卡片。修改 CSS 或 JS 时更新 `index.html` 对应的 `?v=` 版本号。
-
-每周手动更新入口在本地资料根目录的 `00_每周手动更新.html`。原 Sites 周更单独运行。
+工作流把三份发布文件一起提交，并逐一从公开站回读校验。已核查数据读取或校验失败时，保留上次发布的资料和核查日期，具体错误可查看 Actions 记录。
 
 ### 字体与摄影资源
 
