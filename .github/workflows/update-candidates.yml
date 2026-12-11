@@ -1,15 +1,20 @@
-name: 自动更新 InSe 论文线索
+name: 每周发布 InSe 研究动态
 
 on:
   schedule:
     # Friday 12:17 in Beijing (UTC+08:00 throughout the year).
     - cron: "17 4 * * 5"
+    # Catch a reviewed issue that arrived after the first publication attempt.
+    - cron: "47 10 * * 5"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ".github/workflows/update-candidates.yml"
       - "tools/update-candidates.py"
+      - "tools/sync-reviewed.py"
+      - "tools/build-reading-copy.py"
+      - "data.json"
 
 permissions:
   contents: write
@@ -22,24 +27,41 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - name: Read the current main branch
         uses: actions/checkout@v6
         with:
           ref: main
 
-      - name: Collect and save bibliographic leads
+      - name: Check reviewed catalog synchronization
+        run: python3 -m unittest discover -s tools -p 'test_sync_reviewed.py'
+
+      - name: Save reviewed issues, leads, and the text-only reading page
+        id: sync
+        env:
+          REVIEWED_RETRY_ONLY: ${{ github.event.schedule == '47 10 * * 5' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sync_args=(--data data.json)
+          if [ "$REVIEWED_RETRY_ONLY" = true ]; then
+            sync_args+=(--expect-current-week)
+          fi
           for attempt in 1 2; do
-            python3 tools/update-candidates.py --data data.json --output candidates.json
-            git add -- candidates.json
+            reviewed_ok=true
+            if ! python3 tools/sync-reviewed.py "${sync_args[@]}"; then
+              reviewed_ok=false
+            fi
+            python3 tools/build-reading-copy.py
+            if [ "$REVIEWED_RETRY_ONLY" != true ] || ! git diff --quiet -- data.json; then
+              python3 tools/update-candidates.py --data data.json --output candidates.json
+            fi
+            git add -- data.json reading-copy.html candidates.json
             if git diff --cached --quiet; then
               break
             fi
-            git commit -m "Update InSe literature leads"
+            git commit -m "Publish weekly InSe research update"
             if git push origin HEAD:refs/heads/main; then
               break
             fi
@@ -49,6 +71,7 @@ jobs:
             git fetch origin main
             git -c advice.detachedHead=false switch --detach origin/main
           done
+          echo "reviewed_ok=$reviewed_ok" >> "$GITHUB_OUTPUT"
 
       # An app-token push does not auto-trigger the legacy branch build.
       - name: Request the Pages build
@@ -56,17 +79,30 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" --jq .status
 
-      - name: Verify the published snapshot
+      - name: Verify all public research snapshots
         run: |
           scratch="$(mktemp)"
           trap 'rm -f "$scratch"' EXIT
           for attempt in $(seq 1 24); do
-            if curl --silent --fail --max-time 10 --output "$scratch" "https://linlacan.github.io/inse-observatory/candidates.json?run=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${attempt}" &&
-              cmp --silent candidates.json "$scratch"; then
-              echo "The verified snapshot is live."
+            all_match=true
+            for file in data.json reading-copy.html candidates.json; do
+              if ! curl --silent --fail --max-time 10 --output "$scratch" "https://linlacan.github.io/inse-observatory/$file?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$attempt" ||
+                ! cmp --silent "$file" "$scratch"; then
+                all_match=false
+                break
+              fi
+            done
+            if [ "$all_match" = true ]; then
+              echo "Reviewed papers, weekly issues, text-only reading page and leads are live."
               exit 0
             fi
             sleep 8
           done
-          echo "::error::The public snapshot did not match the generated file."
+          echo "::error::The public site did not serve every verified research snapshot."
+          exit 1
+
+      - name: Report a missing or unavailable reviewed issue
+        if: steps.sync.outputs.reviewed_ok != 'true'
+        run: |
+          echo "::error::The previous reviewed date was retained. See the synchronization step for the source error."
           exit 1
