@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-11T23:42:37+08:00",
-  "start": "2026-11-07",
-  "end": "2026-12-11",
+  "checkedAt": "2026-12-12T04:58:16+08:00",
+  "start": "2026-11-08",
+  "end": "2026-12-12",
   "status": "ok",
   "sources": [
     {
       "name": "Crossref",
       "status": "ok",
-      "count": 2
+      "count": 3
     },
     {
       "name": "arXiv",
@@ -17,6 +17,16 @@
     }
   ],
   "candidates": [
+    {
+      "id": "doi:10.1103/345c-66fk",
+      "title": "Competing structural phases with distinct electronic properties in epitaxial InSe on Ag(111)",
+      "publicationType": "journal-article",
+      "date": "2026-12-11",
+      "doi": "10.1103/345c-66fk",
+      "url": "https://doi.org/10.1103/345c-66fk",
+      "source": "Crossref",
+      "journal": "Physical Review B"
+    },
     {
       "id": "doi:10.1038/s41928-026-01766-2",
       "title": "Publisher Correction: Solution-processed wafer-scale indium selenide semiconductor thin films with high mobilities",
@@ -47,5 +57,5 @@
       "journal": "Laser & Photonics Reviews"
     }
   ],
-  "lastSuccessAt": "2026-12-11T23:42:37+08:00"
+  "lastSuccessAt": "2026-12-12T04:58:16+08:00"
 }
