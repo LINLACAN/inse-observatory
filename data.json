@@ -965,6 +965,109 @@
   ],
   "issues": [
     {
+      "id": "weekly-2026-12-11",
+      "title": "2026年第50周 · InSe 研究动态",
+      "start": "2026-12-05",
+      "end": "2026-12-11",
+      "checkedAt": "2026-12-11",
+      "status": "no-major-progress",
+      "summary": "本期无重大进展（在本次已核查来源范围内）。发现值得优先跟进的新线索：上海电机学院报道空间站返回InSe晶体用于甘氨酸电合成，论文DOI 10.1016/j.jcis.2026.142149；出版商原文与DOI本次访问失败，发表日期、实验和性能尚不能按本站原文标准核实，因此暂不计作已核实进展或新增论文卡。回溯精读2026-03-12空间／地面Bridgman研究及2026-01-25低温MOCVD研究：先分别看图1的生长对照和温度—前驱体比例相图，再核查TEM结构、测试条件及补充材料；注意块体结果不能外推为空间CVD证据，THz模型迁移率不是FET迁移率。",
+      "recommended": [
+        "space-inse-2026",
+        "gunkel-2026-mocvd"
+      ],
+      "newPaperIds": [],
+      "searchScope": "2026-12-05—12-11，并补查12月4日上次核查后的索引延迟；选择性检索出版商、DOI与arXiv索引，主题为InSe CVD/MOCVD与气相沉积、晶体结构缺陷、空间微重力及地面制造。不保证穷尽。",
+      "searchLog": [
+        {
+          "query": "InSe growth CVD MOCVD December 2026",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/smll.202510911",
+          "result": "已收录地面低温MOCVD研究，出版商首次发表2026-01-25；不算本期新论文。"
+        },
+        {
+          "query": "InSe microgravity defect glycine nitrate space-grown",
+          "url": "https://doi.org/10.1016/j.jcis.2026.142149",
+          "result": "检出候选原始论文；DOI与出版商原文在本次工具中未能访问。上海电机学院2026-12-09报道其为空间站返回InSe用于电催化；第三方索引给出12月5日，但发表日期和指标未经出版商原文验证，仅列线索，暂不收录或作为已核实性能。不能将该线索认作空间CVD。"
+        },
+        {
+          "query": "InSe microgravity space station ground Bridgman",
+          "url": "https://www.nature.com/articles/s41467-026-70520-1",
+          "result": "已收录2026-03-12原始研究，Bridgman空间／地面块体对照后剥离；与催化候选论文是否使用相同晶体批次尚未核实，不能视为同一工作。"
+        },
+        {
+          "query": "InSe thin film publication correction 2026 December",
+          "url": "https://www.nature.com/articles/s41928-026-01766-2",
+          "result": "出版商2026-12-10发布更正，关联2025-02-03溶液法原论文；不是新增独立原始研究，当前更正正文受订阅限制，修改的具体内容未核实。"
+        },
+        {
+          "query": "site:arxiv.org InSe growth deposition defects",
+          "url": "https://arxiv.org/search/?query=InSe&searchtype=all&order=-announced_date_first",
+          "result": "搜索与文献索引返回既有及其他材料结果，未核实本期符合范围的新预印本；覆盖可能有缺口。"
+        },
+        {
+          "query": "InSe versus In2Se3 crystal phase",
+          "url": "https://www.nature.com/articles/s41467-026-72553-y",
+          "result": "检索出现2026年κ-In₂Se₃研究，材料不同，不计为InSe薄片新进展。"
+        }
+      ],
+      "limitations": "本期搜索为选择性检索，索引可能遗漏或延迟。空间催化候选的出版商与DOI访问失败，未读原文、方法或补充材料；第三方索引日期及学校新闻仅作为检索线索，不作性能的唯一证据。出版商更正正文订阅受限。未核实到重大进展不意味着该领域没有进展。",
+      "reviewedSource": "https://inse-research-observatory.justblanket.chatgpt.site/api/data"
+    },
+    {
+      "id": "weekly-2026-12-04",
+      "title": "2026年第49周 · InSe 研究动态",
+      "start": "2026-11-28",
+      "end": "2026-12-04",
+      "checkedAt": "2026-12-04",
+      "status": "no-major-progress",
+      "summary": "本期无重大进展（在本次已核查来源范围内）。未核实11月28日至12月4日或上次核查后符合范围的新原始研究。回溯推荐2018年InSe单层CVD与2024年MOCVD相控制论文，均非本周发表。前者适合入门生长及器件，先看生长示意与薄膜表征、再看器件图；后者适合比较温度和供给比如何影响相选择，先看相图及Raman/XRD。两篇均需回原文核对完整条件及补充材料，无法以现有摘要独立复现。",
+      "recommended": [
+        "chang-2018-monolayer",
+        "endo-2024-phase"
+      ],
+      "newPaperIds": [],
+      "searchScope": "2026-11-28—12-04，补查11月27日上次核查之后的索引延迟；选择性检索InSe CVD/MOCVD及气相生长、结构与缺陷、空间微重力与地面制造。使用出版商、DOI和arXiv搜索索引；不保证穷尽。",
+      "searchLog": [
+        {
+          "query": "InSe CVD MOCVD growth December 2026",
+          "url": "https://onlinelibrary.wiley.com/doi/10.1002/smll.202510911",
+          "result": "检出已收录低温MOCVD原始研究；出版商首次发表2026-01-25，不计本期新成果。"
+        },
+        {
+          "query": "InSe MOCVD phase-controlled growth temperature VI III",
+          "url": "https://doi.org/10.1016/j.jcrysgro.2024.127612",
+          "result": "回溯推荐已收录2024年相选择论文；上期记录为卷期日期，首次在线日期未核实。"
+        },
+        {
+          "query": "InSe monolayer CVD thin film growth",
+          "url": "https://doi.org/10.1002/smll.201802351",
+          "result": "回溯推荐已收录2018-08-28首次发表的单层生长论文，历史结果非本周新增。"
+        },
+        {
+          "query": "indium selenide InSe defects growth December 2026",
+          "url": "https://pubs.acs.org/doi/10.1021/acsaom.5c00423",
+          "result": "检出紫外缺陷工程论文，ACS显示在线发表2025-11-25；InSe与GaSe样品均有PL，光栅示例为GaSe。非本期成果。"
+        },
+        {
+          "query": "InSe microgravity space station ground Bridgman",
+          "url": "https://www.nature.com/articles/s41467-026-70520-1",
+          "result": "2026-03-12出版的既有空间站与地面对照采用Bridgman块体生长，剥离后表征；不可当空间CVD证据。"
+        },
+        {
+          "query": "site:arxiv.org InSe vapor deposition growth defects",
+          "url": "https://arxiv.org/search/?query=InSe&searchtype=all&order=-announced_date_first",
+          "result": "搜索与全文索引返回旧预印本和其他材料；已收录MOCVD期刊版按题目和DOI去重，未核实本期新预印本。"
+        },
+        {
+          "query": "InSe phase growth molecular beam epitaxy sapphire",
+          "url": "https://www.nature.com/articles/s43246-026-01274-y",
+          "result": "发现历史MBE相生长候选线索；出版商正文访问返回错误，发表日期和完整方法未核实，本期不纳入新卡。"
+        }
+      ],
+      "limitations": "选择性检索受搜索索引覆盖与延迟影响，不能证明整个领域没有进展。部分候选仅核对摘要和发表记录；Nature候选正文访问失败，候选补充材料未系统阅读。历史推荐的来源阅读深度及复现缺口见既有卡片；器件与材料结果不得跨测试方法直接排序。",
+      "reviewedSource": "https://inse-research-observatory.justblanket.chatgpt.site/api/data"
+    },
+    {
       "id": "weekly-2026-12-01",
       "title": "探针驱动的 InSe 相变与原子尺度边缘",
       "start": "2026-11-25",
@@ -1144,7 +1247,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-01",
+    "updatedAt": "2026-12-11",
     "coverageStart": "2018-01-01",
     "scope": "InSe 气相生长 · 结构与缺陷 · 空间／地面对照",
     "evidenceNotes": [
@@ -1154,11 +1257,15 @@
       "2023年Materials Letters地面空间站模拟炉论文 DOI 10.1016/j.matlet.2023.133970 是地面预研：715°C、约30°C/cm、γ相R3m、腐蚀坑密度约10⁴ cm⁻²；它不是微重力实验。来源：https://www.sciencedirect.com/science/article/abs/pii/S0167577X23001556。",
       "本站为选择性文献核查，时间窗口、检索覆盖和全文访问限制见各期记录。"
     ],
-    "cadence": "本部署自动更新尚未连接",
-    "scheduleStatus": "本部署自动更新尚未连接；资料截至 2026-12-01",
+    "cadence": "每周五（北京时间）",
+    "scheduleStatus": "每周同步已核查论文与周报",
     "hostingMode": "static-public",
-    "snapshotGeneratedAt": "2026-12-01T05:08:04Z",
-    "snapshotStatus": "依据 GitHub main 的当前 data.json 生成 2026-12-01 核查快照。"
+    "snapshotGeneratedAt": "2026-12-11T15:05:52+00:00",
+    "snapshotStatus": "已核查资料截至 2026-12-11，检索范围见更新档案。",
+    "reviewedSync": {
+      "source": "https://inse-research-observatory.justblanket.chatgpt.site/api/data",
+      "after": "2026-12-01"
+    }
   },
   "storage": "static"
 }
