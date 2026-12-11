@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-04T21:54:02+08:00",
-  "start": "2026-10-31",
-  "end": "2026-12-04",
+  "checkedAt": "2026-12-11T23:42:37+08:00",
+  "start": "2026-11-07",
+  "end": "2026-12-11",
   "status": "ok",
   "sources": [
     {
@@ -13,10 +13,29 @@
     {
       "name": "arXiv",
       "status": "ok",
-      "count": 0
+      "count": 1
     }
   ],
   "candidates": [
+    {
+      "id": "doi:10.1038/s41928-026-01766-2",
+      "title": "Publisher Correction: Solution-processed wafer-scale indium selenide semiconductor thin films with high mobilities",
+      "publicationType": "journal-article",
+      "date": "2026-12-10",
+      "doi": "10.1038/s41928-026-01766-2",
+      "url": "https://doi.org/10.1038/s41928-026-01766-2",
+      "source": "Crossref",
+      "journal": "Nature Electronics"
+    },
+    {
+      "id": "arxiv:2612.06750",
+      "title": "The Positive Temperature Coefficient of Hole Mobility in Two-dimensional Indium Selenide Driven by Van Hove Singularity",
+      "publicationType": "preprint",
+      "date": "2026-12-04",
+      "arxivId": "2612.06750",
+      "url": "https://arxiv.org/abs/2612.06750",
+      "source": "arXiv"
+    },
     {
       "id": "doi:10.1002/lpor.72219",
       "title": "Bio‐Inspired Multimodal InSe Vision Sensor via Laser‐Induced Asymmetric Contacts for Dynamic Trajectory Extraction",
@@ -26,17 +45,7 @@
       "url": "https://doi.org/10.1002/lpor.72219",
       "source": "Crossref",
       "journal": "Laser & Photonics Reviews"
-    },
-    {
-      "id": "doi:10.1002/adfm.79396",
-      "title": "Acoustic Levitation Engineered Au‐InSe Schottky Junctions for Single‐Molecule SERS Sensing",
-      "publicationType": "journal-article",
-      "date": "2026-11-01",
-      "doi": "10.1002/adfm.79396",
-      "url": "https://doi.org/10.1002/adfm.79396",
-      "source": "Crossref",
-      "journal": "Advanced Functional Materials"
     }
   ],
-  "lastSuccessAt": "2026-12-04T21:54:02+08:00"
+  "lastSuccessAt": "2026-12-11T23:42:37+08:00"
 }
