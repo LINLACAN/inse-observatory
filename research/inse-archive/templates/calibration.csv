@@ -1,0 +1,1 @@
+﻿calibration_id,sample_id,site_id,run_id,timestamp_ISO8601,cycle_id,heating_or_cooling,stage_temperature_K,stage_temperature_u_K,equilibration_s,wavelength_nm,probe_power_mW,spot_calibration_id,integration_s,accumulations,reference_standard_id,wavenumber_drift_cm1,atmosphere,RH_percent,spectrum_file,QC_status,missing_reason

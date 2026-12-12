@@ -1,0 +1,1 @@
+﻿event_id,sample_id,site_id,protocol_id,event_index,event_type,start_ISO8601,end_ISO8601,duration_s,wavelength_nm,CW_or_pulsed,power_at_sample_mW,spot_calibration_id,polarization,stage_temperature_K,atmosphere,oxygen_ppm,water_ppm,RH_percent,spectrum_acquired_during_event,spectrum_file,microscope_file,QC_status,missing_reason,notes
