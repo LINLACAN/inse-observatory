@@ -1,0 +1,21 @@
+{
+  "experiment-design/literature-review.md": "aacf22442e9e8effdb4e6b2eb55cf37075dea1487e76749acc7e71b8b70d2598",
+  "experiment-design/preregistration-draft.md": "767d7c25e2cdcf8e9c903c3f9270adb7320c61f6651c2a44bab4418080e51119",
+  "experiment-design/README.md": "1e657fdbc362791e235541608f6355ae4a34fd41a90485a65bea4f2f349e146d",
+  "experiment-design/review-decisions.md": "bee9d89e61bc4b9d24b1947bf097614318e039481256dc095732ecf9b728ab6f",
+  "geometry-benchmark/coordinates.json": "5eae711197d511dd4d7d2bb0487aa9d82cffc5ef38901fd0b0d4afb4283422f8",
+  "geometry-benchmark/implementation.py": "a9dd9ca71c47d633dfed1cf77da81c16dedfa89493ccd49084f6a21b8ee9ae1b",
+  "geometry-benchmark/metrics.json": "27691a1dd2c3d90e9e27e7a82b7a8aefcd2ad996a7b7068412a883b7f29bd4eb",
+  "geometry-benchmark/README.md": "fea59208a888ca227bd24a30acb5342e6a232aaccef5e6d3f52e643d12b8a20e",
+  "geometry-benchmark/report.pdf": "d9d3da022d795b5b1cea7d8e56b5dd3f0da5becab2d9fe47d3111093162f16de",
+  "README.md": "ede1a4b269b3baf3d4ea24ef2c88ca6ad2f21828e926b604d23a08e654f75786",
+  "release-scope.md": "c2778168736c7936dc45e4db7e0504e842f81e90ff804e53e04e63abb8026848",
+  "sciagents/README.md": "39722f71c17533cc49ebe47d56b6a6fccd9d9ddc7f9778f3c5b6c1df8d765a2f",
+  "scientist-v3/baseline.py": "531d6ee7a6ec6c450bf977bd9a7cf871880566d91f1dbd379caad368b1afdc47",
+  "scientist-v3/build_calibration_overview.py": "dd3602b31701f667fc1b55c1de3bda4fba3a305546369a98654c40a220c71818",
+  "scientist-v3/calibration-overview.png": "4f2ca3c37b5184839198cff47593b721e769ba7473a7778c56dfba55cd1e5188",
+  "scientist-v3/README.md": "cffab08a256163a537e0625f6285ede530db3f22c2c64c798ffbc12b4abbd3f3",
+  "scientist-v3/run-status.json": "23624b8843eeecfca5916fca6d46d0163ee18a6ebfb0ee6813ab28f67dd4b145",
+  "scientist-v3/stable-summation.py": "0b08a3d7a942adbd507dc3ed8913ede00922710c855a6f21b3cbe70c6b193e41",
+  "verify_archive.py": "cb06c1e85b4422feafc5ba43d5c53a9137c783bf8e30107bf38211d98d5fe825"
+}

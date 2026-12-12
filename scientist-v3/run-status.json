@@ -1,0 +1,21 @@
+{
+  "run_id": "20261110_102626",
+  "run_date": "2026-11-10",
+  "framework": "Scientist v3",
+  "process_exit_code": 0,
+  "stages": {
+    "task_drafting": "completed",
+    "investigation": "completed",
+    "ablations": "completed",
+    "final_evaluation": "completed",
+    "posthoc": "completed",
+    "paper": "completed"
+  },
+  "investigation_result": "completed_no_winner",
+  "strict_delivery_gate_passed": false,
+  "completed_outer_controls": 2,
+  "strict_minimum_outer_variants": 3,
+  "mixed_origin_data_included": false,
+  "original_manuscript_included": false,
+  "source": "completed local v2 workflow plus independent continuation review"
+}
