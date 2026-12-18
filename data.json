@@ -965,6 +965,60 @@
   ],
   "issues": [
     {
+      "id": "weekly-2026-12-18",
+      "title": "2026年第51周 · InSe 研究动态",
+      "start": "2026-12-12",
+      "end": "2026-12-18",
+      "checkedAt": "2026-12-18",
+      "status": "no-major-progress",
+      "summary": "本期无重大进展（在本次已核查来源范围内）。上一期遗留的甘氨酸电合成论文 DOI 10.1016/j.jcis.2026.142149，经 PubMed 书目记录与作者摘要核验，在线发表日期为 2026-12-05，属于上期遗留补核。作者摘要报告空间站生长 InSe 用于硝酸盐与乙醛酸盐电合成甘氨酸，结合原位表征与量子化学计算解释反应过程。书目信息及作者摘要已核验；原文方法和图表待核。样品生长与地面对照来源、测试条件及复现细节未核实，暂不增列正式论文卡，也不能作为空间 CVD 证据。回溯精读 2023-10-04 晶圆尺度 InSe MOCVD 与 2024-11-12 β-InSe 氧化缺陷研究，均非本周发表。先看前者的相选择与结构表征，再看后者洁净和溅射表面的对照与氧化路径；具体实验与复现缺口见已有卡片。",
+      "recommended": [
+        "song-2023-wafer",
+        "oxidation-inse-2024"
+      ],
+      "newPaperIds": [],
+      "searchScope": "2026-12-12—12-18 及 2026-12-11 上次核查之后的索引延迟；选择性检索出版商、DOI、arXiv 和论文索引，覆盖 InSe CVD/MOCVD及气相沉积、晶体结构和缺陷、空间微重力与地面制造。另按指定补查 2026-12-05 的遗留论文；不保证穷尽。",
+      "searchLog": [
+        {
+          "query": "InSe CVD MOCVD vapor deposition growth December 2026",
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/smll.202510911",
+          "result": "检索得到已收录的低温 MOCVD 原始研究；Wiley 记载首次发表 2026-01-25，本期不重复计数。"
+        },
+        {
+          "query": "indium selenide InSe defects oxidation STEM December 2026",
+          "url": "https://pubs.acs.org/doi/10.1021/acsami.4c15577",
+          "result": "本次未核实符合本期范围的新原始研究；回溯推荐已收录 β-InSe 缺陷与氧化对照，2024-11-12，阅读深度与复现缺口按既有卡片。"
+        },
+        {
+          "query": "InSe microgravity space station ground growth December 2026",
+          "url": "https://www.nature.com/articles/s41467-026-70520-1",
+          "result": "既有研究发表于 2026-03-12，采用空间／地面 Bridgman 块体生长后剥离，不能直接当作空间 CVD 证据。"
+        },
+        {
+          "query": "InSe crystal growth vapor deposition defects arXiv",
+          "url": "https://arxiv.org/search/?query=InSe&searchtype=all&order=-announced_date_first",
+          "result": "文献搜索索引返回已有及其他材料研究，未核实本期符合范围的新预印本；覆盖及索引时效可能有缺口。"
+        },
+        {
+          "query": "10.1016/j.jcis.2026.142149 43148398",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/43148398/",
+          "result": "PubMed 索引的书目和作者摘要显示 2026-12-05 在线发表，Journal of Colloid and Interface Science，空间生长 InSe 用于甘氨酸电合成。作者同时报告原位表征和量子化学计算；摘要中提出的机制需对照正文。书目信息及作者摘要已核验；原文方法和图表待核。未核实空间与地面样品的具体生长来源和对照，未据摘要单独新增论文卡。"
+        },
+        {
+          "query": "10.1016/j.jcis.2026.142149 publisher methods figures",
+          "url": "https://www.sciencedirect.com/science/article/pii/S002197972602326X",
+          "result": "本次出版商页面和 DOI 访问失败，未能读取方法、图表、补充材料或核实空间／地面样品生长来源。"
+        },
+        {
+          "query": "Wafer-scale growth of two-dimensional phase-pure InSe",
+          "url": "https://www.sciencedirect.com/science/article/pii/S2590238523003685",
+          "result": "回溯推荐既有 2023-10-04 卷期的晶圆尺度 MOCVD 研究；出版商摘要已核查，具体数值及方法阅读深度以既有卡片为准。"
+        }
+      ],
+      "limitations": "检索为选择性检索，搜索和预印本索引可能遗漏或延迟。遗留甘氨酸论文通过检索索引读取 PubMed 书目与作者摘要，PubMed 直开出现校验页面；ScienceDirect 和 DOI 本次无法访问，全文方法、图表及补充材料未读，空间与地面对照样品的生长来源未核实。摘要中的性能和机制属于作者报告，暂不能独立核查或复现。历史精读的阅读深度和复现缺口以既有卡片为准。未核实到重大进展不代表领域没有进展。",
+      "reviewedSource": "https://inse-research-observatory.justblanket.chatgpt.site/api/data"
+    },
+    {
       "id": "weekly-2026-12-11",
       "title": "2026年第50周 · InSe 研究动态",
       "start": "2026-12-05",
@@ -1247,7 +1301,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-11",
+    "updatedAt": "2026-12-18",
     "coverageStart": "2018-01-01",
     "scope": "InSe 气相生长 · 结构与缺陷 · 空间／地面对照",
     "evidenceNotes": [
@@ -1260,8 +1314,8 @@
     "cadence": "每周五（北京时间）",
     "scheduleStatus": "每周同步已核查论文与周报",
     "hostingMode": "static-public",
-    "snapshotGeneratedAt": "2026-12-11T15:05:52+00:00",
-    "snapshotStatus": "已核查资料截至 2026-12-11，检索范围见更新档案。",
+    "snapshotGeneratedAt": "2026-12-18T10:36:41+00:00",
+    "snapshotStatus": "已核查资料截至 2026-12-18，检索范围见更新档案。",
     "reviewedSync": {
       "source": "https://inse-research-observatory.justblanket.chatgpt.site/api/data",
       "after": "2026-12-01"

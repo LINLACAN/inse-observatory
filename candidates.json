@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-12T04:58:16+08:00",
-  "start": "2026-11-08",
-  "end": "2026-12-12",
+  "checkedAt": "2026-12-18T18:36:41+08:00",
+  "start": "2026-11-14",
+  "end": "2026-12-18",
   "status": "ok",
   "sources": [
     {
       "name": "Crossref",
       "status": "ok",
-      "count": 3
+      "count": 4
     },
     {
       "name": "arXiv",
@@ -17,6 +17,26 @@
     }
   ],
   "candidates": [
+    {
+      "id": "doi:10.1021/acsaelm.6c01912",
+      "title": "Highly Responsive, Stable, Efficient, Intrinsically Broadband Vis−NIR Self-Powered Photodetector Using Thermally Evaporated γ-InSe Crystalline Thin Films on Glass",
+      "publicationType": "journal-article",
+      "date": "2026-12-15",
+      "doi": "10.1021/acsaelm.6c01912",
+      "url": "https://doi.org/10.1021/acsaelm.6c01912",
+      "source": "Crossref",
+      "journal": "ACS Applied Electronic Materials"
+    },
+    {
+      "id": "doi:10.1002/adom.72180",
+      "title": "Resonant Dielectric Waveguides for Purcell‐Enhanced Exciton Emission in Layered InSe",
+      "publicationType": "journal-article",
+      "date": "2026-12-12",
+      "doi": "10.1002/adom.72180",
+      "url": "https://doi.org/10.1002/adom.72180",
+      "source": "Crossref",
+      "journal": "Advanced Optical Materials"
+    },
     {
       "id": "doi:10.1103/345c-66fk",
       "title": "Competing structural phases with distinct electronic properties in epitaxial InSe on Ag(111)",
@@ -45,17 +65,7 @@
       "arxivId": "2612.06750",
       "url": "https://arxiv.org/abs/2612.06750",
       "source": "arXiv"
-    },
-    {
-      "id": "doi:10.1002/lpor.72219",
-      "title": "Bio‐Inspired Multimodal InSe Vision Sensor via Laser‐Induced Asymmetric Contacts for Dynamic Trajectory Extraction",
-      "publicationType": "journal-article",
-      "date": "2026-11-11",
-      "doi": "10.1002/lpor.72219",
-      "url": "https://doi.org/10.1002/lpor.72219",
-      "source": "Crossref",
-      "journal": "Laser & Photonics Reviews"
     }
   ],
-  "lastSuccessAt": "2026-12-12T04:58:16+08:00"
+  "lastSuccessAt": "2026-12-18T18:36:41+08:00"
 }
