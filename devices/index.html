@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0f0f10">
+  <title>器件前沿 · InSe Observatory</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="devices.css">
+  <script defer src="issue.js"></script>
+  <script defer src="devices.js"></script>
+</head>
+<body class="devices">
+<a class="skip-link" href="#report">跳到本期周报</a>
+<header class="instrument" id="top">
+  <picture>
+    <source media="(max-aspect-ratio: 3/5)" sizes="60vh"
+            srcset="ryzen-portrait-1920.webp 1152w, ryzen-portrait-2880.webp 1728w"
+            width="1728" height="2880">
+    <img class="die" src="ryzen-2048.webp" srcset="ryzen-1280.webp 1280w, ryzen-2048.webp 2048w"
+         sizes="max(100vw, 178vh)" width="2048" height="1152"
+         alt="AMD Ryzen 5 3600 芯片裸片实拍，仅作封面" fetchpriority="high">
+  </picture>
+  <div class="glass">
+    <details class="index-menu">
+      <summary aria-label="器件前沿导航"><i aria-hidden="true"></i><span lang="en">Device Frontiers</span></summary>
+      <nav aria-label="器件前沿栏目">
+        <p>器件前沿 <span id="range"></span></p>
+        <a href="#report">本期周报 <span>↓</span></a>
+        <a href="#studies">研究卡片 <span id="total"></span></a>
+        <a href="#history">历史期次 <span>↓</span></a>
+        <a href="#sources">证据说明 <span>↓</span></a>
+        <p>核查日期 <span id="checked"></span></p>
+      </nav>
+    </details>
+    <a class="identity" href="./" aria-label="InSe 器件前沿首页"><img src="../brand/inse-wordmark.svg" alt="InSe" width="52" height="16"></a>
+    <a class="home" href="../">返回原站 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+  </div>
+  <nav class="ribbon" aria-label="按主题阅读">
+    <a href="#history">历史期次</a>
+    <div class="topics"></div>
+    <a href="#sources">证据说明</a>
+  </nav>
+  <div class="hero-end">
+    <div class="intro">
+      <h1>器件前沿</h1>
+      <p>从一个沟道，到上下两层</p>
+    </div>
+    <div class="read-switch">
+      <a href="#history" aria-label="查看历史期次"><span lang="en">Issue <span id="number"></span></span></a>
+      <a href="#report">本期周报 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v13M2.5 8.5 8 14l5.5-5.5"/></svg></a>
+    </div>
+    <button class="photo-info" aria-label="查看 Ryzen 5 3600 裸片原色照片及出处" aria-haspopup="dialog" aria-controls="die-shot">
+      <span><span lang="en">Ryzen 5 3600</span><small>裸片实拍 · 非论文样品</small></span>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5m6 0h5v5m0 6v5h-5m-6 0H2v-5"/></svg>
+    </button>
+  </div>
+</header>
+<dialog id="die-shot" aria-labelledby="die-name">
+  <form method="dialog">
+    <h2 id="die-name">AMD Ryzen 5 3600</h2>
+    <button aria-label="关闭照片" autofocus><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12m0-12L4 16"/></svg></button>
+  </form>
+  <img alt="AMD Ryzen 5 3600 裸片原色照片" width="2048" height="1152">
+  <p>封面使用了这张照片的局部，与本期论文样品无关。</p>
+  <a href="https://commons.wikimedia.org/wiki/File:Zen_2_Matisse_Ryzen-5-3600.jpg" target="_blank" rel="noopener noreferrer">Fritzchens Fritz　/　Wikimedia Commons　/　CC0 1.0 ↗</a>
+</dialog>
+<main class="desk">
+  <section id="report" tabindex="-1" aria-labelledby="report-title">
+    <div><h2 id="report-title">本期结论</h2><p id="status"></p></div>
+    <div><h3 id="headline"></h3><p id="finding"></p></div>
+  </section>
+  <section id="studies" tabindex="-1" aria-labelledby="cards-title">
+    <div class="study-head"><h2 id="cards-title">研究卡片 <span id="count" role="status"></span></h2>
+      <nav class="topics" aria-label="筛选研究卡片"></nav>
+    </div>
+    <div id="cards"></div>
+    <div id="empty" hidden>本期没有符合该主题的卡片。<a href="?#studies">查看全部</a></div>
+  </section>
+  <section id="history"><h2>历史期次</h2><div><a id="issue-link" href="?#report"></a><p>本栏目从第 01 期开始，独立于 InSe 生长周报。</p></div></section>
+  <section id="sources"><h2>证据说明</h2><div>
+    <p>本期仅核对指定的两份摘要。会议日期按当地议程，论文日期按首次在线发表，周报按北京时间。全文、补充材料及原始曲线待核。</p>
+    <p>“未报告”指已读材料未给出该项。“待核”指仍需查证。“检索尚不完整”表示覆盖有限，只有完成预定检索后才判断是否“未发现实质性进展”。</p>
+    <p>封面为 <a href="https://commons.wikimedia.org/wiki/File:Zen_2_Matisse_Ryzen-5-3600.jpg" rel="noopener noreferrer" target="_blank">Fritzchens Fritz 拍摄的 AMD Ryzen 5 3600 裸片</a>（CC0 1.0），仅作配图。</p>
+  </div></section>
+</main>
+<footer class="endbar"><a href="../">← 返回 InSe 原站</a><a href="#top">回到顶部 ↑</a></footer>
+<noscript>请启用 JavaScript 读取本期卡片。<a href="../reading-copy.html">原站阅读版</a></noscript>
+</body>
+</html>
