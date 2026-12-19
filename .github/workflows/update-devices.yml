@@ -1,0 +1,60 @@
+name: 每周发布器件前沿
+on:
+  schedule:
+    - cron: "37 4 * * 5"
+    - cron: "57 10 * * 5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/update-devices.yml"
+      - "tools/update-devices.py"
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: device-weekly
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - run: python3 -m unittest discover -s tools -p test_devices.py
+      - name: Synchronize only device reports and leads
+        id: sync
+        env:
+          RETRY: ${{ github.event.schedule == '57 10 * * 5' }}
+        run: |
+          args=()
+          if [ "$RETRY" = true ]; then args+=(--retry); fi
+          ok=true
+          python3 tools/update-devices.py "${args[@]}" || ok=false
+          echo "ok=$ok" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- devices/weekly.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Sync reviewed device reports and literature leads"
+            git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
+          fi
+      - name: Build and verify public copy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
+          for n in {1..30}; do
+            if curl -fsS --max-time 12 "https://linlacan.github.io/inse-observatory/devices/weekly.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$n" | cmp -s devices/weekly.json -; then
+              echo "Device reports verified on GitHub Pages"
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
+      - if: steps.sync.outputs.ok != 'true'
+        run: |
+          echo "::error::Device update incomplete. Previous records retained."
+          exit 1

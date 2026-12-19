@@ -182,3 +182,10 @@ body:has(#die-shot[open]) {overflow:hidden}
 @media(prefers-reduced-motion:reduce){
   .devices * {transition:none!important;animation:none!important}
 }
+#archive,#books,#lead-list[open] {display:grid;gap:12px;overflow-wrap:anywhere}
+#lead-list summary {cursor:pointer;padding:12px 0}
+#lead-list a,#books a,#archive a {display:block;line-height:1.7;padding:10px 0;border-bottom:1px solid var(--g2)}
+#leads small,#notice,#lead-status,#books p {color:var(--g4);font-size:14px}
+#leads small {display:block;font-family:var(--f-mono)}
+#notice:not(:empty) {margin-top:16px}
+#archive a[aria-current] {font-weight:600}

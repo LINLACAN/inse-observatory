@@ -7,9 +7,9 @@
   <title>器件前沿 · InSe Observatory</title>
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="devices.css?v=compact">
+  <link rel="stylesheet" href="devices.css?v=weekly1">
   <script defer src="issue.js"></script>
-  <script defer src="devices.js"></script>
+  <script defer src="devices.js?v=weekly1"></script>
 </head>
 <body class="devices">
 <a class="skip-link" href="#report">跳到本期周报</a>
@@ -29,6 +29,7 @@
         <p>器件前沿 <span id="range"></span></p>
         <a href="#report">本期周报 <span>↓</span></a>
         <a href="#studies">研究卡片 <span id="total"></span></a>
+        <a href="#leads">新论文线索 <span>↓</span></a>
         <a href="#history">历史期次 <span>↓</span></a>
         <a href="#sources">证据说明 <span>↓</span></a>
         <p>核查日期 <span id="checked"></span></p>
@@ -65,7 +66,7 @@
 <main class="desk">
   <section id="report" tabindex="-1" aria-labelledby="report-title">
     <div><h2 id="report-title">本期结论</h2><p id="status"></p></div>
-    <div><h3 id="headline"></h3><p id="finding"></p></div>
+    <div><h3 id="headline"></h3><p id="finding"></p><p id="notice" role="status"></p></div>
   </section>
   <section id="studies" tabindex="-1" aria-labelledby="cards-title">
     <div class="study-head"><h2 id="cards-title">研究卡片 <span id="count" role="status"></span></h2>
@@ -74,9 +75,11 @@
     <div id="cards"></div>
     <div id="empty" hidden>本期没有符合该主题的卡片。<a href="?#studies">查看全部</a></div>
   </section>
-  <section id="history"><h2>历史期次</h2><div><a id="issue-link" href="?#report"></a><p>本栏目从第 01 期开始，独立于 InSe 生长周报。</p></div></section>
+  <section id="reading" hidden><h2>值得精读</h2><div id="books"></div></section>
+  <section id="leads"><h2>新论文线索</h2><div><p id="lead-status">正在读取独立索引…</p><details id="lead-list" hidden><summary></summary></details></div></section>
+  <section id="history"><h2>历史期次</h2><div><div id="archive"></div><p>本栏目从第 01 期开始，独立于 InSe 生长周报。</p></div></section>
   <section id="sources"><h2>证据说明</h2><div>
-    <p>本期仅核对指定的两份摘要。会议日期按当地议程，论文日期按首次在线发表，周报按北京时间。全文、补充材料及原始曲线待核。</p>
+    <p id="scope">本期仅核对指定的两份摘要。会议日期按当地议程，论文日期按首次在线发表，周报按北京时间。全文、补充材料及原始曲线待核。</p>
     <p>“未报告”指已读材料未给出该项。“待核”指仍需查证。“检索尚不完整”表示覆盖有限，只有完成预定检索后才判断是否“未发现实质性进展”。</p>
     <p>封面为 <a href="https://commons.wikimedia.org/wiki/File:Zen_2_Matisse_Ryzen-5-3600.jpg" rel="noopener noreferrer" target="_blank">Fritzchens Fritz 拍摄的 AMD Ryzen 5 3600 裸片</a>（CC0 1.0），仅作配图。</p>
   </div></section>
