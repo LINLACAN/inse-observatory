@@ -30,7 +30,7 @@
   const unique = values => [...new Set(values.filter(Boolean))];
   const dateText = date => date ? String(date).slice(0,10).replace(/-/g,'.') : '日期待核实';
   const dateISO = date => String(date || '').slice(0,10);
-  const views = {overview:['动态总览','InSe 薄片生长研究动态','从生长条件到物理机制，为下一次实验积累证据。'],library:['论文库','论文库','按问题找论文，沿着证据读懂 InSe。'],reading:['值得精读','值得精读','每期 1—2 篇，把有限的阅读时间留给关键问题。'],favorites:['我的收藏','我的收藏','把有启发的论文，放进自己的研究阅读清单。'],archive:['更新档案','更新档案','每一次核查都有记录，没有新进展也如实保留。'],about:['追踪说明','追踪说明','知道一条结论从哪里来，也知道它能走多远。']};
+  const views = {overview:['动态总览','InSe 薄片生长研究动态','从生长条件到物理机制，为下一次实验积累证据。'],library:['论文库','论文库','按研究主题、制备方法、材料体系与发表年份筛选已核查论文。'],reading:['值得精读','值得精读','每期推荐 1—2 篇，附研究问题、关键数据与阅读路线。'],favorites:['我的收藏','我的收藏','收藏保存在本设备。清理浏览器数据可能清除收藏，请用导出备份。'],archive:['更新档案','更新档案',''],about:['追踪说明','追踪说明','本站的定位、证据符号、数据阅读规则与更新流程。']};
   const params = new URLSearchParams(location.search);
   const state = {view:views[params.get('view')] ? params.get('view') : 'overview',data:null,favorites:new Set(),compare:new Set(),cloud:false,authRequired:false,filters:{q:params.get('q')||'',topic:params.get('topic')||'',method:params.get('method')||'',material:params.get('material')||'',type:params.get('type')||'',period:params.get('period')||'',from:params.get('from')||'',to:params.get('to')||'',sort:params.get('sort')||'newest'}};
   let toastTimer, searchTimer, preferencesLoading=true, pendingOps={};
@@ -50,14 +50,67 @@
   const metricItems = p => asArray(p.metrics).map(m=>typeof m==='string'?{label:'论文报告',value:m,conditions:'测试条件见原文'}:m);
   const refreshURL = () => {const p=new URLSearchParams();if(state.view!=='overview')p.set('view',state.view);for(const [k,v]of Object.entries(state.filters))if(v&&!(k==='sort'&&v==='newest'))p.set(k,v);history.replaceState(null,'',location.pathname+(p.size?'?'+p:''));};
   const closeMobile = () => setMenu(false);
-  const navigate = view => {if(!views[view])return;state.view=view;closeMobile();render();refreshURL();window.scrollTo({top:0,behavior:'instant'});};
+  let viewSwitch = false;
+  const navigate = view => {
+    if (!views[view] || viewSwitch) return;
+    const root = document.documentElement;
+    const menuWasOpen = $('#menuDialog')?.open;
+    closeMobile();
+    if (view === state.view) return;
+    root.classList.remove('is-cold');
+    const swap = entering => {
+      root.classList.toggle('vt-entering', entering);
+      state.view = view;
+      render();
+      refreshURL();
+      window.scrollTo({top:0,behavior:'instant'});
+      root.classList.remove('vt-entering');
+    };
+    if (root.classList.contains('still') || matchMedia('(prefers-reduced-motion: reduce)').matches) { swap(false); return; }
+    viewSwitch = true;
+    const release = () => { viewSwitch = false; };
+    const start = () => {
+      const main = $('#mainContent');
+      if (!root.classList.contains('fx-lite') && !root.classList.contains('fx-filter') && document.startViewTransition) {
+        try {
+          window.INSE_perf?.pingSwitch(1000);
+          const transition = document.startViewTransition(() => swap(true));
+          transition.finished.then(release, release);
+          transition.ready.catch(() => {});
+          transition.updateCallbackDone.catch(() => {});
+          return;
+        } catch { root.classList.remove('vt-entering'); }
+      }
+      if (root.classList.contains('fx-lite')) {
+        const out = main.animate([{opacity:1},{opacity:0}], {duration:160,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+        setTimeout(() => {
+          out.cancel(); swap(false);
+          const incoming = main.animate([{opacity:0},{opacity:1}], {duration:160,easing:'cubic-bezier(.4,0,.2,1)',fill:'both'});
+          incoming.finished.then(() => { incoming.cancel(); release(); }, release);
+        }, 160);
+        return;
+      }
+      root.classList.add('fx-filter');
+      const mobile = matchMedia('(max-width:767px)').matches;
+      const scale = Number(getComputedStyle(root).getPropertyValue('--blur-k')) || 1;
+      const blur = (mobile ? 6 : 11) * scale;
+      const outMs = mobile ? 208 : 260, inMs = mobile ? 512 : 640;
+      const out = main.animate([{opacity:1,filter:'blur(0px)',transform:'scale(1)'},{opacity:0,filter:`blur(${blur}px)`,transform:'scale(1.01)'}], {duration:outMs,easing:'cubic-bezier(.5,0,.9,.3)',fill:'both'});
+      setTimeout(() => {
+        out.cancel(); swap(true);
+        const incoming = main.animate([{opacity:0,filter:`blur(${blur}px)`,transform:'scale(1.014)'},{opacity:1,filter:'blur(0px)',transform:'scale(1)'}], {duration:inMs,easing:'cubic-bezier(.16,1,.3,1)',fill:'both'});
+        incoming.finished.then(() => { incoming.cancel(); release(); }, release);
+      }, outMs);
+    };
+    if (menuWasOpen) setTimeout(start, 160); else start();
+  };
   function updateCounts(){if(!state.data)return;$('#navCount').textContent=num(state.data.papers.length);$('#favoriteCount').textContent=state.favorites.size;$('#favoriteCount').hidden=!state.favorites.size;$$('[data-count="favorites"]').forEach(el=>el.textContent=num(state.favorites.size));$('#syncStatus').textContent='收藏保存在本设备';$('#updatedAt').textContent='资料截至 '+dateText(state.data.meta.updatedAt);}
   function latestRecommended(){const issue=getIssue();const ids=asArray(issue?.recommended);return ids.map(paperById).filter(Boolean).slice(0,2);}
   function options(values,current,allLabel){return `<option value="">${esc(allLabel)}</option>${values.map(v=>`<option value="${esc(v)}"${v===current?' selected':''}>${esc(v)}</option>`).join('')}`;}
   function filteredPapers(){const f=state.filters;const papers=state.data.papers.filter(p=>{const text=[p.title,p.titleZh,p.question,p.mechanism,p.method,p.journal,...asArray(p.materials),...asArray(p.topics),...asArray(p.tags)].join(' ').toLowerCase();if(f.q&&!f.q.toLowerCase().trim().split(/\s+/).every(t=>text.includes(t)))return false;if(filterValues('topic').length&&!filterValues('topic').some(t=>asArray(p.topics).includes(t)))return false;if(filterValues('method').length&&!filterValues('method').includes(p.method))return false;if(f.material&&!asArray(p.materials).includes(f.material))return false;if(f.type&&p.publicationType!==f.type)return false;const date=dateISO(p.date);if(f.from&&date<f.from)return false;if(f.to&&date>f.to)return false;if(f.period==='current'&&(date<dateISO(getIssue()?.start)||date>dateISO(getIssue()?.end)))return false;if(/^\d{4}$/.test(f.period)&&!date.startsWith(f.period))return false;if(f.period==='recent'){const threshold=new Date(dateISO(state.data.meta.updatedAt)+'T00:00:00Z');threshold.setUTCFullYear(threshold.getUTCFullYear()-2);if(date<threshold.toISOString().slice(0,10))return false;}return true;});return papers.sort(f.sort==='oldest'?(a,b)=>String(a.date).localeCompare(String(b.date)):f.sort==='title'?(a,b)=>displayTitle(a).localeCompare(displayTitle(b),'zh'):(a,b)=>String(b.date).localeCompare(String(a.date)));}
   function renderResults(){if(state.view==='overview'){$('#overviewFeed').innerHTML=rowList(filteredPapers().slice(0,5));$$('[data-topic]').forEach(b=>b.classList.toggle('on',b.dataset.topic===state.filters.topic));refreshURL();return;}const target=$('#paperResults');if(!target)return;const papers=filteredPapers();target.className='cards'+(layoutMode==='list'?' list-mode':'');target.innerHTML=papers.length?papers.map(paperCard).join(''):empty('试试减少筛选条件，或重新检索关键词。','没有匹配的研究');$('#resultCount').textContent=`找到 ${num(papers.length)} 篇 / 收录 ${state.data.papers.length} 篇`;const filters=[];for(const key of ['topic','method'])for(const value of filterValues(key))filters.push([key,value,value]);for(const key of ['q','material','type','period','from','to'])if(state.filters[key])filters.push([key,state.filters[key],key==='type'?(state.filters[key]==='preprint'?'预印本':'同行评议'):key==='period'?state.filters[key]==='current'?'本期发表':state.filters[key]==='recent'?'近两年':state.filters[key]==='custom'?'自定义日期':state.filters[key]+' 年':state.filters[key]]);$('#activeFilters').innerHTML=filters.map(([key,value,label])=>`<button class="chip fill" data-remove-filter="${key}" data-remove-value="${esc(value)}" aria-label="移除筛选：${esc(label)}">${esc(label)} ${icon('close')}</button>`).join('');updateCatalogResults(papers.length,filters.length);const custom=$('#customDates');if(custom)custom.hidden=state.filters.period!=='custom';renderTray();hydrateIcons(target);hydratePhotos(target);refreshURL();}
-  function setFilter(key,value){state.filters[key]=value;if(key==='period'&&value!=='custom'){state.filters.from='';state.filters.to='';}if(state.view==='library'){const custom=$('#customDates');if(custom)custom.hidden=state.filters.period!=='custom';renderResults();}else renderResults();}
-  function resetFilters(){clearTimeout(searchTimer);state.filters={q:'',topic:'',method:'',material:'',type:'',period:'',from:'',to:'',sort:'newest'};renderPreservingFilters();refreshURL();}
+  function setFilter(key,value){state.filters[key]=value;if(key==='period'&&value!=='custom'){state.filters.from='';state.filters.to='';}if(state.view==='library'){const custom=$('#customDates');if(custom)custom.hidden=state.filters.period!=='custom';$$('.ls-cats [data-topic]').forEach(b=>b.classList.toggle('on',(b.dataset.topic||'')===(state.filters.topic||'')));renderResults();}else renderResults();}
+  function resetFilters(){clearTimeout(searchTimer);state.filters={q:'',topic:'',method:'',material:'',type:'',period:'',from:'',to:'',sort:'newest'};if(state.view==='library')$$('.ls-cats [data-topic]').forEach(b=>b.classList.toggle('on',(b.dataset.topic||'')===''));renderPreservingFilters();refreshURL();}
   function persistPending(){try{localStorage.setItem('inse-favorites-ops',JSON.stringify(pendingOps));}catch{}}
   function withOps(base,operations){const result=new Set(asArray(base).filter(id=>paperById(id)));for(const [id,on]of Object.entries(operations)){if(!paperById(id))continue;on?result.add(id):result.delete(id);}return result;}
   function refreshFavoriteUI(){updateCounts();$$('[data-favorite]').forEach(b=>{const id=b.dataset.favorite,active=state.favorites.has(id);b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',(active?'取消收藏':'收藏')+'：'+displayTitle(paperById(id)||{}));});if(state.view==='favorites')render();}
@@ -153,7 +206,7 @@
 
   function initializeRedesign(){document.addEventListener('click',event=>{const target=event.target.closest('button,a');if(!target)return;const action=target.dataset.action;let handled=true;if(target.dataset.view){filterOpen(false);if($('#searchDialog').open)closeDialog($('#searchDialog'));handled=false;}else if(target.id==='menuToggle'){setMenu(true);}else if(target.id==='searchToggle')showSearch();else if(target.id==='filterToggle')filterOpen(true);else if(action==='close-filters')filterOpen(false);else if(target.dataset.layout){layoutMode=target.dataset.layout;try{localStorage.setItem('inse-layout',layoutMode);}catch{}renderResults();$$('[data-layout]').forEach(b=>{b.classList.toggle('on',b.dataset.layout===layoutMode);b.setAttribute('aria-pressed',String(b.dataset.layout===layoutMode));});}else if(target.dataset.material!==undefined){state.filters.material=state.filters.material===target.dataset.material?'':target.dataset.material;renderPreservingFilters();refreshURL();}else if(target.dataset.year){state.filters.period=target.dataset.year;state.filters.from='';state.filters.to='';renderPreservingFilters();refreshURL();}else if(target.dataset.removeFilter){const key=target.dataset.removeFilter,value=target.dataset.removeValue;if(value!==undefined)state.filters[key]=filterValues(key).filter(v=>v!==value).join('|');else state.filters[key]='';renderPreservingFilters();refreshURL();}else if(target.dataset.removeCompare){state.compare.delete(target.dataset.removeCompare);$$('[data-compare]').forEach(el=>el.checked=state.compare.has(el.dataset.compare));$$('[data-card-id]').forEach(el=>el.classList.toggle('selected',state.compare.has(el.dataset.cardId)));renderTray();if($('#compareDialog').open){if(state.compare.size<2)closeDialog($('#compareDialog'));else showComparison();}}else if(target.dataset.paperStep){const index=state.data.papers.findIndex(p=>p.id===activePaperId);showPaper(state.data.papers[(index+Number(target.dataset.paperStep)+state.data.papers.length)%state.data.papers.length].id);}else if(target.dataset.searchPaper){closeDialog($('#searchDialog'));showPaper(target.dataset.searchPaper);}else if(target.dataset.searchTopic){state.filters.topic=target.dataset.searchTopic;closeDialog($('#searchDialog'));navigate('library');}else if(action==='search-library'){state.filters.q=$('#globalSearch').value;closeDialog($('#searchDialog'));navigate('library');}else if(action==='copy-paper'){const p=paperById(activePaperId);copyText(p?.doi?'https://doi.org/'+p.doi:p?.url||'','已复制论文来源。');}else if(action==='copy-favorite-dois'){copyText(state.data.papers.filter(p=>state.favorites.has(p.id)&&p.doi).map(p=>'https://doi.org/'+p.doi).join('\n'),'已复制收藏论文 DOI。');}else if(action==='compare-favorites'){const ids=[...state.favorites].slice(0,3);if(ids.length<2)toast('至少收藏两篇论文后再对比。');else{state.compare=new Set(ids);renderTray();showComparison();}}else if(action==='export-comparison')exportComparison();else if(action==='add-comparison'){closeDialog($('#compareDialog'));navigate('library');}else handled=false;if(handled){event.preventDefault();event.stopImmediatePropagation();}},true);document.addEventListener('change',event=>{const el=event.target;if(el.dataset.multiFilter){const key=el.dataset.multiFilter;const selected=new Set(filterValues(key));el.checked?selected.add(el.value):selected.delete(el.value);state.filters[key]=[...selected].join('|');renderResults();}if(el.id==='differencesOnly'){compareDifferences=el.checked;showComparison();}},true);document.addEventListener('submit',event=>{if(event.target.id==='librarySearchForm'){event.preventDefault();clearTimeout(searchTimer);state.filters.q=$('#keywordSearch').value;renderResults();}});document.addEventListener('input',event=>{if(event.target.id==='globalSearch'){clearTimeout(globalSearchTimer);globalSearchTimer=setTimeout(renderGlobalSearch,100);}});document.addEventListener('keydown',event=>{if(event.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!$$('dialog[open]').length){event.preventDefault();event.stopImmediatePropagation();showSearch();}if(event.key==='Escape'&&document.body.classList.contains('filters-open')){event.preventDefault();filterOpen(false);}if(event.key==='Escape' && $('#exportMenu')){event.preventDefault();$('#exportMenu').previousElementSibling?.focus();$('#exportMenu')?.remove();}else if(event.key==='Escape')closeMobile();},true);}
 
-  function parameterMarkup(p){return `<div class="params">${String(p.reproducibility||'复现参数未完整核实').split(/[；;]/).filter(Boolean).map((text,i)=>`<div><span class="mono">${num(i+1)} / METHOD & PARAMETERS</span><p>${esc(text)}</p></div>`).join('')}</div>`;}
+  function parameterMarkup(p){return `<div class="params">${String(p.reproducibility||'复现参数未完整核实').split(/[；;]/).filter(Boolean).map((text,i)=>`<div><span class="mono">${num(i+1)}</span><p>${esc(text)}</p></div>`).join('')}</div>`;}
 
 
   function renderPreservingFilters(){const open=document.body.classList.contains('filters-open'),scrollTop=$('#filterPanel')?.scrollTop||0;render();if(open&&state.view==='library'){filterOpen(true);$('#filterPanel').scrollTop=scrollTop;}}
@@ -240,13 +293,13 @@
     if (openingHero && state.view === 'overview') {
       const view = document.createElement('template');
       view.innerHTML = overview();
-      const generated = view.content.querySelector('.ed-hero');
-      openingHero.querySelector('[data-opening-issue]').textContent = 'Issue ' + issueOrdinal();
-      openingHero.querySelector('[data-opening-date]').textContent = '资料截至 ' + dateText(state.data.meta.updatedAt);
-      openingHero.removeAttribute('id');
-      const continuation = generated.parentElement;
-      generated.remove();
-      openingHero.parentElement.append(...continuation.childNodes);
+      const generated = view.content.querySelector('.hero.home');
+      if (generated) {
+        openingHero.removeAttribute('id');
+        const continuation = generated.parentElement;
+        generated.remove();
+        openingHero.parentElement.append(...continuation.childNodes);
+      } else main.innerHTML = overview();
       $('.v3-bootstrap-state', main)?.remove();
     } else main.innerHTML = handlers[state.view]();
     document.documentElement.classList.remove('v3-boot-loading');
@@ -307,7 +360,7 @@
     window.INSEVisual.nav();
   }
 
-  const heroSizes = '(max-width: 479px) min(100vw, 210px), (max-width: 767px) 100vw, 70vw';
+  const heroSizes = '100vw';
   let feedFrame = 0;
   let previewRow = null;
   let mouseX = 0, mouseY = 0, previewX = 0, previewY = 0;
@@ -395,7 +448,7 @@
 
   function editorialHeading(label, title, trailing = '') {
     return `<div class="sechead ed-section-head" data-reveal>
-      <div><p class="mono g">${label}</p><h2 class="display h2">${title}</h2></div>${trailing}
+      <div>${label ? `<p class="mono g">${label}</p>` : ''}<h2 class="display h2">${title}</h2></div>${trailing}
     </div>`;
   }
 
@@ -423,19 +476,18 @@
         <p class="lead" data-reveal style="--i:3">${lead}</p>
         ${actions ? `<div class="ed-actions" data-reveal style="--i:4">${actions}</div>` : ''}
       </div>
-      <p class="mono ed-hero-cap">${image === 'growth-wafer' ? '半导体晶圆表面' : '金属光泽晶体矿物'}<br>示意图像 · 非 InSe 样品</p>
     </section>`;
   }
 
   function topicCollection() {
     return `<section class="sec ed-topics-section">
-      ${editorialHeading('01 — Topics', '从问题出发', '<p class="body">四条研究线索，连接生长过程与物理机制。</p>')}
+      ${editorialHeading('', '研究主题')}
       <div class="ed-topics" data-stagger>${editorialTopics.map(([image, title, topic, copy, en], i) => {
         const count = state.data.papers.filter(p => asArray(p.topics).includes(topic)).length;
         return `<article class="tile ed-topic pcard on-photo">
           ${photo(image,{scrim:'tb'})}
           <button class="ed-tile-button" data-category="${topic}" aria-label="查看${title}论文">
-            <span class="ed-tile-top"><span class="mono">${num(i + 1)} / ${en}</span><span class="go">${icon('arrow')}</span></span>
+            <span class="ed-tile-top"><span class="go">${icon('arrow')}</span></span>
             <span class="ed-tile-bottom"><span><span class="h4">${title}</span><span class="small">${copy}</span></span><span class="num">${num(count)}</span></span>
           </button>
         </article>`;
@@ -464,7 +516,7 @@
       <div class="ed-reading-body" data-stagger>
         <div class="ed-tags">${chipList(p.topics)}</div>
         <div><h2>${esc(displayTitle(p))}</h2><p class="en" lang="en">${esc(p.title)}</p></div>
-        <div class="card ed-reading-why">${evidenceBadge('editor','为什么读')}<p class="body">${esc(p.readingReason || '结合实验设计与证据边界阅读。')}</p></div>
+        <div class="card ed-reading-why">${evidenceBadge('editor','推荐理由')}<p class="body">${esc(p.readingReason || '结合实验设计与证据边界阅读。')}</p></div>
         <div class="ed-reading-route">
           <div class="mono g">阅读路线 · ${asArray(p.readingGuide).length} 步</div>
           <ol>${asArray(p.readingGuide).map((step, j) => `<li><span class="mono ed-step-number" aria-hidden="true">${j + 1}</span><p class="body">${esc(textValue(step))}</p></li>`).join('')}</ol>
@@ -494,7 +546,7 @@
     const used = new Set();
     const button = `<button class="link" data-view="reading">本期 ${papers.length} 篇 · ${getIssue()?.status === 'no-major-progress' ? '回溯精读' : '值得精读'} ${icon('arrow')}</button>`;
     return `<section class="sec ed-feature-section">
-      ${editorialHeading('02 — Selected research','值得精读',button)}
+      ${editorialHeading('','值得精读',button)}
       <div class="ed-feature-grid${papers.length === 1 ? ' is-single' : ''}" data-stagger>${papers.map((p,i) => readingCard(p,i,false,used)).join('')}</div>
     </section>`;
   }
@@ -507,6 +559,19 @@
       return `<span class="chip">${evidenceBadge('unverified','本期无重大进展')}</span>`;
     }
     return '<span class="chip">本期研究动态</span>';
+  }
+
+  function homeHero() {
+    const words = [['气相生长','气相生长'],['晶体结构','晶体结构'],['缺陷与表征','缺陷'],['空间微重力','空间微重力'],['相选择','相选择'],['制备方法',''],['证据符号','']];
+    return `<section class="hero home" data-nav="dk">
+      ${photo('optics-laser',{hero:true,scrim:'tb',focal:[50,50],sizes:'100vw'})}
+      <nav class="home-strip" aria-label="研究主题">${words.map(([word,topic]) => `<button type="button"${topic ? ` data-category="${topic}"` : ' data-view="library"'}${word === '空间微重力' ? ' class="on"' : ''}>${word}</button>`).join('')}</nav>
+      <div class="home-foot">
+        <div class="home-cap"><h1>InSe 薄片生长研究动态</h1><p>气相生长 · 晶体结构 · 缺陷表征 · 空间微重力</p></div>
+        <div class="home-seg" role="group" aria-label="快捷入口"><button type="button" data-view="library">论文库</button><button type="button" class="on" data-view="reading">本期精读</button></div>
+        <p class="mono home-credit">InSe Growth Research Observatory</p>
+      </div>
+    </section>`;
   }
 
   function overview() {
@@ -523,16 +588,15 @@
       ['资料截至', shortDate, esc(dateText(state.data.meta.updatedAt)),false]
     ];
     return `<div class="view-overview">
-      ${editorialHero('overview','crystal-specimen','',['从一层晶体，','读懂生长的物理'],'追踪 InSe 薄片的气相生长、结构与缺陷，以及空间微重力与地面制造的证据。从原始文献出发，保留证据边界。',
-        `<button class="btn inv" data-view="library">进入论文库 ${icon('arrow')}</button><button class="btn out dk" data-view="reading">本期精读</button>`)}
+      ${homeHero()}
       <section class="ed-index" data-nav="dk" aria-label="论文库统计">
-        <div class="ed-index-grid" data-stagger>${events.map(([label,value,note,animate]) => `<div class="ed-index-cell"><p class="mono">${label}</p><div class="num"${animate ? ' data-count' : ''}>${value}</div><p class="ed-index-note">${note}</p></div>`).join('')}</div>
+        <div class="ed-index-grid" data-stagger>${events.map(([label,value,note,animate]) => `<div class="ed-index-cell"><p class="mono">${label}</p><div class="num"${animate ? ' data-count' : ''}>${value}</div></div>`).join('')}</div>
       </section>
       <section class="sec ed-brief-section">
         <div class="ed-brief">
-          <div class="ed-issue-number" data-reveal><p class="mono g">最新一期 · Research brief</p><div class="num" data-count>${issueOrdinal()}</div><div class="mono g">${editorialDate(issue.start,issue.end)}</div></div>
+          <div class="ed-issue-number" data-reveal><p class="mono g">最新一期</p><div class="num" data-count>${issueOrdinal()}</div><div class="mono g">${editorialDate(issue.start,issue.end)}</div></div>
           <div class="ed-brief-copy" data-stagger>
-            <div class="ed-status">${editorialIssueStatus(issue)}<span class="mono g">最近核查 ${dateText(issue.checkedAt)}</span></div>
+            <div class="ed-status">${editorialIssueStatus(issue)}</div>
             <div><h2 class="display h2" id="issueBriefTitle">${esc(issue.title || '研究核查记录')}</h2><p class="lead">${esc(issue.summary || '详情见核查记录。')}</p></div>
             <div class="ed-issue-stats">${[['本期新增',asArray(issue.newPaperIds).length],['间隔期补录',supplements],['推荐精读',recommended.length]].map(([label,value]) =>
               `<div><p class="mono g">${label}</p><p class="num" data-count>${num(value)}</p></div>`).join('')}</div>
@@ -541,16 +605,18 @@
         </div>
       </section>
       <section class="sec ed-candidates" id="new-papers" tabindex="-1" aria-labelledby="candidatesTitle">
-        <div class="ed-candidate-heading">
-          <div><p class="mono g">Crossref / arXiv</p><h2 class="display h2" id="candidatesTitle">新论文线索</h2></div>
-          <p class="body">每周五 12:17（北京时间）自动检索。材料、主题相关性与正文证据待核查。</p>
+        <div class="ed-brief ed-candidate-brief">
+          <div class="ed-candidate-heading">
+            <h2 class="display h2" id="candidatesTitle">新论文线索</h2>
+            <p class="body">每周五 12:17（北京时间）自动检索。材料、主题相关性与正文证据待核查。</p>
+          </div>
+          <div class="ed-candidate-panel" data-candidate-feed aria-live="polite" aria-busy="true"><p class="small">正在读取自动检索结果…</p></div>
         </div>
-        <div class="ed-candidate-panel" data-candidate-feed aria-live="polite" aria-busy="true"><p class="small">正在读取自动检索结果…</p></div>
       </section>
       ${topicCollection()}
       ${readingPreview()}
       <section class="sec ed-feed-section research-feed">
-        ${editorialHeading('03 — Research feed','研究文献',`<div class="ed-tags">${['','气相生长','晶体结构','缺陷','空间微重力'].map(t => `<button class="chip${state.filters.topic === t ? ' on' : ''}" data-topic="${t}">${t || '全部'}</button>`).join('')}</div>`)}
+        ${editorialHeading('','研究文献',`<div class="ed-tags">${['','气相生长','晶体结构','缺陷','空间微重力'].map(t => `<button class="chip${state.filters.topic === t ? ' on' : ''}" data-topic="${t}">${t || '全部'}</button>`).join('')}</div>`)}
         <div class="ed-feed-surface">
           <div class="rows" id="overviewFeed">${rowList(filteredPapers().slice(0,5))}</div>
           <div class="ed-feed-peek" aria-hidden="true"></div>
@@ -636,18 +702,9 @@
         panel.removeAttribute('aria-busy');
       }
     };
-    if (location.hash === '#new-papers') {
-      requestAnimationFrame(() => { if (panel.isConnected) $('#new-papers')?.scrollIntoView(); });
-      read();
-    } else if (candidateRequest || !('IntersectionObserver' in window)) read();
-    else {
-      candidateObserver = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        candidateObserver?.disconnect();
-        read();
-      }, {rootMargin:'450px'});
-      candidateObserver.observe(panel);
-    }
+    if (location.hash === '#new-papers') requestAnimationFrame(() => { if (panel.isConnected) $('#new-papers')?.scrollIntoView(); });
+    // Small local JSON: read immediately on render so the list never waits for a scroll observer.
+    read();
   }
 
   function researchBand() {
@@ -658,7 +715,7 @@
       ['unverified','未核实','来源未给出或尚未读全的内容，明确保留缺口。']
     ];
     return `<section class="sec ed-evidence-band dark" data-nav="dk">
-      ${editorialHeading('04 — Evidence system','每一条结论，<br>都标明它从哪里来','<p class="lead">沿着来源层级阅读卡片、对比与精读路线。实验观察、模型提取和编辑判断分别标明。</p>')}
+      ${editorialHeading('','证据标记')}
       <div class="ed-evidence-grid" data-stagger>${evidence.map(([kind,title,copy]) => `<div><span class="ev ${kind}" aria-hidden="true"></span><h3>${title}</h3><p class="small">${copy}</p></div>`).join('')}</div>
     </section>`;
   }
@@ -674,7 +731,7 @@
     ];
     const past = state.data.issues.slice(1).flatMap(previous => asArray(previous.recommended).map(id => ({previous,paper:paperById(id)}))).filter(({paper}) => paper);
     return `<div class="view-reading">
-      ${editorialHero('reading','crystal-specimen','值得精读',['值得精读'],'每期 1—2 篇，把有限的阅读时间留给关键问题。')}
+      ${editorialHero('reading','crystal-specimen','值得精读',['值得精读'],'每期推荐 1—2 篇，附研究问题、关键数据与阅读路线。')}
       <div class="ed-reading-strip" data-nav="dk"><div class="ed-index-grid" data-stagger>
         <div class="ed-index-cell"><p class="mono">本期</p><p class="body">${esc(issue.title)}</p></div>
         <div class="ed-index-cell"><p class="mono">核查区间</p><p class="body">${editorialDate(issue.start,issue.end)}</p></div>
@@ -684,10 +741,10 @@
       <div class="ed-reading-notice">${editorialIssueStatus(issue)}<p class="small">${esc(issue.summary)}</p></div>
       ${papers.length ? papers.map((p,i) => readingCard(p,i,true)).join('') : empty('本期尚无经核实的精读推荐。','推荐待核查')}
       <section class="sec ed-reading-criteria">
-        ${editorialHeading('01 — Selection criteria','我们怎么挑选','<p class="lead">每期最多推荐 2 篇。没有足够新证据时，回溯基础论文，并明确其历史日期。</p>')}
-        <div class="ed-criteria-grid" data-stagger>${criteria.map(([n,t,c],i) => `<div class="card${i === 3 ? ' dark' : ''}"><span class="num">${n}</span><div><h3 class="h4">${t}</h3><p class="small">${c}</p></div></div>`).join('')}</div>
+        ${editorialHeading('','入选标准')}
+        <div class="ed-criteria-grid" data-stagger>${criteria.map(([n,t],i) => `<div class="card${i === 3 ? ' dark' : ''}"><span class="num">${n}</span><div><h3 class="h4">${t}</h3></div></div>`).join('')}</div>
         ${past.length ? `<div class="ed-past">
-          ${editorialHeading('02 — Archive','往期精读',`<button class="link" data-view="archive">全部更新档案 ${icon('arrow')}</button>`)}
+          ${editorialHeading('','往期精读',`<button class="link" data-view="archive">全部更新档案 ${icon('arrow')}</button>`)}
           <div class="ed-past-grid" data-stagger>${past.map(({previous,paper}) =>
             `<article class="card ed-past-card pcard"><div class="ed-past-photo">${paperPhoto(paper)}</div><div><p class="mono g">Issue ${issueOrdinal(previous)} · ${dateText(previous.end)}</p><button class="ed-past-title" data-paper="${esc(paper.id)}">${esc(displayTitle(paper))}</button></div></article>`).join('')}</div>
         </div>` : ''}
@@ -697,7 +754,7 @@
 
   function about() {
     const meta = state.data.meta;
-    const sections = [['scope','本站定位'],['evidence','证据符号'],['versions','同行评议与预印本'],['reading-notes','如何阅读数据'],['selection','入选流程'],['storage','收藏与导出']];
+    const sections = [['scope','本站定位'],['evidence','证据符号'],['versions','同行评议与预印本'],['reading-notes','数据阅读注意事项'],['selection','入选流程'],['storage','收藏与导出']];
     const scope = [
       ['growth-furnace','气相生长','气相生长','CVD、MOCVD、相选择与薄片并合。','A / Growth'],
       ['defect-microscope','结构与缺陷','缺陷','原子结构、堆垛、Raman、PL 与氧化。','B / Structure'],
@@ -720,7 +777,7 @@
     const peerCount = state.data.papers.filter(p => p.publicationType === 'peer-reviewed').length;
     const preprintCount = state.data.papers.filter(p => p.publicationType === 'preprint').length;
     return `<div class="view-about">
-      ${editorialHero('about','growth-wafer','追踪说明',['知道一条结论','从哪里来'],'也知道它能走多远。这是一本面向应用物理本科生、持续更新的研究笔记。')}
+      ${editorialHero('about','growth-wafer','追踪说明',['追踪说明'],'本站的定位、证据符号、数据阅读规则与更新流程。')}
       <div class="ed-about-doc">
         <aside class="ed-toc" aria-label="说明章节">
           <p class="mono g">目录</p>${sections.map(([id,title],i) => `<a href="#about-${id}"><span class="mono">${num(i + 1)}</span>${title}</a>`).join('')}
@@ -728,34 +785,34 @@
         </aside>
         <div>
           <section class="ed-doc-section" id="about-scope">
-            <p class="mono g">01 — Scope</p><h2>面向本科生，<br>把论文变成可追溯的研究线索。</h2>
+            <h2>本站定位</h2>
             <p class="lead">聚焦 CVD / 气相沉积制备 InSe 薄片，连接晶体结构、缺陷表征与器件表现，并跟踪空间微重力与地面制造之间的差异。</p>
             <p class="body">这是研究阅读与核查记录，不是实验结论的替代品，也不是对整个领域的穷尽检索。</p>
-            <div class="ed-scope-grid" data-stagger>${scope.map(([image,title,topic,copy,en]) => `<article class="tile ed-scope pcard on-photo">${photo(image,{scrim:'tb'})}<button class="ed-tile-button" data-category="${topic}" aria-label="查看${title}论文"><span class="ed-tile-top"><span class="mono">${en}</span><span class="go">${icon('arrow')}</span></span><span class="ed-tile-bottom"><span><span class="h4">${title}</span><span class="small">${copy}</span></span></span></button></article>`).join('')}</div>
+            <div class="ed-scope-grid" data-stagger>${scope.map(([image,title,topic,copy]) => `<article class="tile ed-scope pcard on-photo">${photo(image,{scrim:'tb'})}<button class="ed-tile-button" data-category="${topic}" aria-label="查看${title}论文"><span class="ed-tile-top"><span class="go">${icon('arrow')}</span></span><span class="ed-tile-bottom"><span><span class="h4">${title}</span><span class="small">${copy}</span></span></span></button></article>`).join('')}</div>
           </section>
           <section class="ed-doc-section" id="about-evidence">
-            <p class="mono g">02 — Evidence</p><h2>我们如何标记证据</h2>
+            <h2>证据符号</h2>
             <div class="ed-definitions" data-stagger>${definitions.map(([kind,title,copy]) => `<div class="card"><span class="ev ${kind}" aria-hidden="true"></span><div><h3 class="h4">${title}</h3><p class="body">${copy}</p></div></div>`).join('')}</div>
           </section>
           <section class="ed-doc-section" id="about-versions">
-            <p class="mono g">03 — Peer review</p><h2>同行评议与预印本</h2>
+            <h2>同行评议与预印本</h2>
             <div class="ed-versions" data-stagger>
               <div class="card"><div class="ed-version-top"><span class="chip">同行评议论文</span><span class="num" data-count>${num(peerCount)}</span></div><h3 class="h4">核查正式发表记录</h3><p class="body">同行评议状态并不等于本站取得并逐项核查了最终全文。每张卡片注明实际阅读深度。</p></div>
               <div class="card"><div class="ed-version-top"><span class="chip preprint">预印本 · 未同行评议</span><span class="num" data-count>${num(preprintCount)}</span></div><h3 class="h4">保留版本与不确定性</h3><p class="body">同一工作正式发表后合并为一张卡片，保留早期预印本链接，不重复计为新成果。</p></div>
             </div>
           </section>
           <section class="ed-doc-section" id="about-reading-notes">
-            <p class="mono g">04 — Reading notes</p><h2>数字之外，先看条件</h2>
+            <h2>数据阅读注意事项</h2>
             <div class="ed-note-grid" data-stagger>${notes.map(([title,copy],i) => `<div><p class="num">${num(i + 1)}</p><h3>${title}</h3><p class="small">${copy}</p></div>`).join('')}</div>
             <div class="ed-limit">${asArray(meta.evidenceNotes).map(note => `<p class="small">${esc(note)}</p>`).join('')}</div>
           </section>
           <section class="ed-doc-section" id="about-selection">
-            <p class="mono g">05 — Cadence</p><h2>持续更新的入选标准</h2>
-            <ol class="ed-flow" data-stagger>${['定位原始来源','核查日期与版本','提取实验与条件','记录来源和局限','回读与发布'].map((label,i) => `<li><p class="mono g">Step ${i + 1}</p><p>${label}</p></li>`).join('')}</ol>
+            <h2>入选流程</h2>
+            <ol class="ed-flow" data-stagger>${['定位原始来源','核查日期与版本','提取实验与条件','记录来源和局限','回读与发布'].map((label,i) => `<li><p class="mono g">${num(i + 1)}</p><p>${label}</p></li>`).join('')}</ol>
             <p class="body">每期只推荐 1—2 篇。未核实到实质进展时，显示“本期无重大进展（在本次已核查来源范围内）”。检索失败另行说明，不等同于整个领域没有进展。</p>
           </section>
           <section class="ed-doc-section" id="about-storage">
-            <p class="mono g">06 — Data</p><h2>收藏与导出</h2>
+            <h2>收藏与导出</h2>
             <p class="lead">收藏保存在本设备，不提供跨设备账号同步。清理浏览器数据可能清除收藏；请使用 JSON 或 BibTeX 导出备份。文献导出只包含已核实的题名、来源、日期与 DOI，不补造缺失作者。</p>
             <div class="ed-limit"><strong>当前更新方式</strong><p class="body">每周五同步已完成原文核查的研究卡片与周报。Crossref 和 arXiv 检索到的待核查线索单独发布。资料截至日期来自最新一期的核查日期。</p></div>
             <div class="ed-actions">
@@ -773,7 +830,7 @@
       <div class="catalog-head-copy">
         <p class="crumb mono g" data-reveal>研究追踪 <span>/</span> <b>${esc(navTitle)}</b></p>
         <h1 class="display h1 lines"><span class="ln"><span>${titleDot(title)}</span></span></h1>
-        <p class="lead" data-reveal>${esc(description)}</p>
+        ${description ? `<p class="lead" data-reveal>${esc(description)}</p>` : ''}
       </div>
       <div class="catalog-head-count" data-reveal>
         <span class="num" data-count>${num(count)}</span>
@@ -822,7 +879,7 @@
           ${visibleYears.map((year, index) => {
             const count = counts.get(year) || 0;
             const tick = index === 0 || index === Math.floor(visibleYears.length / 2) || index === visibleYears.length - 1;
-            return `<button type="button" data-year="${year}" aria-label="筛选 ${year} 年论文，共 ${count} 篇" aria-pressed="${f.period === year}" class="year-bar${f.period === year ? ' active' : ''}${count ? '' : ' year-empty'}" style="--year-level:${count / maxCount * 100}%"><span></span><small class="mono" aria-hidden="true">${tick ? year : ''}</small></button>`;
+            return `<button type="button" data-year="${year}" aria-label="筛选 ${year} 年论文，共 ${count} 篇" aria-pressed="${f.period === year}" class="year-bar${f.period === year ? ' active' : ''}${count ? '' : ' year-empty'}" style="--year-level:${count / maxCount * 100}%;--n:${count}"><span></span><small class="mono" aria-hidden="true">${tick ? year : ''}</small></button>`;
           }).join('')}
         </div>
         <label class="sr-only" for="periodFilter">发表日期</label>
@@ -866,12 +923,38 @@
     </aside>`;
   }
 
+  function librarySpec(papers) {
+    const total = papers.length;
+    const topicCount = topic => papers.filter(paper => asArray(paper.topics).includes(topic)).length;
+    const methodCount = pattern => papers.filter(paper => pattern.test(paper.method || '')).length;
+    const growth = [['气相生长',topicCount('气相生长')],['相选择',topicCount('相选择')],['MOCVD',methodCount(/MOCVD/)],['CVD',methodCount(/CVD/)],['MBE',methodCount(/MBE/)]];
+    const characterization = [['晶体结构',topicCount('晶体结构')],['缺陷',topicCount('缺陷')],['空间微重力',topicCount('空间微重力')],['同行评议',papers.filter(paper => paper.publicationType === 'peer-reviewed').length],['预印本',papers.filter(paper => paper.publicationType === 'preprint').length]];
+    const rows = list => `<div class="ls-row ls-h"><span class="k"></span><span class="v mono">篇数</span><span class="v mono">占比</span></div>${list.map(([label,count]) => `<div class="ls-row"><span class="k">${esc(label)}</span><span class="v">${count}</span><span class="v">${total ? Math.round(count / total * 100) : 0}%</span></div>`).join('')}`;
+    const categories = [['全部',''],['气相生长','气相生长'],['晶体结构','晶体结构'],['缺陷','缺陷'],['空间微重力','空间微重力'],['相选择','相选择']];
+    const yearData = catalogYearOptions(papers);
+    return `<section class="lib-spec" aria-labelledby="libSpecTitle">
+      <h1 id="libSpecTitle" class="sr-only">论文库</h1>
+      <div class="ls-lines" aria-hidden="true">${'<i></i>'.repeat(12)}</div>
+      <div class="ls-arc">${photo('crystal-specimen',{focal:[60,50],sizes:'700px'})}<span class="ls-ring" aria-hidden="true"></span></div>
+      <p class="ls-lead">InSe 薄片的气相生长、晶体结构与缺陷研究，按主题与方法索引。</p>
+      <div class="ls-num num" data-count>${total}</div>
+      <div class="ls-rule" aria-hidden="true"><span class="ls-dot"></span></div>
+      <span class="ls-tag mono">收录范围 · ${esc(yearData.label)} · ${total} 篇</span>
+      <div class="ls-cols">
+        <div class="ls-col"><div class="ls-code" aria-hidden="true">GR</div><div class="ls-rows"><span class="ls-colhead mono">气相生长</span>${rows(growth)}</div></div>
+        <div class="ls-col"><div class="ls-code" aria-hidden="true">CH</div><div class="ls-rows"><span class="ls-colhead mono">结构与表征</span>${rows(characterization)}</div></div>
+      </div>
+      <div class="ls-foot"><nav class="ls-cats" aria-label="研究主题">${categories.map(([label,topic]) => `<button type="button" data-topic="${esc(topic)}"${topic === state.filters.topic ? ' class="on"' : ''}>${label}</button>`).join('')}</nav></div>
+      <span class="mono ls-date">资料截至 ${dateText(state.data.meta.updatedAt)}</span>
+    </section>`;
+  }
+
   function library() {
     const papers = state.data.papers;
     const f = state.filters;
     const years = catalogYearOptions(papers);
     return `<div class="view-library v3-catalog">
-      ${catalogHeading('library', papers.length, ['已核查', years.label].filter(Boolean).join(' · '))}
+      ${librarySpec(papers)}
       <div class="catalog-search-wrap">
         <form class="catalog-search" id="librarySearchForm" role="search" data-reveal>
           ${icon('search')}
@@ -966,7 +1049,6 @@
       </div>
       <div class="catalog-empty-image">
         ${photo('crystal-specimen', { scrim:'b' })}
-        <span class="mono">示意图像 · 非 InSe 样品</span>
       </div>
     </section>`;
   }
@@ -1000,7 +1082,6 @@
             <div class="catalog-save-panel dark" data-nav="dk">
               <span class="mono dk">保存在本设备</span>
               <span class="num" data-count>${num(papers.length)}</span>
-              <p class="small">收藏只保存在当前浏览器。导出一份文件，可为自己的阅读清单留存备份。</p>
               <div class="catalog-save-exports">
                 <button data-export="json">导出 JSON <span class="mono dk">全部字段</span></button>
                 <button data-export="bibtex">导出 BibTeX <span class="mono dk">题名 · 来源 · DOI</span></button>
@@ -1052,7 +1133,6 @@
         <span class="mono g">状态</span>
         <span class="evl"><span class="catalog-status progress" aria-hidden="true"></span>有实质进展</span>
         <span class="evl"><span class="catalog-status steady" aria-hidden="true"></span>本期无重大进展</span>
-        <p class="small">每次核查都有记录，检索受阻也如实注明。</p>
       </div>
       <div class="catalog-timeline">
         <div class="catalog-timeline-row pending-issue">
@@ -1060,20 +1140,20 @@
           <div class="catalog-issue">
             <p class="mono g">待核查</p>
             <h2 class="display h3">下一期研究动态</h2>
-            <p class="small">完成新的原文核查后，此处才会新增一期。<a class="link" href="?view=overview#new-papers" data-candidate-link>查看自动论文线索</a></p>
+            <p class="small">完成新的原文核查后新增一期。<a class="link" href="?view=overview#new-papers" data-candidate-link>自动论文线索</a></p>
           </div>
         </div>
         ${issues.map((issue, i) => {
           const recommended = asArray(issue.recommended).map(paperById).filter(Boolean);
           return `<article class="catalog-timeline-row${issue.status === 'no-major-progress' ? ' quiet' : ''}" data-issue-id="${esc(issue.id)}">
             <div class="catalog-timeline-rail">
-              <span class="mono g">${i ? 'Issue' : 'Latest'}</span>
+              <span class="mono g">Issue</span>
               <span class="num">${issueOrdinal(issue)}</span>
               <time class="mono g" datetime="${esc(dateISO(issue.end))}">${dateText(issue.end)}</time>
               <span class="catalog-issue-id mono g">${esc(issue.id)}</span>
             </div>
             <div class="catalog-issue">
-              <div class="catalog-issue-head">${catalogIssueStatus(issue)}<span class="mono g">最近核查 ${dateText(issue.checkedAt)}</span></div>
+              <div class="catalog-issue-head">${catalogIssueStatus(issue)}</div>
               <h2 class="display">${esc(issue.title)}</h2>
               <p class="lead">${esc(issue.summary)}</p>
               ${catalogIssueMetrics(issue)}
@@ -1123,13 +1203,8 @@
         </header>
         <div class="paper-cover tile on-photo">
           ${paperPhoto(paper, { scrim: 'tb', eager: true, sizes: '(max-width: 1000px) 100vw, 976px' })}
-          <div class="paper-cover-line mono g">
-            <span>${esc(asArray(paper.topics).slice(0, 2).join(' / '))}</span>
-            <span>DOI ${esc(paper.doi || '尚无')}</span>
-          </div>
           <div class="paper-cover-line paper-cover-bottom">
             <div class="paper-cover-chips">${paperChips(paper)}${isRecommended ? '<span class="chip m featured-label">本期精读</span>' : ''}</div>
-            <span class="mono paper-caption">示意图像 · 非论文原图</span>
           </div>
         </div>
         <div class="paper-body">
@@ -1156,13 +1231,12 @@
           <section class="paper-full">
             <header class="paper-block-title">
               <h3 class="mono g">可复现实验方法</h3>
-              <p class="small">只保留已核实的路线和参数；缺口见原始说明。</p>
             </header>
             ${parameterMarkup(paper)}
           </section>
           ${section('局限性', '', `<div class="limit">${paragraph(paper.limitations)}</div>`)}
           ${section('与既有研究的差异', 'editor', paragraph(paper.difference))}
-          ${paper.readingReason ? section('为什么值得读', 'editor', `
+          ${paper.readingReason ? section('推荐理由', 'editor', `
             ${paragraph(paper.readingReason)}
             <ol class="paper-steps">${readingGuide.map((step, index) => `
               <li><span class="paper-step-num mono" aria-hidden="true">${index + 1}</span>${paragraph(step)}</li>`).join('')}
@@ -1183,6 +1257,7 @@
         </footer>
       </div>`;
 
+    dialog.querySelectorAll('.paper-body > *').forEach((element, index) => element.style.setProperty('--i', index));
     showDialog(dialog);
     dialog.scrollTop = 0;
     if (focusedStep) dialog.querySelector(`[data-paper-step="${focusedStep}"]`)?.focus({ preventScroll: true });

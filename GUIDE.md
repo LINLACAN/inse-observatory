@@ -1,8 +1,12 @@
 # InSe 薄片生长研究动态：公开阅读版
 
-## v3 摄影版维护
+## v5 摄影与玻璃版维护（2026-12-22）
 
-入口是 `index.html`，样式位于 `style.css`，各栏目、检索和论文卡片由 `app.js` 渲染。`visual.js` 管理照片过渡、计数与滚动导航。仓库可以直接发布到 GitHub Pages。
+入口是 `index.html`，基础样式位于 `style.css`，第三代重做的覆盖层位于 `glyph.css`，各栏目、检索和论文卡片由 `app.js` 渲染。`visual.js` 管理照片过渡、计数、滚动导航与入场；`glyph.js` 只负责动效预算、掉帧看门狗、翻页预热和 View Transitions / DOM 模糊备选。仓库保持零依赖，可直接发布到 GitHub Pages。
+
+视觉规则：黑白实物摄影承载页面，Geist / Geist Mono 用于西文、数字与数据标签，中文标题使用本地 InSe Display SC 子集。红色只承担少量状态与选择信号。首页是 `optics-laser` 全幅照片，中部为研究主题词带，底部为标题、入口胶囊和署名；不放置跟随指针的透镜或模糊圆盘。论文库页头为规格表式布局，GR / CH 的篇数与占比由 `data.json` 即时计算。筛选年份图使用点阵柱。照片角边不放示意说明小字，标题与导语使用中性的学术表述；数据、证据说明和局限正文保持原貌。
+
+动效规则：只动 `transform`、`opacity`、`filter`。翻页由旧页失焦到新页对焦，半径按设备像素封顶；滚动入场为淡入、上移与短暂模糊，照片瓷砖无模糊。连续 6 帧慢于 34ms 时 `glyph.js` 打开 `html.fx-lite`，关闭模糊、照片视差与预热；系统减弱动态效果时同样退化为即时显示。公开站的性能探针使用 `?lite` 对照、`?nowatch` 关闭看门狗、`?filter` 强制 DOM 模糊备选。维护样式时不要恢复已否决的首页透镜，也不要引入外部 CDN、框架、字体或动效库。
 
 ### 每周更新
 
@@ -466,5 +470,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 开启系统「减少动态效果」后，以上动画全部关闭。
 
 样式参考 Nothing 官网：浅灰底色、悬浮圆角导航条、常规字重标题、10px 圆角瓷砖、方角按钮。去掉了页脚超大 INSE 和精读卡上的大编号，各页的期号、篇数大字缩小为普通数字。所有改动追加在 style.css 末尾的「Nothing-style refinement」段落。论文数据、筛选、收藏、对比与导出逻辑未改。
+
+## 2026-12-22 v5 第三代重做：摄影、玻璃与对焦
+
+采用 `网站美术\v5-第三代重做` 的 Opus 设计。该版替代未发布的 v4 透镜尝试：移除跟随鼠标的圆盘，改用 `optics-laser` 全幅暗色照片、七项主题词带和全宽三栏玻璃导航；论文库新增可随 `data.json` 更新的 GR / CH 规格表页头；统计条、点阵年份柱与深色玻璃控件延续 Nothing OS 的视觉语言。页面标题改为中性描述，照片与封面角标小字删除；论文摘要、核查信息、证据符号、数据条件、局限与差异等研究正文没有改写。
+
+`glyph.css` 只做 v5 覆盖，旧版基础样式仍保留在 `style.css` 便于回溯。`glyph.js` 与 `visual.js` 配合：View Transitions 将旧页从清晰渐进模糊到 11 CSS px，同时把新页从模糊对焦到清晰；不支持或强制 `?filter` 时对实际 `#mainContent` 做相同模糊，`?lite` 与减弱动态效果退化为透明度切换。翻页前两次不纳入看门狗，预热采用一次不可见、可被输入取消的过渡。新照片或自动线索仍分别来自本地 `photos/`、`data.json` 与 `candidates.json`，浏览时不调用模型。
+
+### 发布后维护
+
+1. 修改 `data.json` 中的题名、期次或界面标题后，运行 `python tools/subset-cjk.py --data data.json --strings tools/display-strings.txt --out fonts --source C:/Windows/Fonts/NotoSansSC-VF.ttf`（或让脚本使用已缓存的 Noto Sans SC 源字体）。脚本会输出两份约 44KB 的本地子集与 SHA-256 清单；缺字时发布会失败，应补入 `tools/display-strings.txt`。不要手工用系统字体替代线上字体。
+2. 新增或更换照片时，把源图登记到 `tools/grade-photos.py` 的 `PHOTOS`，运行 `python tools/grade-photos.py <源图目录>`，生成 640 / 1280 / 1920 的 AVIF、WebP、亮度占位数据与 `photos.json` / `photos.js`。页面通过 `INSE_photoFor` 稳定映射；首页 `optics-laser` 是装饰性示意摄影，不应当作论文原图或实测数据。
+3. 资源更新后同步修改 `index.html` 中 `style.css`、`glyph.css`、`visual.js`、`glyph.js`、`app.js` 的版本查询参数。新增选择器优先写入 `glyph.css`，不要破坏 `app.js` 中 `inse-favorites` 键、筛选 URL 参数、论文卡片条件与证据字段。
+4. 字体来自 Geist / Geist Mono 的 SIL OFL 文件；中文标题子集由 Noto Sans SC 300 / 400 生成，其许可与来源说明在 `fonts/LICENSE-*.txt`。INSE 圆点字标使用本地 SVG。`devices/` 复用同一品牌字标和字体但独自维护，不在主站视觉覆盖层的作用范围内。
 
 资源版本号现为 nothing-20261116-3。

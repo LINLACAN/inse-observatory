@@ -131,9 +131,16 @@
         return;
       }
       element.classList.add('v3-enter');
+      if (element.matches('.pcard, .tile, .ed-reading-art, .ed-feature-card')) element.classList.add('rv-photo');
       element.querySelectorAll('.ln>span').forEach((line, i) => line.style.setProperty('--l', i));
-      entrance.observe(element);
-      observing.add(element);
+      const entering = document.documentElement.classList.contains('vt-entering');
+      if (entering && element.getBoundingClientRect().top < innerHeight * 1.05) {
+        element.classList.add('is-now', 'is-in');
+        if (element.hasAttribute('data-count')) count(element);
+      } else {
+        entrance.observe(element);
+        observing.add(element);
+      }
     });
   }
 
@@ -159,6 +166,7 @@
   }
 
   window.addEventListener('scroll', () => {
+    window.INSE_perf?.ping(500);
     if (scrollFrame || quiet()) return;
     scrollFrame = requestAnimationFrame(() => {
       const y = Math.max(0, scrollY);
