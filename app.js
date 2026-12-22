@@ -565,11 +565,10 @@
     const words = [['气相生长','气相生长'],['晶体结构','晶体结构'],['缺陷与表征','缺陷'],['空间微重力','空间微重力'],['相选择','相选择'],['制备方法',''],['证据符号','']];
     return `<section class="hero home" data-nav="dk">
       ${photo('optics-laser',{hero:true,scrim:'tb',focal:[50,50],sizes:'100vw'})}
+      <h1 class="sr-only">InSe 薄片生长研究动态</h1>
       <nav class="home-strip" aria-label="研究主题">${words.map(([word,topic]) => `<button type="button"${topic ? ` data-category="${topic}"` : ' data-view="library"'}${word === '空间微重力' ? ' class="on"' : ''}>${word}</button>`).join('')}</nav>
       <div class="home-foot">
-        <div class="home-cap"><h1>InSe 薄片生长研究动态</h1><p>气相生长 · 晶体结构 · 缺陷表征 · 空间微重力</p></div>
         <div class="home-seg" role="group" aria-label="快捷入口"><button type="button" data-view="library">论文库</button><button type="button" class="on" data-view="reading">本期精读</button></div>
-        <p class="mono home-credit">InSe Growth Research Observatory</p>
       </div>
     </section>`;
   }
