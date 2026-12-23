@@ -148,7 +148,7 @@
     darkObserver?.disconnect();
     darkSections = new Set();
     themeTargets = [...document.querySelectorAll('main [data-nav="dk"], main .hero, main .dark, .ftr')];
-    const centre = innerWidth < 768 ? 38 : 46;
+    const centre = innerWidth < 768 ? 29 : 38;
     const immediate = themeTargets.some(section => {
       const box = section.getBoundingClientRect();
       return box.top <= centre && box.bottom >= centre;
@@ -187,33 +187,23 @@
     }
   });
   if (still) document.documentElement.classList.add('still');
-  // ---- paper → photo. Rules are tested in order against topics + method + tags.
-  // Each rule: [regex, equivalent photos, alternates].
-  // STABLE by default: a paper always gets the same photo site-wide — hash(id) only chooses
-  // between *equivalent* photos (two ISS shots, two growth rigs), so meaning never drifts.
-  // Pass a Set as `used` only for side-by-side large cards (featured pair, compare heads):
-  // then the first unused photo among equivalents → alternates → FALLBACK is taken.
-  var RULES = [
-    [/空间|微重力/, ['space-orbit', 'space-station'], []],
-    [/晶圆/, ['growth-wafer'], ['crystal-specimen']],
-    [/MBE|MOCVD|外延/, ['epitaxy-chamber', 'growth-furnace'], []],
-    [/CVD|气相生长|成核/, ['growth-furnace'], ['epitaxy-chamber']],
-    [/Raman|PL|光谱|光氧化|光电探测|非线性|瞬态|光生|激光/, ['optics-laser'], ['defect-microscope']],
-    [/缺陷|AFM|STEM|HRTEM|电子束|边缘|摩擦/, ['defect-microscope'], ['optics-laser']]
+  // ---- paper → photo: every paper inherits the image of its primary research theme.
+  // Priority: space > vapor growth > crystal structure > defects & characterization.
+  var THEMES = [
+    { key:'space', label:'空间与地面', re:/空间|微重力/, photo:'dilution-chandelier' },
+    { key:'growth', label:'气相生长', re:/气相生长|气相沉积|CVD|MOCVD|MBE|外延|成核|生长/, photo:'cleanroom-fab' },
+    { key:'structure', label:'晶体结构', re:/晶体结构|堆垛|相变|相选择|晶体对称性|晶圆尺度/, photo:'die-8086' },
+    { key:'defects', label:'缺陷与表征', re:/缺陷|表征|光谱|光氧化|氧化|表面改性|原子结构|电子束|Raman|PL|AFM|STEM|HRTEM/, photo:'asml-wafer-map-graphic' }
   ];
-  var DEFAULT = [['crystal-specimen'], ['growth-wafer']];
-  var FALLBACK = ['crystal-specimen', 'growth-wafer', 'epitaxy-chamber', 'growth-furnace', 'optics-laser', 'defect-microscope'];
-  function hash(s) { var x = 0; for (var i = 0; i < s.length; i++) x = (x * 31 + s.charCodeAt(i)) | 0; return Math.abs(x); }
-  window.INSE_photoFor = function (paper, used) {
+  window.INSE_paperTheme = function (paper) {
+    var topics = [].concat(paper.topics || []).join(' ');
+    for (var i = 0; i < THEMES.length; i++) if (THEMES[i].re.test(topics)) return THEMES[i];
     var hay = [].concat(paper.topics || [], paper.method || '', paper.tags || []).join(' ');
-    var eq = DEFAULT[0], alt = DEFAULT[1];
-    for (var i = 0; i < RULES.length; i++) if (RULES[i][0].test(hay)) { eq = RULES[i][1]; alt = RULES[i][2]; break; }
-    var k = hash(String(paper.id || '')) % eq.length;
-    var list = eq.slice(k).concat(eq.slice(0, k));
-    if (!used) return list[0];
-    list = list.concat(alt, FALLBACK);
-    for (var j = 0; j < list.length; j++) if (!used.has(list[j])) { used.add(list[j]); return list[j]; }
-    return list[0];
+    for (var j = 0; j < THEMES.length; j++) if (THEMES[j].re.test(hay)) return THEMES[j];
+    return THEMES[THEMES.length - 1];
+  };
+  window.INSE_photoFor = function (paper) {
+    return window.INSE_paperTheme(paper).photo;
   };
 
   window.INSEVisual = {photos, reveal, nav};

@@ -3,64 +3,74 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="面向应用物理本科生的 InSe 气相生长、结构缺陷与空间制造研究追踪。">
-  <meta name="theme-color" content="#0f0f10">
-  <title>InSe 薄片生长研究动态</title>
+  <meta name="description" content="InSe 薄片生长研究：气相生长、晶体结构、缺陷表征与空间制造。">
+  <meta name="theme-color" content="#f2f2f0">
+  <title>InSe 薄片生长研究 · InSe Observatory</title>
   <script>
-    document.documentElement.classList.add('v3-boot-loading');
+    document.documentElement.classList.add('js', 'is-cold');
     if (['library','reading','favorites','archive','about'].includes(new URLSearchParams(location.search).get('view'))) document.documentElement.classList.add('v3-inner-entry');
   </script>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="preload" as="font" type="font/woff2" href="./fonts/geist-latin.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="./fonts/inse-display-sc-300.woff2" crossorigin>
-  <link id="heroPreload" rel="preload" as="image" type="image/avif" imagesrcset="./photos/optics-laser-640.avif 640w, ./photos/optics-laser-1280.avif 1280w, ./photos/optics-laser-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/funnel-display-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./fonts/inse-sans-sc-300.woff2" crossorigin>
+  <link id="heroPreload" rel="preload" as="image" type="image/avif" imagesrcset="./photos/euv-cleanroom-640.avif 640w, ./photos/euv-cleanroom-1280.avif 1280w, ./photos/euv-cleanroom-1920.avif 1920w" imagesizes="100vw" fetchpriority="high">
   <link rel="preload" as="fetch" href="./data.json" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=v5-home-20261222">
-  <link rel="stylesheet" href="./glyph.css?v=v5-home-20261222">
-  <script src="./photos/photos.js?v=photo-v3-20261201" defer></script>
-  <script src="./visual.js?v=v5-home-20261222" defer></script>
-  <script src="./glyph.js?v=v5-home-20261222" defer></script>
-  <script src="./app.js?v=v5-home-20261222" defer></script>
+  <link rel="stylesheet" href="./style.css?v=v6-final-20261223">
+  <link rel="stylesheet" href="./glyph.css?v=v6-final-20261223">
+  <script src="./photos/photos.js?v=v6-final-20261223" defer></script>
+  <script src="./visual.js?v=v6-final-20261223" defer></script>
+  <script src="./glyph.js?v=v6-final-20261223" defer></script>
+  <script src="./app.js?v=v6-final-20261223" defer></script>
   <noscript><style>#siteHeader,#openingHero,.loading-state{display:none}</style></noscript>
 </head>
 <body data-view="overview">
 <a class="skip-link" href="#main">跳到主要内容</a>
 <header class="nav dk" id="siteHeader"><div class="nav-in">
-  <div class="nav-l"><button class="ib nav-menu" id="menuToggle" type="button" aria-label="打开导航" aria-controls="menuDialog" aria-expanded="false"><span data-icon="menu"></span></button><span class="mono nav-name">InSe Observatory</span></div>
-  <a class="brand" href="?view=overview" data-view="overview" aria-label="InSe Observatory 首页"><img src="./brand/inse-wordmark.svg" alt="InSe" width="58" height="18"></a>
+  <div class="nav-l"><button class="ib nav-menu" id="menuToggle" type="button" aria-label="打开导航" aria-controls="menuDialog" aria-expanded="false"><span data-icon="menu"></span></button><a class="brand" href="?view=overview" data-view="overview" aria-label="InSe Observatory 首页"><img src="./brand/inse-wordmark.svg" alt="InSe" width="55" height="17"></a></div>
+  <nav class="nav-pills" aria-label="主要栏目">
+    <a class="nav-button" href="?view=overview" data-view="overview">总览</a>
+    <a class="nav-button" href="?view=library" data-view="library">论文库</a>
+    <a class="nav-button" href="?view=reading" data-view="reading">值得精读</a>
+    <a class="nav-button" href="?view=archive" data-view="archive">更新档案</a>
+    <a class="nav-button" href="?view=about" data-view="about">追踪说明</a>
+    <a href="./devices/">器件前沿</a>
+  </nav>
   <div class="tools">
-    <button class="ib" id="searchToggle" type="button" aria-label="全站搜索"><span data-icon="search"></span></button>
+    <button class="ib pill-tool" id="searchToggle" type="button" aria-label="全站搜索"><span data-icon="search"></span><em class="pill-label">搜索</em></button>
     <button class="ib header-favorite" type="button" data-view="favorites" aria-label="打开我的收藏"><span data-icon="bookmark"></span><b class="badge" id="favoriteCount" hidden>0</b></button>
     <button class="btn sm nav-go" type="button" data-view="library">进入论文库</button>
   </div>
 </div></header>
 <main id="main" tabindex="-1">
-  <div id="mainContent"><div class="view-overview v3-opening-view"><section id="openingHero" class="hero home" data-nav="dk">
-      <figure class="ph scrim-tb ph-hero" data-photo="optics-laser" data-focal="50 50">
-        <picture><source type="image/avif" srcset="./photos/optics-laser-640.avif 640w, ./photos/optics-laser-1280.avif 1280w, ./photos/optics-laser-1920.avif 1920w" sizes="100vw">
-          <img src="./photos/optics-laser-640.webp" srcset="./photos/optics-laser-640.webp 640w, ./photos/optics-laser-1280.webp 1280w, ./photos/optics-laser-1920.webp 1920w" sizes="100vw" width="2400" height="1600" alt="" style="object-position:50% 50%" loading="eager" fetchpriority="high" decoding="async"></picture>
-      </figure>
-      <h1 class="sr-only">InSe 薄片生长研究动态</h1>
-      <nav class="home-strip" aria-label="研究主题"><button type="button" data-category="气相生长">气相生长</button><button type="button" data-category="晶体结构">晶体结构</button><button type="button" data-category="缺陷">缺陷与表征</button><button type="button" class="on" data-category="空间微重力">空间微重力</button><button type="button" data-category="相选择">相选择</button><button type="button" data-view="library">制备方法</button><button type="button" data-view="library">证据符号</button></nav>
-      <div class="home-foot"><div class="home-seg" role="group" aria-label="快捷入口"><button type="button" data-view="library">论文库</button><button type="button" class="on" data-view="reading">本期精读</button></div></div>
-    </section></div><div class="loading-state v3-bootstrap-state"><h1 class="display h1">InSe 薄片生长研究动态</h1><p>正在载入已核查文献…</p></div></div>
-  <noscript><div class="loading-state v3-no-script" style="display:block"><h1 class="display h1">InSe 薄片生长研究动态</h1><p><a class="link" href="./reading-copy.html">打开完整文献与期次记录</a></p></div></noscript>
+  <div id="mainContent"><div class="view-overview"><section id="openingHero" class="hero home" data-nav="dk">
+      <div class="hero-bg" aria-hidden="true">
+        <figure class="ph hero-photo" data-photo="euv-cleanroom" data-focal="50 50">
+          <picture><source type="image/avif" srcset="./photos/euv-cleanroom-640.avif 640w, ./photos/euv-cleanroom-1280.avif 1280w, ./photos/euv-cleanroom-1920.avif 1920w" sizes="100vw"><source type="image/webp" srcset="./photos/euv-cleanroom-640.webp 640w, ./photos/euv-cleanroom-1280.webp 1280w, ./photos/euv-cleanroom-1920.webp 1920w" sizes="100vw">
+            <img src="./photos/euv-cleanroom-1280.webp" srcset="./photos/euv-cleanroom-640.webp 640w, ./photos/euv-cleanroom-1280.webp 1280w, ./photos/euv-cleanroom-1920.webp 1920w" sizes="100vw" width="1920" height="1007" alt="" style="object-position:50% 50%" loading="eager" fetchpriority="high" decoding="async"></picture>
+        </figure>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker mono" data-reveal><span data-hero="period">第 06 期</span><span data-hero="updated">文献更新至 2026.12.18</span></p>
+          <h1 class="hero-title lines"><span class="ln"><span>InSe 薄片生长研究</span></span></h1>
+          <p class="hero-lead" data-reveal style="--i:2">收录 15 篇经核查文献，覆盖气相生长、晶体结构、缺陷表征与空间制造。</p>
+          <div class="hero-actions" data-reveal style="--i:3"><button class="btn hero-cta" type="button" data-view="library">浏览论文库 <span data-icon="arrow"></span></button></div>
+        </div>
+      </div>
+    </section></div><div class="loading-state v3-bootstrap-state"><h1 class="display h1">InSe 薄片生长研究</h1><p>正在载入已核查文献…</p></div></div>
+  <noscript><div class="loading-state v3-no-script" style="display:block"><h1 class="display h1">InSe 薄片生长研究</h1><p><a class="link" href="./reading-copy.html">打开完整文献与期次记录</a></p></div></noscript>
 </main>
-<footer class="ftr dark">
-  <div class="cols"><div><h6>栏目</h6><a href="?view=overview" data-view="overview">动态总览</a><a href="?view=library" data-view="library">论文库</a><a href="?view=reading" data-view="reading">值得精读</a></div><div><h6>记录</h6><a href="?view=archive" data-view="archive">更新档案</a><a href="?view=about" data-view="about">追踪说明</a><a href="?view=favorites" data-view="favorites">我的收藏</a></div>
-  <div><h6>状态</h6><a id="scheduleStatus" href="?view=overview#new-papers" data-candidate-link>新论文线索 · 每周自动检索</a><p id="updatedAt">正在载入文献</p><p id="syncStatus">收藏保存在本设备</p></div></div>
+<footer class="ftr">
+  <div class="cols"><div><h6>栏目</h6><a href="?view=overview" data-view="overview">研究总览</a><a href="?view=library" data-view="library">论文库</a><a href="?view=reading" data-view="reading">值得精读</a></div><div><h6>记录</h6><a href="?view=archive" data-view="archive">更新档案</a><a href="?view=about" data-view="about">追踪说明</a><a href="?view=favorites" data-view="favorites">我的收藏</a></div>
+  <div><h6>状态</h6><a id="scheduleStatus" href="?view=overview#new-papers" data-candidate-link>待核查文献 · 每周自动检索</a><p id="updatedAt">正在载入文献</p><p id="syncStatus">收藏保存在本设备</p></div></div>
   <div class="mark" data-reveal><svg viewBox="0 0 2176 676" aria-hidden="true"><circle cx="38" cy="38" r="38" style="--c:0;--r:0"/><circle cx="138" cy="38" r="38" style="--c:1;--r:0"/><circle cx="238" cy="38" r="38" style="--c:2;--r:0"/><circle cx="138" cy="138" r="38" style="--c:1;--r:1"/><circle cx="138" cy="238" r="38" style="--c:1;--r:2"/><circle cx="138" cy="338" r="38" style="--c:1;--r:3"/><circle cx="138" cy="438" r="38" style="--c:1;--r:4"/><circle cx="138" cy="538" r="38" style="--c:1;--r:5"/><circle cx="38" cy="638" r="38" style="--c:0;--r:6"/><circle cx="138" cy="638" r="38" style="--c:1;--r:6"/><circle cx="238" cy="638" r="38" style="--c:2;--r:6"/><circle cx="538" cy="38" r="38" style="--c:5;--r:0"/><circle cx="938" cy="38" r="38" style="--c:9;--r:0"/><circle cx="538" cy="138" r="38" style="--c:5;--r:1"/><circle cx="938" cy="138" r="38" style="--c:9;--r:1"/><circle cx="538" cy="238" r="38" style="--c:5;--r:2"/><circle cx="638" cy="238" r="38" style="--c:6;--r:2"/><circle cx="938" cy="238" r="38" style="--c:9;--r:2"/><circle cx="538" cy="338" r="38" style="--c:5;--r:3"/><circle cx="738" cy="338" r="38" style="--c:7;--r:3"/><circle cx="938" cy="338" r="38" style="--c:9;--r:3"/><circle cx="538" cy="438" r="38" style="--c:5;--r:4"/><circle cx="838" cy="438" r="38" style="--c:8;--r:4"/><circle cx="938" cy="438" r="38" style="--c:9;--r:4"/><circle cx="538" cy="538" r="38" style="--c:5;--r:5"/><circle cx="938" cy="538" r="38" style="--c:9;--r:5"/><circle cx="538" cy="638" r="38" style="--c:5;--r:6"/><circle cx="938" cy="638" r="38" style="--c:9;--r:6"/><circle cx="1238" cy="38" r="38" style="--c:12;--r:0"/><circle cx="1338" cy="38" r="38" style="--c:13;--r:0"/><circle cx="1438" cy="38" r="38" style="--c:14;--r:0"/><circle cx="1138" cy="138" r="38" style="--c:11;--r:1"/><circle cx="1538" cy="138" r="38" style="--c:15;--r:1"/><circle cx="1138" cy="238" r="38" style="--c:11;--r:2"/><circle cx="1238" cy="338" r="38" style="--c:12;--r:3"/><circle cx="1338" cy="338" r="38" style="--c:13;--r:3"/><circle cx="1438" cy="338" r="38" style="--c:14;--r:3"/><circle cx="1538" cy="438" r="38" style="--c:15;--r:4"/><circle cx="1138" cy="538" r="38" style="--c:11;--r:5"/><circle cx="1538" cy="538" r="38" style="--c:15;--r:5"/><circle cx="1238" cy="638" r="38" style="--c:12;--r:6"/><circle cx="1338" cy="638" r="38" style="--c:13;--r:6"/><circle cx="1438" cy="638" r="38" style="--c:14;--r:6"/><circle cx="1738" cy="38" r="38" style="--c:17;--r:0"/><circle cx="1838" cy="38" r="38" style="--c:18;--r:0"/><circle cx="1938" cy="38" r="38" style="--c:19;--r:0"/><circle cx="2038" cy="38" r="38" style="--c:20;--r:0"/><circle cx="2138" cy="38" r="38" style="--c:21;--r:0"/><circle cx="1738" cy="138" r="38" style="--c:17;--r:1"/><circle cx="1738" cy="238" r="38" style="--c:17;--r:2"/><circle cx="1738" cy="338" r="38" style="--c:17;--r:3"/><circle cx="1838" cy="338" r="38" style="--c:18;--r:3"/><circle cx="1938" cy="338" r="38" style="--c:19;--r:3"/><circle cx="2038" cy="338" r="38" style="--c:20;--r:3"/><circle cx="1738" cy="438" r="38" style="--c:17;--r:4"/><circle cx="1738" cy="538" r="38" style="--c:17;--r:5"/><circle cx="1738" cy="638" r="38" style="--c:17;--r:6"/><circle cx="1838" cy="638" r="38" style="--c:18;--r:6"/><circle cx="1938" cy="638" r="38" style="--c:19;--r:6"/><circle cx="2038" cy="638" r="38" style="--c:20;--r:6"/><circle cx="2138" cy="638" r="38" style="--c:21;--r:6"/></svg></div>
   <div class="bot"><span>InSe Growth Research Observatory</span><span>InSe thin-film growth literature tracking</span><span>© 2026</span></div>
 </footer>
-<div class="compare-tray" id="compareTray" hidden></div>
-<dialog class="v3-menu dark" id="menuDialog" aria-label="网站导航" data-nav="dk">
-  <div class="v3-menu-top"><a class="menu-brand" href="?view=overview" data-view="overview" aria-label="InSe Observatory 首页"><img src="./brand/inse-wordmark.svg" alt="InSe" width="52" height="16"><span class="mono">Observatory</span></a><span class="mono">Menu</span><button type="button" class="ibtn menu-close" data-action="menu-close" aria-label="关闭导航" autofocus><span data-icon="close"></span></button></div>
-  <div class="v3-menu-inner"><div class="v3-menu-grid"><nav aria-label="全部栏目"><a class="nav-button v3-menu-item" href="?view=overview" data-view="overview" style="--i:0"><span class="mono">01</span><span class="display">动态总览</span><span data-icon="arrow"></span></a><a class="nav-button v3-menu-item" href="?view=library" data-view="library" style="--i:1"><span class="mono">02</span><span class="display">论文库</span><span class="num" id="navCount">—</span></a><a class="nav-button v3-menu-item" href="?view=reading" data-view="reading" style="--i:2"><span class="mono">03</span><span class="display">值得精读</span><span class="num" data-menu-count="reading">—</span></a><a class="nav-button v3-menu-item" href="?view=favorites" data-view="favorites" style="--i:3"><span class="mono">04</span><span class="display">我的收藏</span><span class="num" data-count="favorites">00</span></a><a class="nav-button v3-menu-item" href="?view=archive" data-view="archive" style="--i:4"><span class="mono">05</span><span class="display">更新档案</span><span class="num" data-menu-count="archive">—</span></a><a class="nav-button v3-menu-item" href="?view=about" data-view="about" style="--i:5"><span class="mono">06</span><span class="display">追踪说明</span><span data-icon="arrow"></span></a><a class="nav-button v3-menu-item" href="./devices/" style="--i:6"><span class="mono">07</span><span class="display">器件前沿</span><span data-icon="arrow"></span></a></nav><div id="menuIssue"></div></div>
-    <div class="v3-menu-foot mono dk"><span>/ 搜索　Esc 关闭</span><span>InSe Growth Research Observatory</span></div></div>
-</dialog>
-<dialog class="paper-dialog" id="paperDialog" aria-labelledby="paperDialogTitle"><div id="paperDialogContent"></div></dialog>
-<dialog class="compare-dialog" id="compareDialog" aria-labelledby="compareDialogTitle"><div id="compareDialogContent"></div></dialog>
-<dialog class="search-dialog" id="searchDialog" aria-labelledby="searchTitle"><div class="sbox"><div class="sin"><span data-icon="search"></span><label class="sr-only" id="searchTitle" for="globalSearch">全站搜索</label><input id="globalSearch" type="search" placeholder="检索论文、研究问题或物理机制" autocomplete="off"><button class="ibtn" data-close="searchDialog" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div class="res" id="globalSearchResults"></div></div></dialog>
+<div class="tray" id="compareTray" hidden></div>
+<dialog class="menu" id="menuDialog" aria-label="网站导航" data-nav="dk"><div class="sheet" id="menuSheet"></div></dialog>
+<dialog class="search" id="searchDialog" aria-labelledby="searchTitle"><div class="sheet"><div class="sin"><span data-icon="search"></span><label class="sr-only" id="searchTitle" for="globalSearch">全站搜索</label><input id="globalSearch" type="search" placeholder="检索论文、研究问题或物理机制" autocomplete="off"><button class="ib" type="button" data-close="searchDialog" aria-label="关闭搜索"><span data-icon="close"></span></button></div><div class="res" id="globalSearchResults"></div></div></dialog>
+<dialog class="drawer" id="paperDialog" aria-labelledby="paperDialogTitle"><div class="sheet" id="paperDialogContent"></div></dialog>
+<dialog class="overlay" id="compareDialog" aria-labelledby="compareDialogTitle"><div class="sheet" id="compareDialogContent"></div></dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

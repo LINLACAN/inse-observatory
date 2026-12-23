@@ -1,12 +1,12 @@
 # InSe 薄片生长研究动态：公开阅读版
 
-## v5 摄影与玻璃版维护（2026-12-22）
+## v6 摄影、排版与动效维护（2026-12-23）
 
 入口是 `index.html`，基础样式位于 `style.css`，第三代重做的覆盖层位于 `glyph.css`，各栏目、检索和论文卡片由 `app.js` 渲染。`visual.js` 管理照片过渡、计数、滚动导航与入场；`glyph.js` 只负责动效预算、掉帧看门狗、翻页预热和 View Transitions / DOM 模糊备选。仓库保持零依赖，可直接发布到 GitHub Pages。
 
-视觉规则：黑白实物摄影承载页面，Geist / Geist Mono 用于西文、数字与数据标签，中文标题使用本地 InSe Display SC 子集。红色只承担少量状态与选择信号。首页是 `optics-laser` 全幅照片，中部为研究主题词带，底部仅保留居中的入口胶囊；不放置跟随指针的透镜或模糊圆盘。论文库页头为规格表式布局，GR / CH 的篇数与占比由 `data.json` 即时计算。筛选年份图使用点阵柱。照片角边不放示意说明小字，标题与导语使用中性的学术表述；数据、证据说明和局限正文保持原貌。
+视觉规则：黑白实物设备摄影承载页面，西文、数字与数据标签统一使用本地 Funnel Display（细体几何无衬线），中文统一使用本地 InSe Sans SC 子集（Noto Sans SC 300/400/500，覆盖站内全部中文）。红色只承担少量状态与选择信号。首页采用 Apple 官网式居中层级：全幅 `euv-cleanroom` 黑白设备照片、单行标题「InSe 薄片生长研究」、单句事实说明与胶囊按钮；手机端为上方照片、下方纯黑背景上的居中文字。全部栏目使用统一的浅色半透明悬浮导航，标题、说明与按钮保持克制留白，不使用模型生成图或程序合成背景。
 
-2026-12-22 主页微调：导航栏宽度继续取 `min(100%, 1600px)`，桌面高度由 56px 收至 48px、顶部间距由 12px 收至 8px。七个研究主题词在 `min(100%, 1600px)` 宽度内以 `space-between` 等距分布，左右沿用 64px 站内边距；手机保持单行横向滚动与 26px 间隔。左下标题、副行与右下署名已从 DOM 移除，底部只留居中的「论文库 / 本期精读」玻璃胶囊；为无障碍保留视觉隐藏的 `h1`。构建时无需额外步骤。
+背景分配：策展位置共 11 处且一一不重复——首页 `euv-cleanroom`，研究主题按气相生长 / 晶体结构 / 缺陷与表征 / 空间与地面依次使用 `cleanroom-fab`、`die-8086`、`asml-wafer-map-graphic`、`dilution-chandelier`，论文库 `wafer-lens-macro`，值得精读 `asml-immersion-lens-wafer`，追踪说明 `asml-cleanroom-assembly`，说明页三块 `asml-highna-euv-visual`、`ion-trap-macro`、`bluefors-dilution-refrigerator-chandelier`。论文配图继承主研究主题，优先按论文 `topics` 判定，顺序为空间 > 气相生长 > 晶体结构 > 缺陷与表征；因此默认“全部”视图同时呈现四类主题背景，同一主题在论文库、精读、收藏、档案、对比与详情抽屉中保持同一视觉身份。
 
 动效规则：只动 `transform`、`opacity`、`filter`。翻页由旧页失焦到新页对焦，半径按设备像素封顶；滚动入场为淡入、上移与短暂模糊，照片瓷砖无模糊。连续 6 帧慢于 34ms 时 `glyph.js` 打开 `html.fx-lite`，关闭模糊、照片视差与预热；系统减弱动态效果时同样退化为即时显示。公开站的性能探针使用 `?lite` 对照、`?nowatch` 关闭看门狗、`?filter` 强制 DOM 模糊备选。维护样式时不要恢复已否决的首页透镜，也不要引入外部 CDN、框架、字体或动效库。
 
@@ -22,10 +22,11 @@ GitHub 的「Actions → 每周发布 InSe 研究动态」在每周五 12:17（�
 
 ### 字体与摄影资源
 
-- Geist 与 Geist Mono 来自随设计提供的字体文件，SIL OFL 许可见 `fonts/LICENSE-geist.txt` 与 `fonts/LICENSE-geist-mono.txt`。
-- 两份 InSe Display SC 标题子集由 Noto Sans SC 300/400 生成，其 SIL OFL 许可见 `fonts/LICENSE-noto-sans-sc.txt`。
+- Funnel Display（可变字重 300–800，西文与数字）来自 Google Fonts 的 SIL OFL 1.1 发行版，许可见 `fonts/LICENSE-funnel-display.txt`，文件为 `fonts/funnel-display-latin*.woff2`。
+- InSe Sans SC（中文与中文标点）由 Noto Sans SC 可变字体实例化为 300 / 400 / 500 后按站内全部文字裁剪，SIL OFL 许可见 `fonts/LICENSE-noto-sans-sc.txt`，文件为 `fonts/inse-sans-sc-*.woff2`（由 `tools/subset-sans.py` 生成）。
+- 早期版本的 Geist / Geist Mono / InSe Display SC 字体文件已不再被任何样式引用，可删除。
 - INSE 圆点字标由设计文件中的 Doto 字形转绘，许可见 `fonts/LICENSE-doto.txt`。浏览器只使用 SVG 字标。
-- 八组黑白照片来自 `网站美术/assets/photos`，文件记录包含裁切、焦点和尺寸。`photos/photos.json` 为清单，`photos/photos.js` 为浏览器读取版本。照片是视觉示意，图片目录未附单独的来源或许可清单。增加素材时，在 `tools/grade-photos.py` 的 `PHOTOS` 中登记裁切与替代文本，把对应 JPG 放在同一源目录并执行 `python tools/grade-photos.py <源图目录>`。脚本会输出 AVIF / WebP 和两份清单。
+- 发布站包含 `网站美术\v5-第三代重做\assets\photos\_source` 中 13 张设备照片的纯灰度处理版本，统一输出 640 / 1280 / 1920 三档 AVIF 与 WebP；`photos/photos.json` 为清单，`photos/photos.js` 为浏览器读取版本。`_source` 原图不进入公开仓库，照片仅作视觉示意，不应当作论文原图或实测数据。重新处理素材时在美术目录运行 `tools/process-source-photos.py`，再把生成的 `photos/` 同步到公开站。
 
 ## 历史版本记录
 
@@ -473,17 +474,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 样式参考 Nothing 官网：浅灰底色、悬浮圆角导航条、常规字重标题、10px 圆角瓷砖、方角按钮。去掉了页脚超大 INSE 和精读卡上的大编号，各页的期号、篇数大字缩小为普通数字。所有改动追加在 style.css 末尾的「Nothing-style refinement」段落。论文数据、筛选、收藏、对比与导出逻辑未改。
 
-## 2026-12-22 v5 第三代重做：摄影、玻璃与对焦
+## 2026-12-23 v6 第三代重做：摄影、排版与对焦
 
-采用 `网站美术\v5-第三代重做` 的 Opus 设计。该版替代未发布的 v4 透镜尝试：移除跟随鼠标的圆盘，改用 `optics-laser` 全幅暗色照片、七项主题词带和全宽三栏玻璃导航；论文库新增可随 `data.json` 更新的 GR / CH 规格表页头；统计条、点阵年份柱与深色玻璃控件延续 Nothing OS 的视觉语言。页面标题改为中性描述，照片与封面角标小字删除；论文摘要、核查信息、证据符号、数据条件、局限与差异等研究正文没有改写。
+采用 `网站美术\v5-第三代重做` 整理后的唯一交付版本，替代早先未发布的深色首屏尝试。主页与论文库以黑白设备摄影、克制留白与细分隔线重排：首页使用 `euv-cleanroom` 并校准为 Apple 官网式居中层级；研究主题、栏目页头与说明页主题块共 11 个策展位置互不重复；论文配图按主研究主题继承对应设备照片。其余页面保留原有排版，统一悬浮导航与页脚措辞。论文摘要、核查信息、证据符号、数据条件、局限与差异等研究正文没有改写。
 
-`glyph.css` 只做 v5 覆盖，旧版基础样式仍保留在 `style.css` 便于回溯。`glyph.js` 与 `visual.js` 配合：View Transitions 将旧页从清晰渐进模糊到 11 CSS px，同时把新页从模糊对焦到清晰；不支持或强制 `?filter` 时对实际 `#mainContent` 做相同模糊，`?lite` 与减弱动态效果退化为透明度切换。翻页前两次不纳入看门狗，预热采用一次不可见、可被输入取消的过渡。新照片或自动线索仍分别来自本地 `photos/`、`data.json` 与 `candidates.json`，浏览时不调用模型。
+`glyph.css` 只做第三代重做覆盖，旧版基础样式仍保留在 `style.css` 便于回溯。`glyph.js` 与 `visual.js` 配合：View Transitions 将旧页从清晰渐进模糊到 11 CSS px，同时把新页从模糊对焦到清晰；不支持或强制 `?filter` 时对实际 `#mainContent` 做相同模糊，`?lite` 与减弱动态效果退化为透明度切换。翻页前两次不纳入看门狗，预热采用一次不可见、可被输入取消的过渡。新照片或自动线索仍分别来自本地 `photos/`、`data.json` 与 `candidates.json`，浏览时不调用模型。
 
 ### 发布后维护
 
-1. 修改 `data.json` 中的题名、期次或界面标题后，运行 `python tools/subset-cjk.py --data data.json --strings tools/display-strings.txt --out fonts --source C:/Windows/Fonts/NotoSansSC-VF.ttf`（或让脚本使用已缓存的 Noto Sans SC 源字体）。脚本会输出两份约 44KB 的本地子集与 SHA-256 清单；缺字时发布会失败，应补入 `tools/display-strings.txt`。不要手工用系统字体替代线上字体。
-2. 新增或更换照片时，把源图登记到 `tools/grade-photos.py` 的 `PHOTOS`，运行 `python tools/grade-photos.py <源图目录>`，生成 640 / 1280 / 1920 的 AVIF、WebP、亮度占位数据与 `photos.json` / `photos.js`。页面通过 `INSE_photoFor` 稳定映射；首页 `optics-laser` 是装饰性示意摄影，不应当作论文原图或实测数据。
+1. 修改 `data.json`、`candidates.json` 或界面文案后，运行 `python tools/subset-sans.py`（可加 `--source C:/Windows/Fonts/NotoSansSC-VF.ttf`）。脚本按站内全部中文重新生成三份约 120KB 的 InSe Sans SC 子集与 SHA-256 清单；缺字时会直接失败。旧的 `tools/subset-cjk.py`（InSe Display SC）已弃用，不再被页面引用。
+2. 新增或更换照片时，把源图放入美术目录的 `assets/photos/_source`，在 `tools/process-source-photos.py` 中登记并生成 640 / 1280 / 1920 的 AVIF、WebP 与 `photos.json` / `photos.js`，再同步公开站的 `photos/`。页面通过 `INSE_photoFor` 按主研究主题稳定映射；当前首页固定使用 `euv-cleanroom`，所有照片均为设备视觉示意，不应当作论文原图或实测数据。
 3. 资源更新后同步修改 `index.html` 中 `style.css`、`glyph.css`、`visual.js`、`glyph.js`、`app.js` 的版本查询参数。新增选择器优先写入 `glyph.css`，不要破坏 `app.js` 中 `inse-favorites` 键、筛选 URL 参数、论文卡片条件与证据字段。
-4. 字体来自 Geist / Geist Mono 的 SIL OFL 文件；中文标题子集由 Noto Sans SC 300 / 400 生成，其许可与来源说明在 `fonts/LICENSE-*.txt`。INSE 圆点字标使用本地 SVG。`devices/` 复用同一品牌字标和字体但独自维护，不在主站视觉覆盖层的作用范围内。
+4. 字体来自 Funnel Display 与 Noto Sans SC 的 SIL OFL 文件（中文子集由 `tools/subset-sans.py` 生成），许可与来源说明在 `fonts/LICENSE-*.txt`。INSE 圆点字标使用本地 SVG。`devices/` 复用同一品牌字标和字体但独自维护，不在主站视觉覆盖层的作用范围内。
 
-资源版本号现为 nothing-20261116-3。
+资源版本号现为 v6-final-20261223。
