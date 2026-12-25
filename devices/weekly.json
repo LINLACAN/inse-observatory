@@ -132,13 +132,42 @@
     }
   ],
   "leads": {
-    "checkedAt": "2026-12-19T09:48:22+08:00",
-    "start": "2026-11-15",
-    "end": "2026-12-19",
+    "checkedAt": "2026-12-25T19:44:16+08:00",
+    "start": "2026-11-21",
+    "end": "2026-12-25",
     "status": "ok",
     "missed": [],
     "arxiv": "arXiv",
     "candidates": [
+      {
+        "id": "arxiv:2612.37929",
+        "title": "Radiation Hardness Study of 3 nm FinFET and Gate-All-Around FET (GAA-FET) SRAMs",
+        "publicationType": "preprint",
+        "date": "2026-12-23",
+        "arxivId": "2612.37929",
+        "url": "https://arxiv.org/abs/2612.37929",
+        "source": "arXiv"
+      },
+      {
+        "id": "doi:10.35848/1347-4065/aed26d",
+        "title": "High and tunable peak-to-valley ratio at room temperature in all-2D gate stack anti-ambipolar transistors",
+        "publicationType": "journal-article",
+        "date": "2026-12-22",
+        "doi": "10.35848/1347-4065/aed26d",
+        "url": "https://doi.org/10.35848/1347-4065/aed26d",
+        "source": "Crossref",
+        "journal": "Japanese Journal of Applied Physics"
+      },
+      {
+        "id": "doi:10.1103/g158-4hb2",
+        "title": "Valley-landscape engineering in bilayer WSe 2 gate-all-around transistors",
+        "publicationType": "journal-article",
+        "date": "2026-12-21",
+        "doi": "10.1103/g158-4hb2",
+        "url": "https://doi.org/10.1103/g158-4hb2",
+        "source": "Crossref",
+        "journal": "Physical Review Applied"
+      },
       {
         "id": "doi:10.35848/1882-0786/aed104",
         "title": "Enhancement-mode vertical β-Ga 2 O 3 U-trench MOSFET with implantation-free MOCVD regrown n + contact layers",
@@ -267,6 +296,16 @@
         "versionDate": "2026-12-03"
       },
       {
+        "id": "doi:10.1088/1674-4926/25110014",
+        "title": "Design and optimization of vertical GaN double-diffused base MOSFET enabling high-power switching",
+        "publicationType": "journal-article",
+        "date": "2026-12-01",
+        "doi": "10.1088/1674-4926/25110014",
+        "url": "https://doi.org/10.1088/1674-4926/25110014",
+        "source": "Crossref",
+        "journal": "Journal of Semiconductors"
+      },
+      {
         "id": "doi:10.1088/2631-8695/aec542",
         "title": "Cross-sectional geometry and doping co-optimization in triangular-channel gate-all-around FETs for the 2 nm technology node",
         "publicationType": "journal-article",
@@ -275,38 +314,8 @@
         "url": "https://doi.org/10.1088/2631-8695/aec542",
         "source": "Crossref",
         "journal": "Engineering Research Express"
-      },
-      {
-        "id": "arxiv:2610.14298",
-        "title": "Revealing New Leakage Paths in GAAFETs using Predictive First-Principles Simulations",
-        "publicationType": "preprint",
-        "date": "2026-10-10",
-        "arxivId": "2610.14298",
-        "url": "https://arxiv.org/abs/2610.14298",
-        "source": "arXiv",
-        "versionDate": "2026-11-19",
-        "doi": "10.1063/5.0363636"
-      },
-      {
-        "id": "doi:10.21203/rs.3.rs-11735626/v1",
-        "title": "Machine-Learning-Based Forward Modeling of a p-Type Gate-All-Around Junctionless Nanowire Field-Effect Transistor Using Quantum-Corrected Technology Computer-Aided Design",
-        "publicationType": "preprint",
-        "date": "2026-11-17",
-        "doi": "10.21203/rs.3.rs-11735626/v1",
-        "url": "https://doi.org/10.21203/rs.3.rs-11735626/v1",
-        "source": "Crossref"
-      },
-      {
-        "id": "doi:10.1002/9781394466535.ch18",
-        "title": "Nanowire Field‐Effect Transistors and Their Applications",
-        "publicationType": "unknown",
-        "date": "2026-11-17",
-        "doi": "10.1002/9781394466535.ch18",
-        "url": "https://doi.org/10.1002/9781394466535.ch18",
-        "source": "Crossref",
-        "journal": "Electronic Devices and Circuits Beyond CMOS Technology"
       }
     ]
   },
-  "sync": "current"
+  "sync": "pending"
 }
