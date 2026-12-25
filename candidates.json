@@ -1,22 +1,51 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-12-18T18:36:41+08:00",
-  "start": "2026-11-14",
-  "end": "2026-12-18",
+  "checkedAt": "2026-12-25T19:35:54+08:00",
+  "start": "2026-11-21",
+  "end": "2026-12-25",
   "status": "ok",
   "sources": [
     {
       "name": "Crossref",
       "status": "ok",
-      "count": 4
+      "count": 6
     },
     {
       "name": "arXiv",
       "status": "ok",
-      "count": 1
+      "count": 2
     }
   ],
   "candidates": [
+    {
+      "id": "doi:10.1103/f28l-k2fq",
+      "title": "Phase diagram of InSe: CsCl-type structure as a common high-pressure phase for stable rhombohedral and metastable monoclinic polymorphs",
+      "publicationType": "journal-article",
+      "date": "2026-12-22",
+      "doi": "10.1103/f28l-k2fq",
+      "url": "https://doi.org/10.1103/f28l-k2fq",
+      "source": "Crossref",
+      "journal": "Physical Review B"
+    },
+    {
+      "id": "doi:10.1088/1402-4896/aed25e",
+      "title": "First-principles comparative study of toxic-gas adsorption and sensing on Ιr/Pt single-atom substitution-doped InSe",
+      "publicationType": "journal-article",
+      "date": "2026-12-22",
+      "doi": "10.1088/1402-4896/aed25e",
+      "url": "https://doi.org/10.1088/1402-4896/aed25e",
+      "source": "Crossref",
+      "journal": "Physica Scripta"
+    },
+    {
+      "id": "arxiv:2612.36496",
+      "title": "Substrate Miscut-Induced Reduction of Polytype Diversity and Activation of Near-Band-Edge Emission in Epitaxial Two-Dimensional InSe Films",
+      "publicationType": "preprint",
+      "date": "2026-12-22",
+      "arxivId": "2612.36496",
+      "url": "https://arxiv.org/abs/2612.36496",
+      "source": "arXiv"
+    },
     {
       "id": "doi:10.1021/acsaelm.6c01912",
       "title": "Highly Responsive, Stable, Efficient, Intrinsically Broadband Vis−NIR Self-Powered Photodetector Using Thermally Evaporated γ-InSe Crystalline Thin Films on Glass",
@@ -67,5 +96,5 @@
       "source": "arXiv"
     }
   ],
-  "lastSuccessAt": "2026-12-18T18:36:41+08:00"
+  "lastSuccessAt": "2026-12-25T19:35:54+08:00"
 }
