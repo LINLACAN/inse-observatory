@@ -183,6 +183,17 @@ def ensure_weekly_issue(data, snapshot, now):
         missing.append(cursor)
         cursor += timedelta(days=7)
     if not missing:
+        # Keep independent-publication metadata stable even if an older sync pass ran first.
+        if any(issue.get("generatedBy") == AUTO_MARKER for issue in issues):
+            latest = issues[0]
+            meta = data.setdefault("meta", {})
+            meta["cadence"] = "每周五自动发布（北京时间）"
+            meta["scheduleStatus"] = "每周自动检索并发布；原站核查内容可用时自动替换升级"
+            meta["snapshotStatus"] = f"周报更新至 {latest['end']}（核查 {latest['checkedAt']}），证据范围与状态见更新档案。"
+            changed = json.dumps(data, ensure_ascii=False, sort_keys=True) != original
+            if changed:
+                meta["snapshotGeneratedAt"] = now.isoformat(timespec="seconds")
+            return data, changed
         return data, False
 
     snapshot = snapshot if isinstance(snapshot, dict) else {}

@@ -129,6 +129,30 @@ class PublishWeeklyTests(unittest.TestCase):
         self.assertEqual([row["end"] for row in updated["issues"][:3]], ["2026-12-25", "2026-12-18", "2026-12-11"])
         self.assertEqual(updated["issues"][1]["status"], "search-limited")
 
+    def test_sync_does_not_rewrite_metadata_when_reviewed_source_is_unchanged(self):
+        data, _ = PUB["ensure_weekly_issue"](base_data(), snapshot(), self.now)
+        old = deepcopy(data["issues"][1])
+        old["reviewedSource"] = SYNC["SOURCE"]
+        data["issues"][1] = old
+        data["meta"]["reviewedSync"] = {"source": SYNC["SOURCE"], "after": "2026-12-17"}
+        before = json.dumps(data, ensure_ascii=False, sort_keys=True)
+        source = {
+            "storage": "cloud", "meta": {},
+            "papers": deepcopy(data["papers"]),
+            "issues": [{k: v for k, v in old.items() if k != "reviewedSource"}],
+        }
+        after = SYNC["sync_reviewed"](data, source)
+        self.assertEqual(json.dumps(after, ensure_ascii=False, sort_keys=True), before)
+
+    def test_existing_generated_issue_repairs_stale_sync_metadata(self):
+        data = base_data()
+        generated, _ = PUB["ensure_weekly_issue"](data, snapshot(), self.now)
+        generated["meta"].update(cadence="每周五（北京时间）", snapshotStatus="已核查资料截至 2026-12-18")
+        repaired, changed = PUB["ensure_weekly_issue"](generated, snapshot(), self.now)
+        self.assertTrue(changed)
+        self.assertEqual(repaired["meta"]["cadence"], "每周五自动发布（北京时间）")
+        self.assertIn("周报更新至 2026-12-25", repaired["meta"]["snapshotStatus"])
+
     def test_reviewed_upstream_can_replace_generated_fallback(self):
         auto_data, _ = PUB["ensure_weekly_issue"](base_data(), snapshot(candidates=[lead()]), self.now)
         auto_data["meta"]["reviewedSync"] = {"source": SYNC["SOURCE"], "after": "2026-12-24"}

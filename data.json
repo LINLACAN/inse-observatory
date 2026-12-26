@@ -1355,11 +1355,11 @@
       "2023年Materials Letters地面空间站模拟炉论文 DOI 10.1016/j.matlet.2023.133970 是地面预研：715°C、约30°C/cm、γ相R3m、腐蚀坑密度约10⁴ cm⁻²；它不是微重力实验。来源：https://www.sciencedirect.com/science/article/abs/pii/S0167577X23001556。",
       "本站为选择性文献核查，时间窗口、检索覆盖和全文访问限制见各期记录。"
     ],
-    "cadence": "每周五（北京时间）",
+    "cadence": "每周五自动发布（北京时间）",
     "scheduleStatus": "每周自动检索并发布；原站核查内容可用时自动替换升级",
     "hostingMode": "static-public",
-    "snapshotGeneratedAt": "2026-12-26T09:25:18+00:00",
-    "snapshotStatus": "已核查资料截至 2026-12-26，检索范围见更新档案。",
+    "snapshotGeneratedAt": "2026-12-26T17:28:01+08:00",
+    "snapshotStatus": "周报更新至 2026-12-25（核查 2026-12-26），证据范围与状态见更新档案。",
     "reviewedSync": {
       "source": "https://inse-research-observatory.justblanket.chatgpt.site/api/data",
       "after": "2026-12-01"

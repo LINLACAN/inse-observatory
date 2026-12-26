@@ -126,17 +126,23 @@ def sync_reviewed(current, source):
             if previous["end"] != issue["end"]:
                 raise ValueError(f"inconsistent period for {issue['id']}")
         related = dict.fromkeys(issue["newPaperIds"] + issue["recommended"])
+        papers_before = dict(stored_papers)
         remapped = {
             identifier: sync_paper(source_papers[identifier], stored_papers, by_work)
             for identifier in related
         }
-        stored_issues[issue["id"]] = {
+        incoming_issue = {
             **issue,
             "recommended": list(dict.fromkeys(remapped[key] for key in issue["recommended"])),
             "newPaperIds": list(dict.fromkeys(remapped[key] for key in issue["newPaperIds"])),
             "reviewedSource": SOURCE,
         }
         periods[issue["end"]] = issue["id"]
+        issue_changed = previous != incoming_issue
+        paper_changed = papers_before != stored_papers
+        if not issue_changed and not paper_changed:
+            continue
+        stored_issues[issue["id"]] = incoming_issue
         imported = True
 
     if not imported:
@@ -144,19 +150,22 @@ def sync_reviewed(current, source):
     issues = sorted(stored_issues.values(), key=lambda item: (item["end"], item["checkedAt"]), reverse=True)
     papers = list(stored_papers.values())
     checked = issues[0]["checkedAt"]
-    result = {
-        **current,
-        "papers": papers,
-        "issues": issues,
-        "meta": {
-            **current["meta"],
-            "updatedAt": checked,
-            "cadence": "每周五（北京时间）",
-            "scheduleStatus": current["meta"].get("scheduleStatus", "每周同步已核查论文与周报"),
-            "snapshotStatus": f"已核查资料截至 {checked}，检索范围见更新档案。",
-            "reviewedSync": {"source": SOURCE, "after": after},
-        },
+    generated_mode = any(item.get("generatedBy") == AUTO_MARKER for item in stored_issues.values())
+    meta = {
+        **current["meta"],
+        "updatedAt": checked,
+        "scheduleStatus": current["meta"].get("scheduleStatus", "每周同步已核查论文与周报"),
+        "reviewedSync": {"source": SOURCE, "after": after},
     }
+    if generated_mode:
+        meta["cadence"] = current["meta"].get("cadence", "每周五自动发布（北京时间）")
+        meta["snapshotStatus"] = current["meta"].get(
+            "snapshotStatus", f"周报更新至 {issues[0]['end']}（核查 {issues[0]['checkedAt']}），证据范围与状态见更新档案。"
+        )
+    else:
+        meta["cadence"] = "每周五（北京时间）"
+        meta["snapshotStatus"] = f"已核查资料截至 {checked}，检索范围见更新档案。"
+    result = {**current, "papers": papers, "issues": issues, "meta": meta}
     verify_dataset(result)
     paper_index(stored_papers)
     if result != current:
