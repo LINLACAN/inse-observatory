@@ -11,7 +11,8 @@ from urllib.request import Request, urlopen
 
 SOURCE = "https://inse-research-observatory.justblanket.chatgpt.site/api/data"
 MAX_BYTES = 8 * 1024 * 1024
-ISSUE_STATES = {"initial", "progress", "no-major-progress"}
+ISSUE_STATES = {"initial", "progress", "no-major-progress", "pending-review", "search-limited"}
+AUTO_MARKER = "github-actions-independent-weekly-v1"
 PAPER_TYPES = {"peer-reviewed", "preprint"}
 BEIJING = timezone(timedelta(hours=8))
 identities = runpy.run_path(str(Path(__file__).with_name("update-candidates.py")))["identities"]
@@ -117,7 +118,10 @@ def sync_reviewed(current, source):
             continue
         previous = stored_issues.get(issue["id"])
         if previous:
-            if previous.get("reviewedSource") != SOURCE or previous["checkedAt"] > issue["checkedAt"]:
+            independent_fallback = previous.get("generatedBy") == AUTO_MARKER
+            if not independent_fallback and (
+                previous.get("reviewedSource") != SOURCE or previous["checkedAt"] > issue["checkedAt"]
+            ):
                 continue
             if previous["end"] != issue["end"]:
                 raise ValueError(f"inconsistent period for {issue['id']}")
@@ -148,7 +152,7 @@ def sync_reviewed(current, source):
             **current["meta"],
             "updatedAt": checked,
             "cadence": "每周五（北京时间）",
-            "scheduleStatus": "每周同步已核查论文与周报",
+            "scheduleStatus": current["meta"].get("scheduleStatus", "每周同步已核查论文与周报"),
             "snapshotStatus": f"已核查资料截至 {checked}，检索范围见更新档案。",
             "reviewedSync": {"source": SOURCE, "after": after},
         },

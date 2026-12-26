@@ -27,6 +27,7 @@
   const warnings = [];
   if (!data) warnings.push('周报暂时无法加载，展示首期存档。');
   if (data?.sync==='failed') warnings.push('同步受限，保留已核查的期次。');
+  if (data?.sync==='automatic') warnings.push('本期为自动索引兜底报告，所有线索均未完成全文核查。');
   if (data?.sync==='pending') warnings.push('新一期待核查，当前为已归档内容。');
   if (requested && requested!==issue.end) warnings.push('未找到该期，显示最近可用期次。');
   set('notice',warnings.join(' '));

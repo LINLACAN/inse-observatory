@@ -379,6 +379,22 @@ def merge_candidates(records, curated):
     return result[:LIMIT]
 
 
+def stamp_first_seen(records, previous, now):
+    """Record when a lead first entered the rolling index without rewriting old history."""
+    prior = {row.get("id"): row for row in (previous or {}).get("candidates", []) if isinstance(row, dict)}
+    current = now.isoformat(timespec="seconds")
+    stamped = []
+    for row in records:
+        old = prior.get(row.get("id"))
+        seen = (old or {}).get("firstSeenAt") or row.get("firstSeenAt")
+        if not seen:
+            # Leads present before stamping was introduced keep their publication date;
+            # a genuinely new identifier gets the actual first-seen timestamp.
+            seen = newest(old) if old is not None else current
+        stamped.append({**row, "firstSeenAt": seen})
+    return stamped
+
+
 def locate(checked, days, curated, previous):
     start = (checked.date() - timedelta(days=days - 1)).isoformat()
     end = checked.date().isoformat()
@@ -413,8 +429,9 @@ def locate(checked, days, curated, previous):
     if complete:
         old = [record for record in old if newest(record) >= start]
     status = "ok" if complete else "partial" if successes else "failed"
+    merged = stamp_first_seen(merge_candidates([*collected, *old], curated), previous, checked)
     snapshot = {"schemaVersion": 1, "checkedAt": now, "start": start, "end": end, "status": status,
-                "sources": sources, "candidates": merge_candidates([*collected, *old], curated)}
+                "sources": sources, "candidates": merged}
     last_success = now if status == "ok" else previous.get("lastSuccessAt")
     if last_success:
         snapshot["lastSuccessAt"] = last_success

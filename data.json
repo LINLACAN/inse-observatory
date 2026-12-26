@@ -965,6 +965,50 @@
   ],
   "issues": [
     {
+      "id": "weekly-2026-12-25",
+      "title": "2026年第52周 · InSe 研究动态",
+      "start": "2026-12-19",
+      "end": "2026-12-25",
+      "checkedAt": "2026-12-26",
+      "status": "pending-review",
+      "summary": "本期自动索引发现 3 条 InSe 相关新线索（期刊书目 2 条、预印本 1 条），已列在检索记录中。这些线索尚未完成原文与全文证据核查，因此本期不作实质性进展判断。回溯精读 《空间站生长 InSe 的晶格膨胀、缺陷减少与高性能场效应晶体管》（2025-10-14，既有文献）；《MOCVD 硒化铟生长中的相控制》（2024-04-01，既有文献）。",
+      "recommended": [
+        "adma-2025-space",
+        "endo-2024-phase"
+      ],
+      "newPaperIds": [],
+      "searchScope": "本期自动核查周期 2026-12-19—2026-12-25（北京时间，含首尾），滚动检索窗口 2026-11-22—2026-12-26。来源为 Crossref 与 arXiv，必要时由 DataCite 补查 arXiv 登记记录；按 DOI、arXiv 标识与题名去重。线索仅用于定位原文，未进入正式论文卡片。",
+      "searchLog": [
+        {
+          "query": "Crossref · InSe 主题滚动检索",
+          "url": "https://api.crossref.org/works",
+          "result": "已完成；滚动窗口 2026-11-22—2026-12-26 合并去重后共 6 条可定位线索。"
+        },
+        {
+          "query": "arXiv · InSe 主题滚动检索",
+          "url": "https://export.arxiv.org/api/query",
+          "result": "已完成；滚动窗口 2026-11-22—2026-12-26 合并去重后共 2 条可定位线索。"
+        },
+        {
+          "query": "线索：Phase diagram of InSe: CsCl-type structure as a common high-pressure phase for stable rhombohedral and metastable monoclinic polymorphs",
+          "url": "https://doi.org/10.1103/f28l-k2fq",
+          "result": "期刊书目（同行评议状态与全文证据待核）；记录日期 2026-12-22；来自 Crossref。自动流程只读取索引元数据，未核查全文，不计入正式论文卡或实质性进展。"
+        },
+        {
+          "query": "线索：First-principles comparative study of toxic-gas adsorption and sensing on Ιr/Pt single-atom substitution-doped InSe",
+          "url": "https://doi.org/10.1088/1402-4896/aed25e",
+          "result": "期刊书目（同行评议状态与全文证据待核）；记录日期 2026-12-22；来自 Crossref。自动流程只读取索引元数据，未核查全文，不计入正式论文卡或实质性进展。"
+        },
+        {
+          "query": "线索：Substrate Miscut-Induced Reduction of Polytype Diversity and Activation of Near-Band-Edge Emission in Epitaxial Two-Dimensional InSe Films",
+          "url": "https://arxiv.org/abs/2612.36496",
+          "result": "预印本（未经同行评议，全文证据待核）；记录日期 2026-12-22；来自 arXiv。自动流程只读取索引元数据，未核查全文，不计入正式论文卡或实质性进展。"
+        }
+      ],
+      "limitations": "本流程为模型无关的公开元数据自动检索与发布，只读取书目、版本和摘要字段，不逐篇下载或复核全文，不自动提取性能数值、机制、配方或复现参数，也不自动新增论文卡。索引覆盖与延迟可能造成遗漏；出现线索时标记“线索待核”，来源不完整时标记“检索受限”。只有本次配置来源完整返回且本周期未检出线索时，才在已核查来源范围内使用“本期无重大进展”表述。",
+      "generatedBy": "github-actions-independent-weekly-v1"
+    },
+    {
       "id": "weekly-2026-12-18",
       "title": "2026年第51周 · InSe 研究动态",
       "start": "2026-12-12",
@@ -1301,7 +1345,7 @@
     }
   ],
   "meta": {
-    "updatedAt": "2026-12-18",
+    "updatedAt": "2026-12-26",
     "coverageStart": "2018-01-01",
     "scope": "InSe 气相生长 · 结构与缺陷 · 空间／地面对照",
     "evidenceNotes": [
@@ -1311,11 +1355,11 @@
       "2023年Materials Letters地面空间站模拟炉论文 DOI 10.1016/j.matlet.2023.133970 是地面预研：715°C、约30°C/cm、γ相R3m、腐蚀坑密度约10⁴ cm⁻²；它不是微重力实验。来源：https://www.sciencedirect.com/science/article/abs/pii/S0167577X23001556。",
       "本站为选择性文献核查，时间窗口、检索覆盖和全文访问限制见各期记录。"
     ],
-    "cadence": "每周五（北京时间）",
-    "scheduleStatus": "每周同步已核查论文与周报",
+    "cadence": "每周五自动发布（北京时间）",
+    "scheduleStatus": "每周自动检索并发布；原站核查内容可用时自动替换升级",
     "hostingMode": "static-public",
-    "snapshotGeneratedAt": "2026-12-18T10:36:41+00:00",
-    "snapshotStatus": "已核查资料截至 2026-12-18，检索范围见更新档案。",
+    "snapshotGeneratedAt": "2026-12-26T17:21:07+08:00",
+    "snapshotStatus": "周报更新至 2026-12-25（核查 2026-12-26），证据范围与状态见更新档案。",
     "reviewedSync": {
       "source": "https://inse-research-observatory.justblanket.chatgpt.site/api/data",
       "after": "2026-12-01"

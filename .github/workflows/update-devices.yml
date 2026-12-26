@@ -1,60 +1,78 @@
 name: 每周发布器件前沿
+
 on:
   schedule:
-    - cron: "37 4 * * 5"
-    - cron: "57 10 * * 5"
+    # Daily Beijing checks; Friday publishes, later days only catch up if missing.
+    - cron: "37 4 * * *"
+    - cron: "57 10 * * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - ".github/workflows/update-devices.yml"
       - "tools/update-devices.py"
+      - "tools/update-candidates.py"
+      - "tools/weekly_common.py"
+      - "devices/weekly.json"
+
 permissions:
   contents: write
   pages: write
+
 concurrency:
   group: device-weekly
   cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v6
+      - name: Read the current main branch
+        uses: actions/checkout@v6
         with:
           ref: main
-      - run: python3 -m unittest discover -s tools -p test_devices.py
-      - name: Synchronize only device reports and leads
+
+      - name: Run device publisher tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
+
+      - name: Publish or upgrade the weekly device report
         id: sync
-        env:
-          RETRY: ${{ github.event.schedule == '57 10 * * 5' }}
         run: |
-          args=()
-          if [ "$RETRY" = true ]; then args+=(--retry); fi
-          ok=true
-          python3 tools/update-devices.py "${args[@]}" || ok=false
-          echo "ok=$ok" >> "$GITHUB_OUTPUT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- devices/weekly.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Sync reviewed device reports and literature leads"
-            git push origin HEAD:main || (git pull --rebase origin main && git push origin HEAD:main)
-          fi
+          changed=false
+          for attempt in 1 2 3; do
+            python3 tools/update-devices.py
+            git add -- devices/weekly.json
+            if git diff --cached --quiet; then
+              changed=false
+              break
+            fi
+            git commit -m "Sync weekly device report and literature leads"
+            if git push origin HEAD:refs/heads/main; then
+              changed=true
+              break
+            fi
+            if [ "$attempt" = 3 ]; then
+              exit 1
+            fi
+            git fetch origin main
+            git -c advice.detachedHead=false switch --detach origin/main
+          done
+          echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
       - name: Build and verify public copy
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --jq .status
-          for n in {1..30}; do
+          for n in $(seq 1 60); do
             if curl -fsS --max-time 12 "https://linlacan.github.io/inse-observatory/devices/weekly.json?run=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$n" | cmp -s devices/weekly.json -; then
-              echo "Device reports verified on GitHub Pages"
+              echo "Weekly device report verified on GitHub Pages"
               exit 0
             fi
             sleep 10
           done
-          exit 1
-      - if: steps.sync.outputs.ok != 'true'
-        run: |
-          echo "::error::Device update incomplete. Previous records retained."
+          echo "::error::The public site did not serve the weekly device snapshot."
           exit 1

@@ -344,13 +344,17 @@
   function statusChip(issue) {
     if (!issue) return '';
     if (issue.status === 'progress') return `<span class="chip"><span class="led"><i aria-hidden="true"></i></span>本期新增 ${asArray(issue.newPaperIds).length} 篇</span>`;
+    if (issue.status === 'pending-review') return `<span class="chip">${evidenceBadge('unverified', '线索待核查 · 不作进展判断')}</span>`;
+    if (issue.status === 'search-limited') return `<span class="chip">${evidenceBadge('unverified', '检索受限 · 暂不判断')}</span>`;
     return `<span class="chip">${evidenceBadge('unverified', '本期无新增原始研究')}</span>`;
   }
   function issueBrief(issue) {
     const added = asArray(issue?.newPaperIds).length;
     const picks = asArray(issue?.recommended).length;
     if (issue?.status === 'progress' && added > 0) return `本期新增 ${added} 篇经核查论文，精选 ${picks} 篇重点文献。`;
-    return `本期核查范围内无新增原始研究，精选 ${picks} 篇往期文献。`;
+    if (issue?.status === 'pending-review') return `自动索引发现待核线索，本期不作实质性进展判断；精选 ${picks} 篇往期文献。`;
+    if (issue?.status === 'search-limited') return `本次检索覆盖不完整，暂不判断是否取得进展；精选 ${picks} 篇往期文献。`;
+    return `本期已核查来源范围内无新增原始研究，精选 ${picks} 篇往期文献。`;
   }
   function hero(kind, image, crumb, lines, lead = '', actions = '', focal = [50, 55]) {
     return `<section class="hero inner" data-nav="dk">
@@ -936,7 +940,7 @@
     const issues = state.data.issues;
     return `<div class="view view-archive" data-view="archive">
       ${phead('更新档案', '更新档案', '', `<div class="num" data-count>${num(issues.length)}</div><p class="mono g3">期 · 资料截至 ${dateText(state.data.meta.updatedAt)}</p>`)}
-      <div class="legend" data-reveal><span class="chip"><span class="led"><i aria-hidden="true"></i></span>有实质进展</span><span class="chip">本期无新增原始研究</span></div>
+      <div class="legend" data-reveal><span class="chip"><span class="led"><i aria-hidden="true"></i></span>有实质进展</span><span class="chip">线索待核查</span><span class="chip">检索受限</span><span class="chip">本期无新增原始研究</span></div>
       <div class="tl">
         <div class="tl-row"><div class="tl-rail" data-reveal><p class="mono g">Next</p><div class="num">${num(issues.length + 1)}</div><p class="mono g3">待核查</p></div>
           <article class="ar-issue next" data-reveal><h2 class="display">下一期研究简报</h2><p class="body" style="margin-top:10px">完成新的原文核查后新增一期。<button class="link" type="button" data-candidate-link data-view="overview">待核查文献</button></p></article></div>
@@ -989,10 +993,10 @@
             <div class="limit">${asArray(meta.evidenceNotes).map(note => `<p class="small" style="margin-bottom:8px">${esc(textValue(note))}</p>`).join('')}</div></section>
           <section class="sblk" id="about-selection" data-reveal><h2 class="display">入选流程</h2>
             <div class="flow" data-stagger>${['定位原始来源', '核查日期与版本', '提取实验与条件', '记录来源和局限', '回读与发布'].map((label, index) => `<div><span class="num">${num(index + 1)}</span><p>${label}</p></div>`).join('')}</div>
-            <p class="body" style="margin-top:28px">每期只推荐 1—2 篇。未核实到实质进展时，显示“本期无重大进展（在本次已核查来源范围内）”。检索失败另行说明，不等同于整个领域没有进展。</p></section>
+            <p class="body" style="margin-top:28px">每期回溯推荐 1—2 篇并附阅读路线。自动索引发现线索但尚未核查全文时标记“线索待核查”，来源不完整时标记“检索受限”；两种情况都不作实质性进展判断。只有来源完整且本周期未检出线索时，才显示“本期无重大进展（在本次已核查来源范围内）”。</p></section>
           <section class="sblk" id="about-storage" data-reveal><h2 class="display">收藏与导出</h2>
             <p class="lead">收藏保存在本设备，不提供跨设备账号同步。文献导出只包含已核实的题名、来源、日期与 DOI，不补造缺失作者。</p>
-            <div class="limit"><strong>当前更新方式</strong><p class="body" style="margin-top:6px">每周五同步已完成原文核查的研究卡片与周报。Crossref 和 arXiv 检索到的待核查线索单独发布。</p></div>
+            <div class="limit"><strong>当前更新方式</strong><p class="body" style="margin-top:6px">每周五自动检索 Crossref 与 arXiv 并发布该周周报。索引发现线索时标记为待核查，来源不完整时标记为检索受限，均不作实质性进展判断；只有来源完整且本周期无线索时才在已核查来源范围内显示无重大进展。原站完成全文核查后会自动替换升级。</p></div>
             <div class="actions"><button class="btn pri" type="button" data-export="json">${icon('download', 16)} 导出 JSON</button><button class="btn out" type="button" data-export="bibtex">导出 BibTeX</button></div></section>
         </div></div>
     </div>`;
