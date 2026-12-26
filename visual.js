@@ -36,11 +36,14 @@
   }
 
   function finishPhoto(figure, image) {
-    const ready = () => figure.classList.add('is-loaded');
-    if (image.decode) image.decode().then(ready, ready);
-    else if (image.complete) ready();
+    const ready = () => {
+      if (image.naturalWidth) figure.classList.add('is-loaded');
+    };
+    // Paint as soon as the bytes are available. Waiting on decode() can keep
+    // the frame blank on slower connections and older mobile browsers.
+    if (image.complete) ready();
     else image.addEventListener('load', ready, {once:true});
-    // Slow or failed images leave a neutral tile after the short loading effect.
+    // A failed image keeps the embedded blurred preview instead of going black.
     const canvas = figure.querySelector('canvas');
     if (canvas) setTimeout(() => canvas.remove(), 920);
   }
@@ -91,25 +94,38 @@
       entrance.unobserve(el);
       observing.delete(el);
       if (!el.isConnected) continue;
-      if (el.classList.contains('ph')) photoVisible(el);
-      else {
-        appearances.add(elementKeys.get(el));
-        el.classList.add('is-in');
-        if (el.hasAttribute('data-count') && !quiet()) count(el);
-      }
+      appearances.add(elementKeys.get(el));
+      el.classList.add('is-in');
+      if (el.hasAttribute('data-count') && !quiet()) count(el);
     }
   }, {threshold:0}) : null;
 
+  // Start fetching photos slightly before they enter the viewport so the
+  // full image is often ready by the time the reader reaches it.
+  const photoEntrance = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const figure = entry.target;
+      photoEntrance.unobserve(figure);
+      observing.delete(figure);
+      if (figure.isConnected) photoVisible(figure);
+    }
+  }, {threshold:0, rootMargin:'600px 0px'}) : null;
+
   function photos(root) {
     for (const old of observing) {
-      if (!old.isConnected) { entrance?.unobserve(old); observing.delete(old); }
+      if (!old.isConnected) {
+        entrance?.unobserve(old);
+        photoEntrance?.unobserve(old);
+        observing.delete(old);
+      }
     }
     for (const figure of root.querySelectorAll('figure.ph[data-photo]')) {
       if (figure.dataset.photoReady) continue;
       figure.dataset.photoReady = '1';
-      if (!entrance || quiet() || figure.classList.contains('ph-hero')) photoVisible(figure);
+      if (!photoEntrance || quiet() || figure.classList.contains('ph-hero')) photoVisible(figure);
       else {
-        entrance.observe(figure);
+        photoEntrance.observe(figure);
         observing.add(figure);
       }
     }
@@ -181,6 +197,7 @@
     header.classList.remove('hide');
     if (quiet()) for (const el of observing) {
       entrance?.unobserve(el);
+      photoEntrance?.unobserve(el);
       if (el.classList.contains('ph')) photoVisible(el);
       else el.classList.add('is-in');
       observing.delete(el);
@@ -206,5 +223,7 @@
     return window.INSE_paperTheme(paper).photo;
   };
 
+  // The static hero can finish loading before data.json is ready.
+  photos(document);
   window.INSEVisual = {photos, reveal, nav};
 })();

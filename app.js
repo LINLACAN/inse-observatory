@@ -307,12 +307,13 @@
     }
   }
 
+  const HERO_SIZES = '(max-width: 1100px) 100vw, (min-width: 1800px) 1280px, 1024px';
   function photo(name, options = {}) {
     const meta = window.INSE_PHOTOS?.[name];
     if (!meta) return '';
     const focal = (options.focal || meta.focal || [50, 50]).map(Number);
     const focalText = focal.join(' ');
-    const sizes = options.sizes || (options.hero ? '100vw' : '(max-width: 767px) calc(100vw - 32px), 640px');
+    const sizes = options.sizes || (options.hero ? HERO_SIZES : '(max-width: 767px) calc(100vw - 32px), 640px');
     const set = extension => meta.widths.map(width => `./photos/${name}-${width}.${extension} ${width}w`).join(', ');
     const scrim = options.scrim ? ' scrim-' + options.scrim : '';
     const extra = ' ' + (options.cls || (options.hero ? 'ph-hero' : '')).trim();
@@ -358,7 +359,7 @@
   }
   function hero(kind, image, crumb, lines, lead = '', actions = '', focal = [50, 55]) {
     return `<section class="hero inner" data-nav="dk">
-      ${photo(image, { hero: true, scrim: 'b', alt: true, focal, sizes: '100vw' })}
+      ${photo(image, { hero: true, scrim: 'b', alt: true, focal, sizes: HERO_SIZES })}
       <div class="hero-copy">
         <p class="crumb mono" data-reveal>研究追踪 <span>/</span> <b>${esc(crumb)}</b></p>
         <h1 class="display lines">${lines.map((line, index) => `<span class="ln"><span>${esc(line)}${index === lines.length - 1 ? '<span class="reddot" aria-hidden="true"></span>' : ''}</span></span>`).join('')}</h1>
@@ -489,7 +490,7 @@
     const papers = state.data.papers;
     const issue = getIssue() || {};
     return `<section class="hero home" data-nav="dk">
-      <div class="hero-bg" aria-hidden="true">${photo('euv-cleanroom', { cls: 'hero-photo', focal: [50, 50], hero: true, sizes: '100vw' })}</div>
+      <div class="hero-bg" aria-hidden="true">${photo('euv-cleanroom', { cls: 'hero-photo', focal: [50, 50], hero: true, sizes: HERO_SIZES })}</div>
       <div class="hero-inner">
         <div class="hero-copy">
           <p class="hero-kicker mono" data-reveal><span>第 ${issueOrdinal(issue)} 期</span><span>文献更新至 ${dateText(state.data.meta.updatedAt)}</span></p>
@@ -563,7 +564,7 @@
           <p class="ls-lead" data-reveal style="--i:2">InSe 薄片的气相生长、晶体结构与缺陷研究，按主题与方法索引。</p></div>
         <div class="ls-count" data-reveal style="--i:2"><div class="num" data-count>${total}</div><p class="mono g3">篇已核查<br>${esc(yearData.label)}</p></div>
       </div>
-      <div class="ls-arc" data-reveal style="--i:2">${photo('wafer-lens-macro', { focal: [50, 50], eager: true, sizes: '(max-width:767px) calc(100vw - 32px), calc(100vw - 128px)' })}</div>
+      <div class="ls-arc" data-reveal style="--i:2">${photo('wafer-lens-macro', { focal: [50, 50], eager: true, sizes: '(max-width:767px) calc(100vw - 32px), (max-width:1408px) calc(100vw - 128px), 1280px' })}</div>
     </section>`;
   }
 
